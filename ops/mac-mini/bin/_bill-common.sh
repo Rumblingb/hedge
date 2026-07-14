@@ -324,7 +324,7 @@ run_bill_cli() {
   command_name="${1:-bill-cli}"
   (
     cd "$root"
-    bill_run_with_watchdog "$timeout_seconds" "$grace_seconds" "$command_name" "$tsx" src/cli.ts "$@"
+    bill_run_with_watchdog "$timeout_seconds" "$grace_seconds" "$command_name" "node" --import tsx src/cli.ts "$@"
   )
 }
 
