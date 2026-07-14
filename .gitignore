@@ -61,3 +61,7 @@ ai-scientist-templates/financial_strategy/kelly_summary.txt
 /kelly_summary.txt
 .gitnexus
 .agents/
+
+# Stray pnpm lockfiles (repo is npm-based; package-lock.json is canonical)
+pnpm-lock.yaml
+pnpm-workspace.yaml
