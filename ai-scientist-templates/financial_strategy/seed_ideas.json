@@ -283,12 +283,13 @@
    "oneVariable": "CPI/FOMC surprise z-bin threshold only (|z|>=1 vs |z|<1)",
    "hypothesis": "NAS100/USD 5m post-print path (0–60m mean return / hit-rate) differs by calendar surprise bin when surprise=(actual−consensus)/historical_MAD, holding all other session filters fixed.",
    "source": "LSE economic_calendar + NAS100/USD 5m; Research/2026-07-11 H1; CPI window 2026-07-14T12:30Z",
-   "researchNote": "Novel calendar-surprise one-var. Not Magic Hours. Research-only; LSE≠Topstep fills.",
+   "researchNote": "Novel calendar-surprise one-var. Not Magic Hours. Research-only; LSE≠Topstep fills. CPI calendar via bill:lse-research-pull → economic-calendar-us-cpi-event500-desc.json (not generic US calendar).",
    "command": "cd /Users/brain/hedge && BILL_ENABLE_FUTURES_DEMO_EXECUTION=false RH_TOPSTEP_READ_ONLY=true RH_LIVE_EXECUTION_ENABLED=false .venv/bin/python -c \"print('scaffold: join LSE calendar actual/consensus to NAS100 5m event windows; sweep |z| threshold only')\"",
    "billAliases": [
-    "npm run --silent bill:lse-research-smoke"
+    "npm run --silent bill:lse-research-smoke",
+    "npm run --silent bill:lse-research-pull"
    ],
-   "dataset": "economic-calendar-us(+hist) + NAS100/USD 5m around print; large hist on Seagate",
+   "dataset": "economic-calendar-us-cpi-event500-desc.json + NAS100/USD 5m around print; large hist on Seagate",
    "split": "fit MAD on earlier prints; hold out recent CPI/FOMC events OOS",
    "successCriteria": [
     "post-print 0–60m mean return/hit-rate differs across surprise bins with n>=20 events",
@@ -301,7 +302,8 @@
    ],
    "promotionGate": "event-study OOS only; execution locked",
    "decision": "candidate",
-   "status": "queued"
+   "status": "scaffold",
+   "note": "Print-only scaffold command; real join script not wired. CPI blocker cleared by cpi-event500 pull artifact."
   },
   {
    "id": "lse-qqq-put-iv-percentile-vrp",
@@ -329,7 +331,8 @@
    ],
    "promotionGate": "options research-only; no brokerage funding",
    "decision": "candidate",
-   "status": "queued"
+   "status": "scaffold",
+   "note": "Print-only scaffold command; real IV%-ile join not wired."
   },
   {
    "id": "lse-gold-fx-usd-regime",
@@ -409,7 +412,8 @@
    ],
    "promotionGate": "metals side-research; not Topstep clearance",
    "decision": "candidate",
-   "status": "queued"
+   "status": "scaffold",
+   "note": "Print-only scaffold command; US10Y×COT join not wired."
   },
   {
    "id": "lse-spy-putflow-premium-z",
@@ -435,7 +439,8 @@
    ],
    "promotionGate": "options/equities side-research; execution locked",
    "decision": "candidate",
-   "status": "queued"
+   "status": "scaffold",
+   "note": "Print-only scaffold command; put-flow z join not wired."
   },
   {
    "id": "lse-india-fmin-us-spillover",

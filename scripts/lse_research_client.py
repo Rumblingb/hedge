@@ -132,6 +132,19 @@ def get_client(api_key: str):
     return LSE(api_key=api_key)
 
 
+def normalize_rows(rows: Any) -> list[Any]:
+    if rows is None:
+        return []
+    if hasattr(rows, "to_dict") and callable(rows.to_dict):
+        try:
+            return rows.to_dict(orient="records")  # type: ignore[no-any-return]
+        except Exception:
+            pass
+    if isinstance(rows, list):
+        return rows
+    return [rows]
+
+
 def sample_rows(rows: Any, n: int = 3) -> list[Any]:
     if rows is None:
         return []
@@ -227,45 +240,53 @@ def pull_lane_samples(client) -> dict[str, Any]:
     saved: dict[str, Any] = {}
 
     for label, symbol in FUTURES_PROXIES.items():
-        rows = client.candles(symbol, "1d", start="2024-01-01", limit=5000, order="asc")
-        path = OUT_DIR / f"{label.lower()}-proxy-1d.json"
-        write_json(path, {"symbol": symbol, "timeframe": "1d", "rows": rows})
-        saved[label] = {"path": str(path), "rows": len(rows) if hasattr(rows, "__len__") else None}
+        try:
+            raw = client.candles(symbol, "1d", start="2024-01-01", limit=5000, order="asc")
+            records = normalize_rows(raw)
+            path = OUT_DIR / f"{label.lower()}-proxy-1d.json"
+            write_json(path, {"symbol": symbol, "timeframe": "1d", "rows": records})
+            saved[label] = {"path": str(path), "rows": len(records)}
+        except Exception as exc:
+            saved[label] = {"error": f"{type(exc).__name__}: {exc}"}
 
     for code in COT_CODES:
         try:
-            rows = client.cot(code)
+            raw = client.cot(code)
+            records = normalize_rows(raw)
             path = OUT_DIR / f"cot-{code.lower()}.json"
-            write_json(path, {"code": code, "rows": rows})
-            saved[f"cot_{code}"] = {"path": str(path), "rows": len(rows) if hasattr(rows, "__len__") else None}
+            write_json(path, {"code": code, "rows": records})
+            saved[f"cot_{code}"] = {"path": str(path), "rows": len(records)}
         except Exception as exc:
             saved[f"cot_{code}"] = {"error": f"{type(exc).__name__}: {exc}"}
 
-    events = client.economic_calendar(region="US", order="desc", limit=200)
-    path = OUT_DIR / "economic-calendar-us.json"
-    write_json(path, {"region": "US", "rows": events})
-    saved["economic_calendar_us"] = {
-        "path": str(path),
-        "rows": len(events) if hasattr(events, "__len__") else None,
-    }
+    try:
+        raw = client.economic_calendar(region="US", order="desc", limit=200)
+        records = normalize_rows(raw)
+        path = OUT_DIR / "economic-calendar-us.json"
+        write_json(path, {"region": "US", "rows": records})
+        saved["economic_calendar_us"] = {"path": str(path), "rows": len(records)}
+    except Exception as exc:
+        saved["economic_calendar_us"] = {"error": f"{type(exc).__name__}: {exc}"}
 
-    cpi_events = client.economic_calendar(region="US", event="CPI", order="desc", limit=500)
-    cpi_path = OUT_DIR / "economic-calendar-us-cpi-event500-desc.json"
-    write_json(
-        cpi_path,
-        {"region": "US", "event": "CPI", "order": "desc", "limit": 500, "rows": cpi_events},
-    )
-    saved["economic_calendar_us_cpi_event500"] = {
-        "path": str(cpi_path),
-        "rows": len(cpi_events) if hasattr(cpi_events, "__len__") else None,
-    }
+    try:
+        raw = client.economic_calendar(region="US", event="CPI", order="desc", limit=500)
+        records = normalize_rows(raw)
+        cpi_path = OUT_DIR / "economic-calendar-us-cpi-event500-desc.json"
+        write_json(
+            cpi_path,
+            {"region": "US", "event": "CPI", "order": "desc", "limit": 500, "rows": records},
+        )
+        saved["economic_calendar_us_cpi_event500"] = {"path": str(cpi_path), "rows": len(records)}
+    except Exception as exc:
+        saved["economic_calendar_us_cpi_event500"] = {"error": f"{type(exc).__name__}: {exc}"}
 
     for series in MACRO_SERIES:
         try:
-            rows = client.economics(series) if series != "US10Y" else client.series(series)
+            raw = client.economics(series) if series != "US10Y" else client.series(series)
+            records = normalize_rows(raw)
             path = OUT_DIR / f"macro-{series.lower()}.json"
-            write_json(path, {"series": series, "rows": rows})
-            saved[series] = {"path": str(path), "rows": len(rows) if hasattr(rows, "__len__") else None}
+            write_json(path, {"series": series, "rows": records})
+            saved[series] = {"path": str(path), "rows": len(records)}
         except Exception as exc:
             saved[series] = {"error": f"{type(exc).__name__}: {exc}"}
 
@@ -286,7 +307,7 @@ def main() -> int:
             "BLOCKED",
             reason="missing-LSE_API_KEY",
             nextSteps=[
-                "Verify email for vishar.rumbling+lse@gmail.com (LSE sent VERIFY_EMAIL)",
+                "Verify LSE account email (set LSE_ACCOUNT_EMAIL in bill.env; LSE sends VERIFY_EMAIL)",
                 "Sign in at https://londonstrategicedge.com/data and mint/copy lse_live_ key",
                 "export LSE_API_KEY=... into AgentPay bill.env",
                 "Re-run: npm run bill:lse-research-smoke",
