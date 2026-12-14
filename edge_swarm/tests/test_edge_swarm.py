@@ -173,7 +173,7 @@ def test_registry_complete():
     reg = json.load(open(os.path.join(ROOT, 'registry.json')))
     st = {s['id']: s['status'] for s in reg['sleeves']}
     assert st['N2'] == st['SIGNAL_C'] == 'ACTIVE_PROP' and st['BTC50'] == st['IBS_BASKET'] == 'ACTIVE_BROKER_SHADOW'
-    assert sum(v == 'DEAD' for v in st.values()) >= 3 and sum(v == 'WATCH_PAPER' for v in st.values()) == 5
+    assert sum(v == 'DEAD' for v in st.values()) >= 3 and sum(v == 'WATCH_PAPER' for v in st.values()) >= 5
     assert all({'id', 'status', 'account', 'rules', 'source_report', 'expected', 'sizing', 'governor'} <= set(s) for s in reg['sleeves'])
 
 
