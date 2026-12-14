@@ -1,0 +1,11 @@
+import os
+D = os.path.dirname(os.path.abspath(__file__)); LT, GT = chr(60), chr(62)
+def tag(n, v): return f"{LT}{n}{GT}{v}{LT}/{n}{GT}"
+items = ["    " + LT + "dict" + GT + tag("key", "Weekday") + tag("integer", wd) + tag("key", "Hour") + tag("integer", h) + tag("key", "Minute") + tag("integer", mi) + LT + "/dict" + GT for wd in range(1, 6) for h, mi in ((13, 30), (21, 35))]
+cmd = "cd " + D + " &amp;&amp; /opt/homebrew/bin/python3 brief.py"
+L = [LT + '?xml version="1.0" encoding="UTF-8"?' + GT, LT + '!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"' + GT,
+     LT + "!-- Edge Desk conditions brief, approved by Rajiv 16 Oct 2026. Weekdays 13:30 and 21:35 UK. Read only. --" + GT, LT + 'plist version="1.0"' + GT, LT + "dict" + GT,
+     "  " + tag("key", "Label") + tag("string", "com.rajiv.edgedesk.brief"), "  " + tag("key", "ProgramArguments"), "  " + LT + "array" + GT + tag("string", "/bin/zsh") + tag("string", "-c") + tag("string", cmd) + LT + "/array" + GT,
+     "  " + tag("key", "StartCalendarInterval"), "  " + LT + "array" + GT] + items + ["  " + LT + "/array" + GT, "  " + tag("key", "StandardOutPath") + tag("string", os.path.join(D, "launchd.out")),
+     "  " + tag("key", "StandardErrorPath") + tag("string", os.path.join(D, "launchd.err")), "  " + tag("key", "RunAtLoad") + LT + "false/" + GT, LT + "/dict" + GT, LT + "/plist" + GT]
+open(os.path.join(D, "com.rajiv.edgedesk.brief.plist"), "w").write("\n".join(L) + "\n")

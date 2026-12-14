@@ -1,0 +1,29 @@
+{
+ "name": "r27_portfolio",
+ "frozen_uk": "2026-10-27",
+ "purpose": "Walk forward multi strategy portfolio test on the desk's true daily marks. Research only, no orders.",
+ "data": {"rule_marks": "algo/data/book_true_series.parquet (daily return on a constant unit notional per rule, net of desk costs, flat days zero, NOISE_NQ from intraday lab trades on a 1x NQ notional)",
+          "benchmarks": "algo/data/cache/SPY.parquet and TLT.parquet Close (adjusted) daily returns; 60/40 is 0.6 SPY + 0.4 TLT rebalanced daily, from the first TLT date",
+          "FUT_TREND": "no daily series exists (card result summary only), so it is left out"},
+ "rules": ["IBS_MULTI","IBS_QQQ","TURN_OF_MONTH","BTC_TREND","SPY_NEG_GAMMA_5D","SPY_OVERNIGHT_DIP","IWM_OVERNIGHT_DIP","monday_rebound_qqq","GLD_DONCHIAN55","OVERNIGHT_QQQ","tlt_monthend_lastday","NOISE_NQ"],
+ "lookback_days": 756,
+ "min_history_days": 252,
+ "rebalance": "first trading day of each month, weights from data strictly before that day, held fixed through the month, long only, weights sum to 1 over eligible rules",
+ "eligibility": "a rule enters once it has at least 252 sessions since its first non zero mark; before that it has zero weight",
+ "evaluation_start": "first month with at least 3 eligible rules",
+ "risk_free": 0.0,
+ "annualisation": 252,
+ "estimation": "vol per rule from its own window (up to 756 sessions); correlation from pairwise overlap windows; shrunk toward constant correlation with a Ledoit Wolf (2004 constant correlation) intensity measured on the common window; eigenvalues floored at 0.001 and the matrix renormalised to unit diagonal",
+ "methods": {
+  "P0": "equal weight over eligible rules",
+  "P1": "inverse volatility",
+  "P2": "equal risk contribution (risk parity) on the shrunk covariance, cyclical coordinate descent",
+  "P3": "hierarchical risk parity (Lopez de Prado): single linkage on distance sqrt(0.5(1-rho)) of the shrunk correlation, quasi diagonalisation, recursive bisection with inverse variance cluster variance",
+  "P4": "P2 using only rules whose trailing (own window up to 3 years) Sharpe is above 0.3; if fewer than 2 pass, falls back to all eligible rules",
+  "P5": "P2 weights times a monthly scale = min(2, 10% / forecast annual vol of P2 from the shrunk covariance), then the desk drawdown governor on the portfolio's own equity using yesterday's drawdown: 1.0 up to 10% drawdown, falling linearly to 0.25 at 25% (same formula as algo/sizing.governor)"
+ },
+ "extra_diagnostic_not_one_of_six": "P5x is P5 with the scale cap lifted to 10x, shown only because the 2x cap stops P5 reaching 10% vol",
+ "benchmarks_compared": ["each single rule over its own span within the window", "SPY buy and hold", "60/40 SPY/TLT"],
+ "metrics": ["CAGR","vol","Sharpe","Sortino","maxDD","Calmar","worst day","worst month","pct positive months","avg rule correlation","effective bets = 1/sum(rc^2)","turnover (annual one way)","two halves","last 2 years","deflated Sharpe with 6 trials (Bailey and Lopez de Prado), plus a stress with 50 trials"],
+ "hard_rules": "no orders, no broker calls, no algo/ARMED, no edits to existing desk files except one appended dated block in desk/HANDOFF.md"
+}

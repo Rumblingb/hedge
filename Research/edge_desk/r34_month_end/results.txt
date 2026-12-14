@@ -1,0 +1,21 @@
+V1 sign last5 CC IS                n  1210 mean   +8.9 bp  t +2.70  hit   53%
+V1 sign last5 CC OOS               n   230 mean   +3.8 bp  t +0.67  hit   48%
+V1 sign last5 OC IS                n  1210 mean   +4.7 bp  t +1.75  hit   52%
+V1 sign last5 OC OOS               n   230 mean   +2.1 bp  t +0.50  hit   50%
+V2 scaled last5 CC IS              n  1176 mean  +15.4 bp  t +3.21  hit   52%
+V2 scaled last5 CC OOS             n   230 mean   +8.7 bp  t +1.20  hit   48%
+V2 scaled last5 OC IS              n  1176 mean   +8.8 bp  t +2.32  hit   52%
+V2 scaled last5 OC OOS             n   230 mean   +3.8 bp  t +0.79  hit   50%
+V3 sign last5 ex final CC IS       n   968 mean   +7.6 bp  t +1.99  hit   52%
+V3 sign last5 ex final CC OOS      n   184 mean   +0.7 bp  t +0.11  hit   46%
+V3 sign last5 ex final OC IS       n   968 mean   +2.4 bp  t +0.78  hit   51%
+V3 sign last5 ex final OC OOS      n   184 mean   -2.9 bp  t -0.67  hit   47%
+PLACEBO V1 other days CC IS        n  3634 mean   -3.6 bp  t -1.81  hit   46%
+PLACEBO V1 other days CC OOS       n   662 mean   +0.1 bp  t +0.04  hit   48%
+PLACEBO V1 other days OC IS        n  3634 mean   -3.0 bp  t -1.93  hit   46%
+PLACEBO V1 other days OC OOS       n   662 mean   -2.3 bp  t -0.70  hit   49%
+V1 CC IS annual ret +5.3%  vol 8.9%  Sharpe +0.60
+V1 CC OOS annual ret +2.3%  vol 6.7%  Sharpe +0.35
+V1 OC IS annual ret +2.8%  vol 7.2%  Sharpe +0.39
+V1 OC OOS annual ret +1.3%  vol 4.9%  Sharpe +0.26
+signal dev sd 0.99 %  data 2002-07-30 2026-12-10

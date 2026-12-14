@@ -1,0 +1,33 @@
+rule,condition,days,mean,hit_days_pct,worst
+NQ noise breakout (R a day),all days,2570,0.07621027856877782,22.684824902723737,-9.140575430853541
+NQ noise breakout (R a day),VIX 20 or more (prior close),758,0.08393868935437865,24.934036939313984,-9.140575430853541
+NQ noise breakout (R a day),VIX jumped 15% or more the day before,102,-0.1955787313029467,22.54901960784314,-7.358280393182657
+NQ noise breakout (R a day),Korea or Japan down 3% or more that morning,74,-0.2581376062033298,20.27027027027027,-7.358280393182657
+NQ noise breakout (R a day),Korea or Japan down 5% or more that morning,27,0.0027808688579054465,25.925925925925924,-2.8473009125500743
+NQ noise breakout (R a day),Friday,512,0.14788100354449749,23.6328125,-7.358280393182657
+NQ noise breakout (R a day),QQQ down 4% or more over the prior 5 days,146,-0.15667477790056128,25.34246575342466,-7.358280393182657
+NQ noise breakout (R a day),"LIKE TODAY: VIX 17+ jumping, Asia down 3%+, QQQ week -4%",22,-0.6067172990101878,27.27272727272727,-7.358280393182657
+Dip day QQQ (bp a trade),all days,400,30.199569029807463,54.25,-684.7959310306852
+Dip day QQQ (bp a trade),VIX 20 or more (prior close),231,56.426877341637756,58.00865800865801,-684.7959310306852
+Dip day QQQ (bp a trade),VIX jumped 15% or more the day before,69,25.786513367099467,49.275362318840585,-355.08350535196433
+Dip day QQQ (bp a trade),Korea or Japan down 3% or more that morning,48,78.3628349455545,54.166666666666664,-388.3638097589661
+Dip day QQQ (bp a trade),Korea or Japan down 5% or more that morning,8,165.67644728834938,75.0,-367.62427274696495
+Dip day QQQ (bp a trade),Friday,78,-1.5948935806978521,48.717948717948715,-355.08350535196433
+Dip day QQQ (bp a trade),QQQ down 4% or more over the prior 5 days,167,50.42085183069832,55.08982035928144,-684.7959310306852
+Dip day QQQ (bp a trade),"LIKE TODAY: VIX 17+ jumping, Asia down 3%+, QQQ week -4%",35,114.53321647209867,57.14285714285714,-367.62427274696495
+Dip day SPY (bp a trade),all days,385,19.39418745816514,55.32467532467532,-901.0574337369584
+Dip day SPY (bp a trade),VIX 20 or more (prior close),236,35.822677680749564,58.05084745762712,-901.0574337369584
+Dip day SPY (bp a trade),VIX jumped 15% or more the day before,75,8.564165406159082,50.66666666666667,-353.1750669507907
+Dip day SPY (bp a trade),Korea or Japan down 3% or more that morning,56,72.44007336650388,60.71428571428571,-272.03245751004215
+Dip day SPY (bp a trade),Korea or Japan down 5% or more that morning,10,171.28730852156016,60.0,-57.73835862057397
+Dip day SPY (bp a trade),Friday,84,-2.7250562385299095,46.42857142857143,-353.1750669507907
+Dip day SPY (bp a trade),QQQ down 4% or more over the prior 5 days,160,44.479076975259204,58.75,-901.0574337369584
+Dip day SPY (bp a trade),"LIKE TODAY: VIX 17+ jumping, Asia down 3%+, QQQ week -4%",33,111.057583062083,63.63636363636363,-233.6699596352867
+Dip day IWM (bp a trade),all days,420,23.898150414061284,56.904761904761905,-609.7343514545186
+Dip day IWM (bp a trade),VIX 20 or more (prior close),227,41.03741213177965,58.590308370044056,-609.7343514545186
+Dip day IWM (bp a trade),VIX jumped 15% or more the day before,68,15.688026128022035,57.35294117647059,-384.10722068750755
+Dip day IWM (bp a trade),Korea or Japan down 3% or more that morning,48,88.92061140091919,64.58333333333334,-604.4393221227131
+Dip day IWM (bp a trade),Korea or Japan down 5% or more that morning,10,198.8218027143892,80.0,-604.4393221227131
+Dip day IWM (bp a trade),Friday,81,36.06056143778869,61.72839506172839,-299.8774363448311
+Dip day IWM (bp a trade),QQQ down 4% or more over the prior 5 days,143,60.95660201353812,60.13986013986013,-609.7343514545186
+Dip day IWM (bp a trade),"LIKE TODAY: VIX 17+ jumping, Asia down 3%+, QQQ week -4%",30,120.63172969218262,66.66666666666666,-604.4393221227131

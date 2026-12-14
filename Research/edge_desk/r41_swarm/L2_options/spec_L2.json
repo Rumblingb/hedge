@@ -1,0 +1,21 @@
+{
+ "study": "L2 options: 0DTE selling proxies and monthly put writing, research and paper only",
+ "data": "yfinance daily ^VIX ^VIX1D ^VIX3M ^GSPC ^SP500TR ^IRX; CBOE PUT and BXM history CSVs; news_days.csv (r38); book from r38 n2_trades and sigc_trades BASE, rebuilt as in r39 stats39.py (long 1 micro NQ, 2 dollars a point, FOMC skipped for signal c)",
+ "sleeves_0dte_sample": "2023-04-24 to last date; S=SPX",
+ "implied_move": "m = S_ref * VIXref/100 * sqrt(1/252)",
+ "S1_straddle_cc": "sell 1 day ATM straddle at prior close, premium 0.8*m with S_ref=prior close, VIXref=VIX1D prior close; payoff |C - Cprev|",
+ "S2_straddle_open": "premium 0.8*m with S_ref=open, VIXref=VIX1D open field; payoff |C - O|",
+ "S3_condor_cc": "short strikes at +-1m, wings +-2m, around prior close, VIX1D prior close; credit by Black Scholes normal approx = 2*m*[(phi(1)-(1-Phi(1))) - (phi(2)-2*(1-Phi(2)))] = 0.1496*m; loss per side = min(max(|C-Cprev|-m,0),m); rough proxy, SPX is European cash settled so only the close matters, intraday path ignored",
+ "S4_condor_open": "same around open with VIX1D open, payoff on C - O",
+ "cost": "5 percent of premium or credit; double cost test 10 percent; condor extra stress 25 percent",
+ "units": "pnl as percent of S_ref (notional); Sharpe = mean/std*sqrt(252), no risk free; t uses weekly clustered standard error",
+ "primary_variant": "events skipped (FOMC, FOMC_unscheduled, CPI_like, NFP_like from news_days.csv), no other filter. Everything else (no filter, VIX<VIX3M on prior close, VIX1D/VIX prior close buckets <0.8, 0.8-1.0, 1.0-1.2, >=1.2) is exploratory and not used for verdicts",
+ "stats": "n, mean, Sharpe, t, share of days lost, worst day, worst month (sum of calendar month), skew, worst 5 percent mean, subperiod means over three equal count thirds",
+ "stress_2020_proxy": "same S1..S4 formulas run 2007 to now with VIX in place of VIX1D (flagged not VIX1D, calm periods understate) ; shock = worst of worst single day and worst 5 day rolling sum in Feb to Apr 2020; leverage L = 0.15 / shock loss per unit notional",
+ "S5_put_index": "CBOE PUT index monthly returns versus ^SP500TR, drawdowns in 2008, 2018 (Q4), 2020, 2022",
+ "S6_put_proxy": "monthly sell 30 calendar day ATM put at close, sigma = VIX prior close, Black Scholes r from ^IRX, no dividends, payoff max(K-S_T,0), cost 5 percent of premium, collateral earns ^IRX; from 1990",
+ "book": "correlation of each sleeve daily pnl with BOOK daily dollars on overlap days (monthly sums for S5, S6); sleeve mean pnl on worst 20 percent book days",
+ "gates": "mean>0; weekly clustered t>2; mean>0 in all three thirds; mean>0 at double cost; tail live-able = at stress sized leverage the worst in sample day >= -5 percent and worst month >= -10 percent of account. EDGE = all pass, WATCH = mean>0 and t>1 with at most one fail, else DEAD",
+ "sizing": "account loss in a 2020 style shock <= 15 percent; reported as notional and loss per 10000 pounds",
+ "multiple_testing_note": "4 primary sleeves plus 2 long history sleeves, exploratory filters not counted"
+}

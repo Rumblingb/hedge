@@ -1,0 +1,24 @@
+{
+ "lane": "L1 portfolio mixtures",
+ "window": "common weekday calendar (SPY trading days), 2016-07-08 to latest; non trading futures days zero",
+ "components": ["N2","SIGC_exFOMC","IBS_basket","IBS_SPY","BTC50","SPY_MA200","SVXY_VIX","MONTHEND"],
+ "reference": "SPY_BH (not allocated)",
+ "units": "each component divided by its fit window daily std, so weight is in risk units; fitted std refits each Jan 1 in walk forward",
+ "costs": "N2 and SIGC from r38 trade files with r40 book cost formula (0.25 slip each side, 0.305 comm each side, MNQ $2 per point); ETF 2bp per unit turnover, BTC 10bp (r40 pnl); month end 2bp as r34 V1 CC",
+ "month_end": "r34 V1 close to close: position in SPY = minus sign of prior day 60/40 SPY/IEF drift deviation, last 5 trading days of month, adjusted prices",
+ "splits": {"fixed": "fit 2016-07 to 2021-12, evaluate 2022-01 onward", "walk_forward": "expanding window, refit every 1 Jan, first evaluation year 2019, minimum 2.5 years fit"},
+ "allocation": ["EW (equal risk units, static)", "IV (inverse of trailing 252d vol of the unit series at refit)", "ERC (cov shrunk 0.7 sample 0.3 diag, long only)", "HRP (Lopez de Prado, correlation distance, single linkage)", "MINVAR (long only, shrunk cov)", "MAXSHARPE (long only, mean shrunk 50% to grand mean, shrunk cov, sum to 1)", "KELLY25 and KELLY50 (fraction times inverse shrunk cov times shrunk mean, long only clipped, not renormalised)"],
+ "reporting": "Sharpe; CAGR at 15% vol target (scale = 0.15 / fit window vol of the book at refit weights, no hindsight); max drawdown at that scale; worst month; longest and share of days under water; turnover = sum abs weight change per year, weights summing to 1 (Kelly raw)",
+ "governors_base": "ERC is the pre registered base allocation; EW shown as robustness. No other base chosen after seeing results.",
+ "governors": {
+  "a_health": "per component, rolling mean of last 60 active days (nonzero) of unit return; off (weight 0, cash) when below exp - 2*sd/sqrt(60); on again when rolling mean >= exp. exp and sd from the fit window active days, refit each Jan 1. Component keeps being tracked while off. One day lag.",
+  "b_dd_scale": "book multiplier on governed equity: 0.5 after 10% drawdown from peak, 0.25 after 15%, back to 1.0 only at a new high. One day lag. Drawdown measured on governed 15% vol target equity.",
+  "c_vol_target": "multiplier = 0.15 / trailing 60d realised vol of the ungoverned book (annualised), capped at 2.0, floor 0.25, one day lag, relative to the constant scale base.",
+  "d_regime": "when SPY close below its 200d MA (lag 1), multiply IBS_basket, IBS_SPY and SVXY_VIX weights by 0.5; others unchanged; freed risk goes to cash."
+ },
+ "governor_cost": "5bp of equity per unit absolute change in governed multiplier, per day; plus base costs already inside sleeves",
+ "governor_verdict": "helps only if Sharpe after cost not lower AND max drawdown lower by at least 10 percent relative, on both 2019+ walk forward and 2022+ slice; hurts if CAGR at equal 15% vol falls and drawdown does not improve",
+ "prop": "Topstep 100K, MLL 3000. n MNQ = largest integer with p95 of max drawdown inside 63 trading day windows, from stationary block bootstrap (block 10, 3000 paths) of book dollar P&L per MNQ scaled by (last 60d book std over full period std, uncapped between 0.5 and 2), at most 3000. Payout path simulated with trailing EOD MLL locking at start balance once profit reaches 3000, payout rule assumed 5 winning days of 200 dollars or more then 50 percent of profit capped 5000, 90 percent split; flagged as assumption.",
+ "broker": "per 10000 GBP, target vol 13.5 percent (12 to 15 band), notional per sleeve = k * w / s_unit; GBPUSD 1.27 assumed for display",
+ "seeds": 41
+}

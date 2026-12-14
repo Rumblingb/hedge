@@ -1,0 +1,34 @@
+{
+ "hist_avg": {
+  "ratio": 1.0,
+  "p95_3m_dd_per_mnq": 1821,
+  "n_fit": 1,
+  "p_breach_1y_1mnq": 0.19,
+  "median_days_first_payout": 49.0,
+  "mean_net_payout_1y_1mnq": 3911
+ },
+ "250d": {
+  "ratio": 1.59,
+  "p95_3m_dd_per_mnq": 2920,
+  "n_fit": 1,
+  "p_breach_1y_1mnq": 0.59,
+  "median_days_first_payout": 35.0,
+  "mean_net_payout_1y_1mnq": 5162
+ },
+ "120d": {
+  "ratio": 2.0,
+  "p95_3m_dd_per_mnq": 3650,
+  "n_fit": 0,
+  "p_breach_1y_1mnq": 0.78,
+  "median_days_first_payout": 30.0,
+  "mean_net_payout_1y_1mnq": 5511
+ },
+ "60d_cap2": {
+  "ratio": 2.0,
+  "p95_3m_dd_per_mnq": 3677,
+  "n_fit": 0,
+  "p_breach_1y_1mnq": 0.78,
+  "median_days_first_payout": 30.0,
+  "mean_net_payout_1y_1mnq": 5343
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "50K": {
+  "edge": "half",
+  "size": "50K",
+  "risk_pct": 0.4,
+  "risk_usd": 800.0,
+  "contracts": 7,
+  "variant": "base",
+  "p_pass": 0.3238,
+  "p_fail_first": 0.6762,
+  "med_days_to_pass": 21.0,
+  "p_blow60": 0.7634342186534898,
+  "payouts12": 11158.753323432218,
+  "fees12": 830.186,
+  "net_month": 860.7139436193514,
+  "net_p10": -1235.0,
+  "net_med": 7437.4412913771375,
+  "p_payout": 0.7708,
+  "combines": 8.7388
+ },
+ "150K": {
+  "edge": "half",
+  "size": "150K",
+  "risk_pct": 0.4,
+  "risk_usd": 1800.0,
+  "contracts": 17,
+  "variant": "base",
+  "p_pass": 0.2512,
+  "p_fail_first": 0.7488,
+  "med_days_to_pass": 21.0,
+  "p_blow60": 0.8277511961722488,
+  "payouts12": 20585.927315915076,
+  "fees12": 2394.32,
+  "net_month": 1515.9672763262563,
+  "net_p10": -3600.0,
+  "net_med": 6576.699590144166,
+  "p_payout": 0.6634,
+  "combines": 11.9716
+ }
+}

@@ -1,0 +1,46 @@
+{
+  "frozen_on": "2026-11-09",
+  "note": "Frozen before any strategy was run. No variants are added later. Only data files were pulled before this freeze.",
+  "strategies": {
+    "N1": "NQ intraday: C30 published noise area breakout (algo/noise_stop05.py, simulate with stop_bw None).",
+    "N2": "NQ intraday: H2 = C30 plus 0.5 band width protective stop (stop_bw 0.5).",
+    "N3": "NQ intraday: C30 plus pyramid. At each later 30 minute check, if still in the trade and open profit (price move since the most recent unit fill, by the close of the minute before the check) is at least 0.5 band widths, add one unit at the check open (max 3 units). After the first add a stop on all units sits at the first entry price (1 minute close through it, exit next open, 1 extra tick). All units exit by the base C30 rule. Every unit pays costs.",
+    "N4": "NQ intraday: H2 plus the N3 pyramid together (H2 stop 0.5 band widths from the first entry until the first add, then the stop moves to the first entry price).",
+    "N5": "NQ intraday: N2 with volatility conditioned size: 1.5 units when the 14 day band width (mean over the previous 14 sessions of the full day |close/open-1|, times 1) is in the top third of its own trailing 250 session distribution (prior sessions only), else 0.75. Sessions with less than 250 prior values use 1.0.",
+    "N6": "NQ intraday: N2 with event sizing: 1.5 units on US payroll (Nonfarm Payrolls) and CPI release days, 0.5 on FOMC rate decision days, 1 otherwise. Days from cache/lse/econ_calendar_us.parquet by event name.",
+    "N7": "NQ intraday: N2 with a daily circuit breaker: no new entry for the rest of the day after 2 losing closed trades.",
+    "T1": "Daily, broker only: D3a20 on the LSE daily futures markets NOT in the original 10 (all of ES, NQ excluded). Signal: close to close return on day t above +2.5 x trailing 20 day standard deviation of returns (days t-20 to t-1). Buy at the open of t+1, hold 20 sessions (exit at close of t+20). One position per market, a new signal while holding is ignored. Cost 1 tick plus commission per side in percent of notional. T1s: mirror short after a return below -2.5 sigma, same hold, same cost (declared, expected weak).",
+    "T2": "Daily, broker only: the T1 long rule held 5 sessions.",
+    "T3": "Daily, broker only: IBS mean reversion on ES, NQ, YM, RTY futures. Long when RSI(2, Wilder) is below 10 and IBS ((close-low)/(high-low)) is below 0.25 at the close; buy at next open; exit at the open after the first close with RSI(2) above 50.",
+    "T4": "Daily, broker only benchmark: 12 month (252 day) time series momentum, sign of the return over the prior 252 sessions, volatility targeted at 10 percent a year per market on 60 day realised volatility, leverage cap 3, one day lag, equal weight across the available markets, cost per unit of turnover."
+  },
+  "markets": {
+    "daily_universe": ["ES","NQ","YM","RTY","GC","SI","HG","PL","CL","NG","HO","ZC","ZW","LE","6E","6J","ZF","ZN","ZB"],
+    "T1_T2_out_of_market": ["YM","RTY","GC","SI","HG","PL","CL","NG","HO","ZC","ZW","LE","6E","6J","ZF","ZN","ZB"],
+    "T3": ["ES","NQ","YM","RTY"]
+  },
+  "data_deviation": "The 30 year cross asset daily panel is a CSV under /Users/brain/hedge, which is barred from reading by the run rules. The daily universe is therefore the LSE vault daily front month continuous bars (cache/lse for ES and NQ, pulled 9 Nov 2026 for the rest, about 1.6 MB). History is mostly April 2017 to Oct 2026, 6E from Oct 2022. ZL (soybean oil) is not in the vault. The series are not back adjusted, so roll gaps are inside the returns. UTC midnight daily bars: Sunday rows merged into Monday.",
+  "frameworks": {
+    "intraday_split": "design 2016-2021, holdout 2022-2026",
+    "daily_split": "two halves of the sample by date, plus last 2 years",
+    "t_stat": "mean of daily P&L, standard error clustered by week (intraday) or month (daily)",
+    "p_value": "one sided (mean above zero) from the clustered t, normal approximation",
+    "placebo": "1000 draws. Intraday: random direction (each trade's gross sign flipped at random, costs kept). Daily: random entry dates, same number of entries per market and same hold. T4: random sign per market per month.",
+    "latency": "+1 bar: every fill one minute later (intraday) or one day later (daily)",
+    "double_costs": "all costs times 2",
+    "holm_count": 12,
+    "holm_tests": ["N1","N2","N3","N4","N5","N6","N7","T1","T1s","T2","T3","T4"],
+    "bootstrap": "circular block bootstrap, 5 day blocks, 2000 draws, 95 percent interval of the mean daily P&L",
+    "deflated_sharpe": "Bailey and Lopez de Prado, trials = 7 for the intraday family, 5 for the daily family",
+    "pbo": "combinatorially symmetric cross validation, 10 blocks, 252 splits, Sharpe as the score, intraday family of 7 and daily family of 5 (T1,T1s,T2,T3,T4)",
+    "sized_variants": "also report per unit of average exposure (P&L divided by mean units per trade)",
+    "intraday_units": "points per 1 unit, 1 unit = 1 MNQ ($2 a point) for dollar figures; MAR on a $50,000 notional; per $300 risk uses 0.5 band width as the risk per trade for every variant",
+    "daily_units": "percent of notional per unit; equity curve is the equal weight portfolio across markets, notional = capital",
+    "costs": "NQ 1 tick (0.25) plus 0.305 points per side (1.11 a round trip), 1 extra tick on stop exits. Daily: 1 tick plus commission per side in percent of notional, from mf/panel.py contract costs (RTY added: 50 x, tick 0.1)."
+  },
+  "verdict_rule": {
+    "EDGE CANDIDATE": "Holm p below 0.05 and second period mean above zero and placebo p below 0.05 and net mean above zero under double costs",
+    "WATCH": "unadjusted p below 0.05 and second period mean above zero, but not an edge candidate",
+    "DEAD": "everything else"
+  }
+}

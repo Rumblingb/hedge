@@ -1,0 +1,80 @@
+edge,stage,gate,backtest,forward_trades,forward_mean,trades_needed,proof_date,conflict
+BTC_DROP10_BOUNCE,WATCH,fail,"n 44, mean +174.3bp, t 1.9, placebo p 0.001, runs 6",0,none yet,80,unknown,
+BTC_SHOCK_FOLLOW_24H,WATCH,no card under this name,,0,none yet,576,unknown,
+BTC_SUNDAY_REOPEN,WATCH,no card under this name,,0,none yet,929,2062-05-21,
+BTC_TREND,PAPER,no card under this name,,6,-24.09 bp (73.06),417,2029-06-12,
+EARNINGS_GAP_CONT,OFF,pass,"n 1390, mean +49.0bp, t 3.5, placebo p 0.000, runs 6",,,,,"KNOWLEDGE.md calls this dead or decayed, but the gate passed and it is still on the ladder"
+ES_QUIET_ORB_ES,WATCH,fail,"n 396, mean +5.0bp, t 2.1, placebo p 0.008, runs 4",0,none yet,564,unknown,
+ES_QUIET_ORB_NQ,TESTED,pass,"n 406, mean +9.3bp, t 2.1, placebo p 0.018, runs 4",,,,,
+FUT_TREND,WATCH,fail,"n 10328, mean +0.7bp, t 3.0, placebo p 0.148, runs 9",8,+21.31 bp (21.00),"13,958",2060-05-19,
+GLD_DONCHIAN55,TESTED,no card under this name,,,,,,
+IBS_MULTI,PAPER,no card under this name,,0,none yet,117,2028-06-05,PAPER with zero forward trades
+IBS_QQQ,PAPER,no card under this name,,0,none yet,276,2043-02-24,PAPER with zero forward trades
+INSIDER_BUY_100K,PAPER,no card under this name,,0,none yet,n/a (no positive reference mean),unknown,PAPER with zero forward trades
+IWM_OVERNIGHT_DIP,PAPER,fail,"n 1221, mean +6.3bp, t 3.2, placebo p 0.102, runs 6",0,none yet,502,2033-02-12,PAPER stage but its latest gate run failed; PAPER with zero forward trades
+MOM_12_1,WATCH,no card under this name,,0,none yet,"1,024",2034-02-07,
+MONDAY_PM_REBOUND,WATCH,no card under this name,,0,none yet,41,unknown,
+NOISE_BAND_ES,not on ladder,fail,"n 1975, mean +1.4bp, t 1.3, placebo p 0.009, runs 4",,,,,
+NOISE_BAND_NQ,not on ladder,pass,"n 1894, mean +4.7bp, t 3.3, placebo p 0.005, runs 4",,,,,
+NOISE_NQ,PAPER,no card under this name,,0,none yet,548,2041-10-12,PAPER with zero forward trades
+NQ_ORB15_2R,WATCH,fail,"n 2161, mean +nanbp, t nan, placebo p nan, runs 1",1,-0.57 R,"3,061",2039-04-12,
+NQ_PDH_PDL_BREAK,WATCH,no card under this name,,2,+23.05 bp (25.08),564,2049-11-09,
+ODTE_QQQ,WATCH,no card under this name,,0,none yet,n/a (no positive reference mean),unknown,
+OPEX_WED,WATCH,fail,"n 392, mean -8.4bp, t -1.4, placebo p 0.974, runs 6",0,none yet,n/a (no positive reference mean),unknown,
+ORB_LONG_1R_ES,not on ladder,fail,"n 1626, mean +0.1bp, t 0.2, placebo p 0.027, runs 4",,,,,
+ORB_LONG_1R_NQ,TESTED,pass,"n 1546, mean +3.4bp, t 2.4, placebo p 0.002, runs 4",,,,,"KNOWLEDGE.md calls this dead or decayed, but the gate passed and it is still on the ladder"
+ORB_LONG_2R_ES,not on ladder,fail,"n 1626, mean +0.5bp, t 0.6, placebo p 0.030, runs 4",,,,,
+ORB_LONG_2R_NQ,not on ladder,fail,"n 1546, mean +2.9bp, t 1.8, placebo p 0.029, runs 4",,,,,
+ORB_LS_1R_ES,not on ladder,fail,"n 2297, mean -1.7bp, t -1.5, placebo p 0.257, runs 4",,,,,
+ORB_LS_1R_NQ,not on ladder,fail,"n 2271, mean +0.8bp, t 1.0, placebo p 0.045, runs 4",,,,,
+ORB_LS_2R_ES,not on ladder,fail,"n 2297, mean -0.8bp, t -0.5, placebo p 0.115, runs 4",,,,,
+ORB_LS_2R_NQ,not on ladder,fail,"n 2271, mean +1.4bp, t 1.3, placebo p 0.045, runs 4",,,,,
+OVERNIGHT_ES,not on ladder,fail,"n 2220, mean +1.8bp, t 0.9, placebo p 0.009, runs 4",,,,,
+OVERNIGHT_NQ,not on ladder,fail,"n 2203, mean +4.1bp, t 1.7, placebo p 0.017, runs 4",,,,,
+OVERNIGHT_QQQ,TESTED,pass,"n 6935, mean +3.6bp, t 3.5, placebo p 0.000, runs 4",,,,,"KNOWLEDGE.md calls this dead or decayed, but the gate passed and it is still on the ladder"
+OVERNIGHT_SPY,TESTED,pass,"n 8477, mean +2.0bp, t 3.0, placebo p 0.000, runs 4",,,,,"KNOWLEDGE.md calls this dead or decayed, but the gate passed and it is still on the ladder"
+SHORT_VOL_GATE,WATCH,fail,"n 3463, mean +11.2bp, t 2.5, placebo p 0.278, runs 6",4,+25.52 bp (38.24),"2,579",2037-06-09,
+SPY_NEG_GAMMA_5D,TESTED,no card under this name,,,,,,
+SPY_OVERNIGHT_DIP,PAPER,pass,"n 1273, mean +6.1bp, t 3.8, placebo p 0.017, runs 6",0,none yet,427,2035-12-04,PAPER with zero forward trades
+TOM_HOLD5_v1,not on ladder,pass,"n 405, mean +41.3bp, t 3.5, placebo p 0.044, runs 1",,,,,
+TURN_OF_MONTH,PAPER,pass,"n 303, mean +36.6bp, t 4.0, placebo p 0.011, runs 6",0,none yet,78,2032-11-30,PAPER with zero forward trades
+VIX_JUMP_QQQ,WATCH,fail,"n 116, mean +36.9bp, t 1.6, placebo p 0.009, runs 6",0,none yet,137,2060-07-14,
+VWAP_1M_ES,not on ladder,fail,"n 40204, mean -1.9bp, t -18.6, placebo p 0.013, runs 4",,,,,
+VWAP_1M_NQ,not on ladder,fail,"n 36626, mean -0.4bp, t -1.2, placebo p 0.052, runs 4",,,,,
+WAVE_LOW_UP15,not on ladder,fail,"n 321, mean +15.4bp, t 2.2, placebo p nan, runs 1",,,,,
+WAVE_OPEN_cells,not on ladder,fail,"n 480, mean +nanbp, t nan, placebo p nan, runs 1",,,,,
+WAVE_OPEN_flag,not on ladder,fail,"n 60, mean +nanbp, t nan, placebo p nan, runs 1",,,,,
+WAVE_OPEN_rr,not on ladder,fail,"n 36, mean +nanbp, t nan, placebo p nan, runs 1",,,,,
+bk_carver_ewmac,not on ladder,fail,"n 10335, mean +0.5bp, t 1.9, placebo p 0.625, runs 5",,,,,
+bk_chan_pairs_ewa_ewc,TESTED,pass,"n 468, mean +31.9bp, t 4.4, placebo p 0.033, runs 5",,,,,
+bk_chan_pairs_gld_gdx,not on ladder,fail,"n 298, mean +22.3bp, t 3.0, placebo p 0.119, runs 5",,,,,
+bk_clenow_sotm,not on ladder,fail,"n 2772, mean +53.3bp, t 2.6, placebo p 0.374, runs 5",,,,,
+bk_connors_cumrsi,TESTED,pass,"n 416, mean +57.2bp, t 5.2, placebo p 0.001, runs 5",,,,,"KNOWLEDGE.md calls this dead or decayed, but the gate passed and it is still on the ladder"
+bk_connors_double7,TESTED,pass,"n 518, mean +65.1bp, t 4.8, placebo p 0.003, runs 5",,,,,"KNOWLEDGE.md calls this dead or decayed, but the gate passed and it is still on the ladder"
+bk_connors_rsi2,TESTED,pass,"n 413, mean +56.1bp, t 5.6, placebo p 0.002, runs 5",,,,,"KNOWLEDGE.md calls this dead or decayed, but the gate passed and it is still on the ladder"
+bk_kaufman_er_trend,not on ladder,fail,"n 3231, mean -0.0bp, t -0.0, placebo p 0.834, runs 5",,,,,
+gold_rates_shock,not on ladder,fail,"n 80, mean +127.2bp, t 2.2, placebo p 0.258, runs 5",,,,,
+monday_rebound_qqq,TESTED,pass,"n 340, mean +38.2bp, t 3.5, placebo p 0.001, runs 5",,,,,
+opex_wed_oc,not on ladder,fail,"n 640, mean -9.0bp, t -1.3, placebo p 0.956, runs 5",,,,,
+overnight_dip_spy,TESTED,pass,"n 1182, mean +7.2bp, t 4.7, placebo p 0.004, runs 5",,,,,
+payrolls_fade_es_1d,not on ladder,fail,"n 317, mean -10.9bp, t -1.5, placebo p 0.884, runs 5",,,,,
+payrolls_fade_es_5d,not on ladder,fail,"n 317, mean +4.3bp, t 0.3, placebo p 0.274, runs 5",,,,,
+pead_largecap_control,not on ladder,fail,"n 1012, mean +44.9bp, t 1.0, placebo p 0.922, runs 5",,,,,
+pead_smallmid,not on ladder,fail,"n 2039, mean -2.6bp, t -0.0, placebo p 0.916, runs 5",,,,,
+pead_smallmid_stop,not on ladder,fail,"n 2039, mean -312.7bp, t -5.4, placebo p 1.000, runs 5",,,,,
+qqq_after_30y_high_20d,not on ladder,fail,"n 33, mean +154.5bp, t 1.9, placebo p 0.272, runs 5",,,,,
+qqq_after_30y_high_5d,not on ladder,fail,"n 59, mean +10.2bp, t 0.2, placebo p 0.605, runs 5",,,,,
+sector_mom_9m,not on ladder,fail,"n 960, mean +1.0bp, t 0.1, placebo p 1.000, runs 5",,,,,
+tlt_monthend,not on ladder,fail,"n 286, mean +13.3bp, t 0.7, placebo p 0.110, runs 5",,,,,
+tlt_monthend_lastday,TESTED,pass,"n 285, mean +15.2bp, t 3.0, placebo p 0.001, runs 5",,,,,"KNOWLEDGE.md calls this dead or decayed, but the gate passed and it is still on the ladder"
+tom_spy,TESTED,pass,"n 298, mean +37.9bp, t 4.1, placebo p 0.011, runs 5",,,,,
+w41_curve_carry_tlt,not on ladder,fail,"n 271, mean +23.5bp, t 1.0, placebo p 0.117, runs 4",,,,,
+w41_iwm_preholiday,not on ladder,fail,"n 236, mean +0.6bp, t 0.2, placebo p 0.249, runs 4",,,,,
+w41_overnight_tug_sector,TESTED,pass,"n 20172, mean +3.8bp, t 4.2, placebo p 0.004, runs 4",,,,,
+w41_vrp_spy,not on ladder,fail,"n 177, mean +129.1bp, t 3.6, placebo p 0.152, runs 4",,,,,
+w41_xasset_bond_equity_mom,not on ladder,fail,"n 164, mean +81.6bp, t 3.1, placebo p 0.497, runs 4",,,,,
+w42_audjpy_vix_gate,TESTED,pass,"n 2315, mean +4.5bp, t 2.8, placebo p 0.000, runs 2",,,,,
+w42_btc_10d_extreme,TESTED,pass,"n 1447, mean +27.2bp, t 3.0, placebo p 0.002, runs 2",,,,,
+w42_fx_xs_mom_1m,not on ladder,fail,"n 1560, mean -7.7bp, t -1.2, placebo p 0.717, runs 2",,,,,
+w42_sector_52wh_spread,not on ladder,fail,"n 1920, mean -3.3bp, t -0.3, placebo p 0.435, runs 2",,,,,
+w42_stockbond_rebal,not on ladder,fail,"n 3420, mean +1.1bp, t 0.8, placebo p 0.007, runs 2",,,,,

@@ -1,0 +1,243 @@
+{
+ "version": 1,
+ "created": "2026-12-13",
+ "branch": "research/edge-desk-2026-12",
+ "safety": "Research, paper and shadow only. No orders, no broker SDKs. Prop execution is manual.",
+ "prop": {
+  "account": "Topstep 100K",
+  "trailing_loss": 3000,
+  "flat_et": "15:55",
+  "flat_uk_note": "20:55 UK in most weeks",
+  "p95_dd_per_mnq_hist": 1821,
+  "p95_dd_scale_ok_below": 1500
+ },
+ "broker": {
+  "vol_target": 0.135,
+  "per_gbp": 10000,
+  "sleeves": [
+   "IBS_BASKET",
+   "BTC50"
+  ]
+ },
+ "governor": {
+  "health_window": 60,
+  "health_se_mult": 2,
+  "dd_alert": 0.1,
+  "dd_halve": 0.15,
+  "nq_vol_ratio_warn": 2.0,
+  "auto_switch": false
+ },
+ "sleeves": [
+  {
+   "id": "N2",
+   "status": "ACTIVE_PROP",
+   "account": "PROP_TOPSTEP_100K",
+   "rules": "NQ noise area breakout. Band = 14 day avg absolute move from the open, around max/min(open, prior close). Check every 30 min 10:00 to 15:30 ET, exit back inside band or across VWAP, stop 0.5 band width on a 1 min close, flat 15:55 ET. Manual execution.",
+   "source_report": "Research/edge_desk/README.md; kb r33_nq_style, r38_news/n2_trades.py",
+   "module": "edge_swarm.signals.n2",
+   "expected": {
+    "active_day_mean_usd_per_mnq": 23.77,
+    "active_day_sd_usd": 202.65,
+    "sharpe_approx": 1.4,
+    "source": "L1 portfolio_spec.json"
+   },
+   "sizing": {
+    "units": "MNQ",
+    "start": 1,
+    "max": 1,
+    "scale_rule": "no increase until p95 3 month drawdown per MNQ at the 250 day vol is under 1500 USD",
+    "risk_share_book": 0.1369
+   },
+   "governor": {
+    "health_exp": 23.77,
+    "health_sd": 202.65,
+    "health_alert_below": -28.56,
+    "window": 60,
+    "nq_vol_ratio_warn": 2.0
+   }
+  },
+  {
+   "id": "SIGNAL_C",
+   "status": "ACTIVE_PROP",
+   "account": "PROP_TOPSTEP_100K",
+   "rules": "r36 signal c. If the 09:25 to 09:30 ET candle (14:25 UK) and the 09:30 to 09:35 ET candle (14:30 to 14:35 UK) close the same way, enter that way at 09:35 ET (14:35 UK). Stop the other side of the F5 range. Flat 15:55 ET. Skip FOMC days. Manual execution.",
+   "source_report": "kb r36_open5/REPORT.md, check_c.py; r38_news/sigc_trades.py",
+   "module": "edge_swarm.signals.open5",
+   "expected": {
+    "active_day_mean_usd_per_mnq": 22.64,
+    "active_day_sd_usd": 238.24,
+    "source": "L1 portfolio_spec.json"
+   },
+   "sizing": {
+    "units": "MNQ",
+    "start": 1,
+    "max": 1,
+    "scale_rule": "same as N2",
+    "risk_share_book": 0.1364
+   },
+   "governor": {
+    "health_exp": 22.64,
+    "health_sd": 238.24,
+    "health_alert_below": -38.87,
+    "window": 60
+   }
+  },
+  {
+   "id": "IBS_BASKET",
+   "status": "ACTIVE_BROKER_SHADOW",
+   "account": "BROKER",
+   "rules": "Long SPY QQQ IWM EFA equal weight when IBS < 0.2 at the close. Exit at a close above the prior day high or after 5 days. Shadow first.",
+   "source_report": "kb r40_uncorr/REPORT.md (F1); L1 STARTING_PORTFOLIO.md",
+   "module": "edge_swarm.signals.ibs",
+   "expected": {
+    "active_day_mean": 0.00061,
+    "active_day_sd": 0.00781,
+    "sharpe_approx": 0.89,
+    "basis": "L1 five ETF basket incl EEM; the four ETF basket is slightly different"
+   },
+   "sizing": {
+    "vol_target": 0.135,
+    "per_gbp": 10000,
+    "risk_share_book": 0.0963
+   },
+   "governor": {
+    "health_exp": 0.00061,
+    "health_sd": 0.00781,
+    "health_alert_below": -0.00141,
+    "window": 60
+   }
+  },
+  {
+   "id": "BTC50",
+   "status": "ACTIVE_BROKER_SHADOW",
+   "account": "BROKER",
+   "rules": "Long BTC while the weekday close is above its 50 day MA. 10 bp a side assumed.",
+   "source_report": "kb r40_uncorr/REPORT.md (F7); L4_forks/REPORT.md (C_BTC_TREND, EDGE with caveats)",
+   "module": "edge_swarm.signals.btc_trend",
+   "expected": {
+    "active_day_mean": 0.004044,
+    "active_day_sd": 0.04015,
+    "sharpe_approx": 1.2,
+    "last2y_sharpe": 0.36
+   },
+   "sizing": {
+    "vol_target": 0.135,
+    "per_gbp": 10000,
+    "risk_share_book": 0.1461
+   },
+   "governor": {
+    "health_exp": 0.004044,
+    "health_sd": 0.04015,
+    "health_alert_below": -0.00632,
+    "window": 60
+   }
+  },
+  {
+   "id": "SPY200",
+   "status": "WATCH_PAPER",
+   "account": "BROKER",
+   "rules": "Long SPY when the close is above its 200 day MA.",
+   "source_report": "L1_portfolio/STARTING_PORTFOLIO.md",
+   "module": "edge_swarm.signals.watch",
+   "expected": {
+    "active_day_mean": 0.000517,
+    "active_day_sd": 0.0082
+   },
+   "sizing": {},
+   "governor": {}
+  },
+  {
+   "id": "GTAA10",
+   "status": "WATCH_PAPER",
+   "account": "BROKER",
+   "rules": "SPY EFA IEF VNQ DBC, each held if above its 10 month SMA at month end, equal weight, rest in cash.",
+   "source_report": "L4_forks/REPORT.md (B_GTAA10_ETF, Sharpe 0.69, Holm 0.004, placebo 0.08)",
+   "module": "edge_swarm.signals.watch",
+   "expected": {
+    "sharpe_approx": 0.69
+   },
+   "sizing": {},
+   "governor": {}
+  },
+  {
+   "id": "PEAD_GAP20",
+   "status": "WATCH_PAPER",
+   "account": "BROKER",
+   "rules": "Long stocks after an earnings gap day, hold 20 days (gap, 20d, drift). Only L3 candidate. Needs an earnings feed.",
+   "source_report": "L3_news_fund/REPORT.md",
+   "module": "edge_swarm.signals.watch",
+   "expected": {
+    "net_pct_per_trade": 1.35,
+    "t": 3.23,
+    "holm": 0.038
+   },
+   "sizing": {},
+   "governor": {},
+   "blocked_by": "earnings calendar and universe feed"
+  },
+  {
+   "id": "CONDOR_0DTE",
+   "status": "WATCH_PAPER",
+   "account": "BROKER",
+   "rules": "0DTE iron condor sleeves (S3 close, S4 open). Proxy results only.",
+   "source_report": "L2_options/REPORT.md",
+   "module": "edge_swarm.signals.watch",
+   "expected": {
+    "proxy_return_pct_year": 6.5
+   },
+   "sizing": {},
+   "governor": {},
+   "blocked_by": "real bid and ask snapshots"
+  },
+  {
+   "id": "MONTHEND",
+   "status": "WATCH_PAPER",
+   "account": "BROKER",
+   "rules": "SPY last 5 trading days of the month, against the 60/40 SPY/IEF drift (r34 V1).",
+   "source_report": "Research/edge_desk/r34_month_end; L1_portfolio/STARTING_PORTFOLIO.md",
+   "module": "edge_swarm.signals.watch",
+   "expected": {
+    "active_day_mean": 0.000338,
+    "sharpe_approx": 0.25
+   },
+   "sizing": {},
+   "governor": {}
+  },
+  {
+   "id": "SHORT_ONLY_FAMILIES",
+   "status": "DEAD",
+   "account": "NONE",
+   "rules": "Every short only family from r39. Documented, not runnable.",
+   "source_report": "kb r39_shorts/REPORT.md; r33_nq_style/REPORT.md",
+   "module": null,
+   "expected": {},
+   "sizing": {},
+   "governor": {},
+   "runnable": false
+  },
+  {
+   "id": "TRAILING_BREAKEVEN_VARIANTS",
+   "status": "DEAD",
+   "account": "NONE",
+   "rules": "Trailing stops and breakeven variants of N2 and signal c (r33 STOPS.md and TRAIL5.md). Documented, not runnable.",
+   "source_report": "kb r39_shorts/REPORT.md; r33_nq_style/REPORT.md",
+   "module": null,
+   "expected": {},
+   "sizing": {},
+   "governor": {},
+   "runnable": false
+  },
+  {
+   "id": "ASIA_FADE",
+   "status": "DEAD",
+   "account": "NONE",
+   "rules": "Asia fade to the open and Asia last 30 minutes. Documented, not runnable.",
+   "source_report": "kb r39_shorts/REPORT.md; r33_nq_style/REPORT.md",
+   "module": null,
+   "expected": {},
+   "sizing": {},
+   "governor": {},
+   "runnable": false
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "name": "r32_portfolio",
+ "date": "2026-11-09",
+ "research_only": true,
+ "seeds": {"part1": 3201, "part2": 3202, "part3": 3203},
+ "part1": {
+  "books": {
+   "B_PROP": ["N2", "N2+N5 (N5 series)", "N2+N5+N6 (N2 pnl x (u5/u2) x (u6/u2) on N2 trading days, approximation)"],
+   "B_FUT": ["N2", "T3", "equal risk"],
+   "B_OPT": ["O4", "O5", "equal risk, with and without O7 hedge at 0.25 notional (0.5 also shown)"],
+   "B_ETF": ["3 rules: IBS_MULTI, IBS_QQQ, TURN_OF_MONTH risk parity", "12 rules: the r27 P2 list incl NOISE_NQ, risk parity"],
+   "B_ALL": ["sleeves N2, T3, O4, O5, ETF3 book; ERC shrunk corr 0.4; HRP (single linkage on corr distance, inverse variance bisection); ERC + 10% vol target + governor 10%->25% DD, floor 0.25x"]
+  },
+  "conversion": "N2 and variants: pnl points / mean entry price of that day (ffill) = fraction of 1 NQ notional; T3 pct of notional /100; options pct of equity /100; ETF rules unit notional.",
+  "sleeve_normalisation": "each sleeve scaled to 10% annual vol using expanding past vol (lag 1, min 126 days, leverage cap 6x)",
+  "weights": "monthly refit on past data only, 756 day window, min 252 days; shrink 0.4 to constant correlation, eigenvalues floored",
+  "book_vol_target": "B_ALL final only: trailing 126 day vol, lag 1, cap 4x, then governor on running drawdown of the book",
+  "metrics": "CAGR, vol, Sharpe (rf 0), Sortino, skew, maxDD, Calmar, worst day and month, % positive months, halves, last 2 years, deflated Sharpe (Bailey and Lopez de Prado, trials = number of book variants), block bootstrap (block 20 days, 1000 resamples) 95% CI of Sharpe",
+  "kelly": "log-growth optimal leverage of B_ALL base book (10% vol) from 1000 block bootstrap paths of 5 years; full, half, quarter; drawdown median and p95 at each; also with Sharpe haircut to half"
+ },
+ "part2": {
+  "design_period": "trades dated up to 2021-12-31",
+  "unit_conversion": "per trade R = net points / (0.5 * band width points of that trade). Dollar P&L = R * bw_med * contracts (1 MNQ contract stop at 0.5 bw = $2 * 0.5 * bw = bw dollars). bw_med = median band width over the last 2 years of trades (current regime). contracts = max(1, round(risk dollars / bw_med)).",
+  "rules": {
+   "50K": {"target": 3000, "mll": 2000, "dll": 1000, "cap_std": 4000, "fee": 95},
+   "150K": {"target": 9000, "mll": 4500, "dll": 3000, "cap_std": 10000, "fee": 200}
+  },
+  "rules_source": "mf/topstep.py (help.topstep.com 24 Sep 2026): trailing end of day max loss that locks at 0, 55 percent consistency raises target, XFA standard path 5 winning days of 150 dollars, net positive, payout min(cap, 50% of balance, balance minus 0.5*mll buffer), minimum 125, split 90/10, floor 0 after payout, week lock after a payout. Fees per combine attempt from run_legends_prop3.py (95 and 200). No activation fee, no monthly subscription (ASSUMPTION, labelled). Breach test uses the lowest point after any trade close in the day (trade level, not tick level); trailing updated on end of day balance. Daily loss limit applied as a cap on the daily loss.",
+  "bootstrap": "5 day blocks of calendar of series days, 5000 paths, horizon 312 trading days, money counted to day 252",
+  "edge_cases": ["backtest (all trades)", "design period only", "zero edge (mean R removed from every trade)", "half edge (half of mean R removed)"],
+  "risk_pct_of_mll": [0.10, 0.15, 0.25, 0.40],
+  "variants": ["base N2", "(a) N7 trade list (stop after 2 losing trades)", "(b) daily stop at half the DLL applied after trade closes on the N2 trade list", "(a)+(b)"],
+  "fleet": "up to 5 accounts copying the same daily series; payout split 20% to fee fund (100% until fund holds 2 fees); purchase of a combine needs fund >= 2 fees (one spare attempt) else own money restart up to 3 times only if no account alive; 50K only vs 150K for combines bought after 3 payouts; net cash = payouts after 90/10 minus fees; checkpoints day 252, 504, 756; 3000 paths"
+ },
+ "part3": {
+  "horizon_months": 60, "days_per_month": 21, "paths": 3000,
+  "budgets": ["0 with one off 500 for fees", 300, 1000],
+  "payout_flow": "to fee fund until it holds 2 combine fees, then 20% fee fund and 80% broker",
+  "wallet": "one off 500 (budget 0) or monthly budget pays fees when fund cannot; month end leftover above 2 fees is invested in the broker account (budget cases only)",
+  "broker": "B_ALL base (ERC, 10% vol) monthly returns, 3 month block bootstrap; edge factor k in {1, 0.5, 0} applied to the mean; planning leverage = min(half Kelly of half-Sharpe planning case, 12% vol cap) applied as multiple of the 10% vol book; drawdown governor on index; leverage multiple capped at 1.5x of the 10% book (futures margin assumption, fractional contracts)",
+  "benchmark": "same cash flows into SPY, monthly bootstrap of 1995-2026 SPY returns (r27 daily_returns.csv)",
+  "targets": [100000]
+ }
+}

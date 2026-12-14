@@ -1,0 +1,28 @@
+{
+  "name": "r32 options as an expression of the desk's daily signals",
+  "frozen": "2026-11-09 before any run",
+  "data": "LSE vault daily option bars (open high low close volume, traded prints only, no bid ask, no IV, no delta, no open interest) for SPY and QQQ, 2020-01-02 to 2026-10-02, read from /Users/brain/lse-edge/options/cache/gamma. IWM options not cached, skipped. 1 minute option bars exist only for QQQ and SPY from 2022-11 but daily bars cover the same contracts, so daily bars are used. No new pull.",
+  "underlying_signals": {
+    "source": "algo/data/cache SPY, QQQ, _VIX, _VIX3M daily",
+    "D3a20": "z = close to close return / std of previous 20 daily returns (excluding today). Signal at close s when z > 2.5. Entry session s+1 close. Exit 20 sessions later. No overlap per underlying.",
+    "IBS": "RSI2 (ewm alpha 0.5) < 10 and IBS < 0.25 at close t, flat -> enter at close t. Exit at the close of the first later day with RSI2 > 50.",
+    "TOM": "last trading day of the month and close above 200 day average: enter that close, exit close of the 3rd session after."
+  },
+  "timing": "options and underlying both entered and exited at the daily close (option daily close print vs underlying close), so the paired comparison uses identical timestamps. Option last print is treated as the mid.",
+  "strike_selection": "Delta is not in the data. Delta is computed by Black Scholes only to choose the strike (implied vol inverted from that contract's own close print, r by year, q 1.3% SPY 0.6% QQQ). All P&L uses real printed option prices, not model prices. Candidates need volume >= 10 that day (fallback >= 1) and price >= 0.05. Nearest delta within 0.10 of target else no trade. Expiry: closest dte to the middle of the range among expiries with candidates.",
+  "rules": {
+    "O1": "D3a20 long call, target delta 0.40, dte 30-45, buy ask, hold 20 sessions or sell at dte <= 5, sell bid",
+    "O2": "D3a20 call debit spread long 0.50 delta short 0.25 delta, same expiry, same exit",
+    "O3": "IBS long call delta 0.60 dte 7-14, exit at rule exit (forced out when dte <= 1)",
+    "O4": "IBS bull put credit spread: short 0.30 delta put long 0.15 delta put, dte 7-14, exit at rule exit or when net loss reaches 50% of max loss (checked at daily close), forced out at dte <= 1",
+    "O5": "TOM long call delta 0.50, nearest expiry with dte >= 8, hold 3 sessions",
+    "O6": "Monthly cash secured put on SPY: enter at the first session after each standard monthly expiry (third Friday), on the next standard monthly expiry (dte 28-45), short 0.30 delta put, exit when dte <= 5 (buy ask). Sized with 100% of equity as collateral. (Entry timing fixed before any run: entering on the 1st of the month finds no standard monthly in 28-45 dte in most months.)",
+    "O6b": "O6 only when VIX close < VIX3M close on the entry day",
+    "O7": "Tail hedge: always hold one SPY put, delta -0.10, dte 60-90 (closest to 75), buy ask, roll (sell bid, buy new at ask) at first session with dte <= 30. Notional 100% of equity. Annual cost in % of notional and payoff on the 20 worst SPY close to close days since 2020-01-02"
+  },
+  "costs": "buy at ask sell at bid. No quotes exist anywhere in the vault so half spread = max(0.01, 1.0% of price) per leg, chosen from Roll estimates on prints (spread_est files, median 0.7% to 1.7% of price for 3 to 30 dollar options). Stress run at 3x. Commission 0.65 a contract per leg per side. Underlying 2bp per side.",
+  "sizing": "Options: 1% of equity at risk per trade (debit paid for long options and debit spreads, max loss for credit spreads), fractional contracts. Underlying paired: shares sized so a 2 ATR(14) distance equals 1% of equity (risk unit only, no stop), and also equal notional (shares = option contracts x 100).",
+  "stats": "trades, win rate, avg win, avg loss, payoff, return per trade on risk, annual return and Sharpe (daily series, zeros when flat, 1% risk), skew, best, worst, max drawdown, top 5% share, halves, last 2 years, t clustered by entry month, random entry placebo 500 draws (same count per underlying, holds resampled from real holds, seed 3232), Holm across O1 O2 O3 O4 O5 O6 O6b (count 7), deflated Sharpe with N=7 trials, paired difference vs underlying.",
+  "verdict_rule": "EDGE CANDIDATE needs positive mean, Holm p < 0.10 or (t >= 2 and placebo p < 0.05) and both halves positive and last 2 years not negative and n >= 20. WATCH is positive with t >= 1.5 or placebo p < 0.10. Else DEAD. Sample size warnings stated.",
+  "seed": 3232
+}

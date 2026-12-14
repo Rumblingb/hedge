@@ -1,0 +1,270 @@
+{
+ "bmo_rule": "hour<=9 before open same day; hour>=12 after close next RTH; unknown time uses ticker mode",
+ "costs": "NQ 0.25 slip + 0.305 comm per side, +0.25 on stops; stocks 5bp per side; double costs test",
+ "design": "2016-2021",
+ "holdout": "2022+",
+ "holm": "over all variants, two sided p from clustered t",
+ "last2y": "from 2024-12-13",
+ "peak_season": "report dates in days 12 to 32 after quarter end months Jan Apr Jul Oct, ie 12 Jan to 1 Feb etc: months Jan/Apr/Jul/Oct day 12 to day 32 (rolling)",
+ "placebo": "top 5 by abs t: random sides/days/ranks, 2000 draws",
+ "qqq_weights": {
+  "AAPL": 0.08,
+  "AMD": 0.015,
+  "AMZN": 0.055,
+  "AVGO": 0.05,
+  "GOOGL": 0.055,
+  "META": 0.035,
+  "MSFT": 0.085,
+  "NFLX": 0.025,
+  "NVDA": 0.09,
+  "TSLA": 0.03
+ },
+ "variants": [
+  {
+   "desc": "N2 daily P&L on mega cap reaction days vs other days, Welch diff",
+   "family": "1a",
+   "id": "E_N2_ED"
+  },
+  {
+   "desc": "signal c daily P&L on reaction days vs other days",
+   "family": "1a",
+   "id": "E_SC_ED"
+  },
+  {
+   "desc": "N2 on big days: abs weighted gap >=0.2pct vs other days",
+   "family": "1a",
+   "id": "E_N2_BIG"
+  },
+  {
+   "desc": "signal c on big days vs other days",
+   "family": "1a",
+   "id": "E_SC_BIG"
+  },
+  {
+   "desc": "trend day rate (r35 def) reaction days vs other",
+   "family": "1a",
+   "id": "E_TREND_ED"
+  },
+  {
+   "desc": "trend day rate in peak 3 weeks of earnings season vs rest",
+   "family": "1c",
+   "id": "E_TREND_PEAK"
+  },
+  {
+   "desc": "N2 P&L peak season vs rest",
+   "family": "1c",
+   "id": "E_N2_PEAK"
+  },
+  {
+   "desc": "signal c P&L peak season vs rest",
+   "family": "1c",
+   "id": "E_SC_PEAK"
+  },
+  {
+   "desc": "weighted combined gap abs>=x pct, trade at 09:35 open, stop other side of F5, exit 15:55",
+   "family": "1b",
+   "id": "G_cont_0p1",
+   "mode": "cont",
+   "x": 0.1
+  },
+  {
+   "desc": "weighted combined gap abs>=x pct, trade at 09:35 open, stop other side of F5, exit 15:55",
+   "family": "1b",
+   "id": "G_fade_0p1",
+   "mode": "fade",
+   "x": 0.1
+  },
+  {
+   "desc": "weighted combined gap abs>=x pct, trade at 09:35 open, stop other side of F5, exit 15:55",
+   "family": "1b",
+   "id": "G_cont_0p2",
+   "mode": "cont",
+   "x": 0.2
+  },
+  {
+   "desc": "weighted combined gap abs>=x pct, trade at 09:35 open, stop other side of F5, exit 15:55",
+   "family": "1b",
+   "id": "G_fade_0p2",
+   "mode": "fade",
+   "x": 0.2
+  },
+  {
+   "desc": "weighted combined gap abs>=x pct, trade at 09:35 open, stop other side of F5, exit 15:55",
+   "family": "1b",
+   "id": "G_cont_0p3",
+   "mode": "cont",
+   "x": 0.3
+  },
+  {
+   "desc": "weighted combined gap abs>=x pct, trade at 09:35 open, stop other side of F5, exit 15:55",
+   "family": "1b",
+   "id": "G_fade_0p3",
+   "mode": "fade",
+   "x": 0.3
+  },
+  {
+   "desc": "weighted combined gap abs>=x pct, trade at 09:35 open, stop other side of F5, exit 15:55",
+   "family": "1b",
+   "id": "G_cont_0p5",
+   "mode": "cont",
+   "x": 0.5
+  },
+  {
+   "desc": "weighted combined gap abs>=x pct, trade at 09:35 open, stop other side of F5, exit 15:55",
+   "family": "1b",
+   "id": "G_fade_0p5",
+   "mode": "fade",
+   "x": 0.5
+  },
+  {
+   "desc": "PEAD abs signal>=5pct, hold h days from reaction close, 5bp per side",
+   "family": "2",
+   "h": 5,
+   "id": "P_gap_5_drift",
+   "mode": "drift",
+   "sig": "gap",
+   "thr": 0.05
+  },
+  {
+   "desc": "PEAD abs signal>=5pct, hold h days from reaction close, 5bp per side",
+   "family": "2",
+   "h": 5,
+   "id": "P_gap_5_fade",
+   "mode": "fade",
+   "sig": "gap",
+   "thr": 0.05
+  },
+  {
+   "desc": "PEAD abs signal>=5pct, hold h days from reaction close, 5bp per side",
+   "family": "2",
+   "h": 10,
+   "id": "P_gap_10_drift",
+   "mode": "drift",
+   "sig": "gap",
+   "thr": 0.05
+  },
+  {
+   "desc": "PEAD abs signal>=5pct, hold h days from reaction close, 5bp per side",
+   "family": "2",
+   "h": 10,
+   "id": "P_gap_10_fade",
+   "mode": "fade",
+   "sig": "gap",
+   "thr": 0.05
+  },
+  {
+   "desc": "PEAD abs signal>=5pct, hold h days from reaction close, 5bp per side",
+   "family": "2",
+   "h": 20,
+   "id": "P_gap_20_drift",
+   "mode": "drift",
+   "sig": "gap",
+   "thr": 0.05
+  },
+  {
+   "desc": "PEAD abs signal>=5pct, hold h days from reaction close, 5bp per side",
+   "family": "2",
+   "h": 20,
+   "id": "P_gap_20_fade",
+   "mode": "fade",
+   "sig": "gap",
+   "thr": 0.05
+  },
+  {
+   "desc": "PEAD abs signal>=5pct, hold h days from reaction close, 5bp per side",
+   "family": "2",
+   "h": 5,
+   "id": "P_cc_5_drift",
+   "mode": "drift",
+   "sig": "cc",
+   "thr": 0.05
+  },
+  {
+   "desc": "PEAD abs signal>=5pct, hold h days from reaction close, 5bp per side",
+   "family": "2",
+   "h": 5,
+   "id": "P_cc_5_fade",
+   "mode": "fade",
+   "sig": "cc",
+   "thr": 0.05
+  },
+  {
+   "desc": "PEAD abs signal>=5pct, hold h days from reaction close, 5bp per side",
+   "family": "2",
+   "h": 10,
+   "id": "P_cc_10_drift",
+   "mode": "drift",
+   "sig": "cc",
+   "thr": 0.05
+  },
+  {
+   "desc": "PEAD abs signal>=5pct, hold h days from reaction close, 5bp per side",
+   "family": "2",
+   "h": 10,
+   "id": "P_cc_10_fade",
+   "mode": "fade",
+   "sig": "cc",
+   "thr": 0.05
+  },
+  {
+   "desc": "PEAD abs signal>=5pct, hold h days from reaction close, 5bp per side",
+   "family": "2",
+   "h": 20,
+   "id": "P_cc_20_drift",
+   "mode": "drift",
+   "sig": "cc",
+   "thr": 0.05
+  },
+  {
+   "desc": "PEAD abs signal>=5pct, hold h days from reaction close, 5bp per side",
+   "family": "2",
+   "h": 20,
+   "id": "P_cc_20_fade",
+   "mode": "fade",
+   "sig": "cc",
+   "thr": 0.05
+  },
+  {
+   "desc": "monthly rank top5 bottom5 equal weight, 12-1 momentum and/or surprise pct, 10bp round trip full turnover",
+   "family": "3",
+   "id": "M_mom_LS",
+   "kind": "LS",
+   "sig": "mom"
+  },
+  {
+   "desc": "monthly rank top5 bottom5 equal weight, 12-1 momentum and/or surprise pct, 10bp round trip full turnover",
+   "family": "3",
+   "id": "M_mom_L",
+   "kind": "L",
+   "sig": "mom"
+  },
+  {
+   "desc": "monthly rank top5 bottom5 equal weight, 12-1 momentum and/or surprise pct, 10bp round trip full turnover",
+   "family": "3",
+   "id": "M_sur_LS",
+   "kind": "LS",
+   "sig": "sur"
+  },
+  {
+   "desc": "monthly rank top5 bottom5 equal weight, 12-1 momentum and/or surprise pct, 10bp round trip full turnover",
+   "family": "3",
+   "id": "M_sur_L",
+   "kind": "L",
+   "sig": "sur"
+  },
+  {
+   "desc": "monthly rank top5 bottom5 equal weight, 12-1 momentum and/or surprise pct, 10bp round trip full turnover",
+   "family": "3",
+   "id": "M_combo_LS",
+   "kind": "LS",
+   "sig": "combo"
+  },
+  {
+   "desc": "monthly rank top5 bottom5 equal weight, 12-1 momentum and/or surprise pct, 10bp round trip full turnover",
+   "family": "3",
+   "id": "M_combo_L",
+   "kind": "L",
+   "sig": "combo"
+  }
+ ]
+}

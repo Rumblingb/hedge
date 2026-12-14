@@ -1,0 +1,7 @@
+market,window,trades_mine,trades_bt,net_mine,net_bt,days_differ,daily_corr
+"QQQ (Alpaca), 5m bars",1 year,230,230,13.21,13.21,0,1.0
+"QQQ (Alpaca), 5m bars",5 years,1172,1172,142.46,142.46,0,1.0
+"QQQ (Alpaca), 5m bars",all data,1341,1341,166.8,166.8,0,1.0
+"NQ futures, 5m bars from 1m",1 year,216,216,1836.49,1836.49,0,1.0
+"NQ futures, 5m bars from 1m",5 years,1143,1143,8987.02,8987.02,0,1.0
+"NQ futures, 5m bars from 1m",all data,2362,2363,12135.43,12198.57,1,0.99986
