@@ -336,6 +336,48 @@
       },
       "sizing": {},
       "governor": {}
+    },
+    {
+      "id": "L_INDMOM6",
+      "status": "WATCH_PAPER",
+      "account": "BROKER",
+      "rules": "industry-momentum.md variant: same but 126 day return. Source: Rumblingb fork awesome-chatgpt-trading, port tested in L4c.",
+      "source_report": "r41_swarm/L4c_forks_rest/REPORT.md",
+      "module": "edge_swarm.signals.watch",
+      "expected": {
+        "active_day_mean": 0.000507,
+        "active_day_sd": 0.014732
+      },
+      "sizing": {},
+      "governor": {}
+    },
+    {
+      "id": "L_COMMOM",
+      "status": "WATCH_PAPER",
+      "account": "BROKER",
+      "rules": "commodity-momentum.md: ETF stand ins GLD SLV USO UNG DBA DBC (not roll adjusted futures); 252 day return; long top third (2), short bottom third (2), equal weights; monthly. Equal risk weights from the guide approximated by equal dollar (stated deviation). Source: Rumblingb fork awesome-chatgpt-trading, port tested in L4c.",
+      "source_report": "r41_swarm/L4c_forks_rest/REPORT.md",
+      "module": "edge_swarm.signals.watch",
+      "expected": {
+        "active_day_mean": 0.000527,
+        "active_day_sd": 0.021864
+      },
+      "sizing": {},
+      "governor": {}
+    },
+    {
+      "id": "L_VIXBASIS_SIGN",
+      "status": "WATCH_PAPER",
+      "account": "BROKER",
+      "rules": "vix-futures-basis.md variant with no threshold: long SVXY while VIX3M > VIX (contango), else cash. Source: Rumblingb fork awesome-chatgpt-trading, port tested in L4c.",
+      "source_report": "r41_swarm/L4c_forks_rest/REPORT.md",
+      "module": "edge_swarm.signals.watch",
+      "expected": {
+        "active_day_mean": 0.001408,
+        "active_day_sd": 0.028717
+      },
+      "sizing": {},
+      "governor": {}
     }
   ]
 }

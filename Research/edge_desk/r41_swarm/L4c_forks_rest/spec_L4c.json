@@ -1,0 +1,20 @@
+{
+ "not_tested": "currency value, fx carry, dollar carry, commodity term structure (need rates or futures curves); accrual, asset growth, piotroski, quality, value book to market, short interest, post earnings drift, earnings announcement premium, residual momentum (need fundamentals, filing dates or clean stock panel); crypto cross sectional factors and funding basis (need coin universe and perp history); dispersion (options); all market microstructure guides (order book data); optimal execution; prediction market mispricing; value and momentum everywhere (value leg needs fundamentals); overnight vs intraday on NQ and ES (minute data is RTH only so no overnight leg)",
+ "protocol": "weights at close t earn t+1; 2 bp a side on turnover (double cost 4 bp); cash and risk free 0; no borrow cost; design 2005 to 2016 (first half if start after 2012), holdout after, last2y from 2024-12-13; t clustered by week; Holm across all strategies below; placebo = 500 circular shifts of weights on the 3 largest |t|; book = N2 plus signal c from r38 as in r40",
+ "seed": 43,
+ "strategies": {
+  "L_COMMOM": "commodity-momentum.md: ETF stand ins GLD SLV USO UNG DBA DBC (not roll adjusted futures); 252 day return; long top third (2), short bottom third (2), equal weights; monthly. Equal risk weights from the guide approximated by equal dollar (stated deviation)",
+  "L_COMSKEW": "commodity-skewness.md: same 6 ETFs; skewness of 252 days of daily returns; long the 2 most negative, short the 2 most positive; monthly",
+  "L_CURMOM12": "currency-momentum.md: FXE FXY FXB FXA FXC against USD (ETF total return, no carry split); 252 day return; long top 2 short bottom 2 (a third of 5, rounded up); monthly",
+  "L_CURMOM3": "currency-momentum.md variant: 63 day return",
+  "L_HIGH52_SP65": "52-week-high.md: 65 large US stocks (today's large caps, survivor biased); score price / max price of past 252 days; long top 30 percent short bottom 30 percent equal weight; monthly",
+  "L_INDMOM12": "industry-momentum.md: 15 sector ETFs XLB XLE XLF XLI XLK XLP XLU XLV XLY IYR SMH XBI ITB KRE XME; rank by 252 day return; hold top 3 equally; monthly",
+  "L_INDMOM12_CASH": "industry-momentum.md optional rule: as INDMOM12 but a leader with negative 252 day return is replaced by cash",
+  "L_INDMOM6": "industry-momentum.md variant: same but 126 day return",
+  "L_VIXBASIS": "vix-futures-basis.md proxy: no futures data. front = VIX + (VIX3M - VIX)*21/63, roll = (front - VIX)/21 per day. Roll > +0.10 -> long SVXY (short vol); roll < -0.10 -> long VIXY (long vol); else cash. Index hedge omitted. VIXY exists from 2011 only",
+  "L_VIXBASIS_SIGN": "vix-futures-basis.md variant with no threshold: long SVXY while VIX3M > VIX (contango), else cash"
+ },
+ "study": "L4c: remaining testable guides from awesome-chatgpt-trading (rules in words, no code). Same protocol as L4b. Ports are of the words in each guide; where a guide gives a range the first value is primary and the rest are variants listed here. No tuning.",
+ "tuner": "first 70 percent of days pick best net Sharpe over the grid, score once on the last 30 percent. Grids: INDMOM lookback {126,252} x top {2,3,4}; COMMOM lookback {63,126,252}; CURMOM lookback {21,63,126,252}",
+ "verdicts": "EDGE: Holm < 0.05, positive in design, holdout, last2y, double cost, placebo p < 0.05 (if run), not survivor biased. WATCH: mean > 0, Sharpe > 0.3, positive holdout and last2y. DEAD otherwise. Survivor biased universes capped at WATCH_BIASED."
+}
