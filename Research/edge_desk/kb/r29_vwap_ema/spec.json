@@ -1,0 +1,28 @@
+{
+  "name": "r29_vwap_ema",
+  "frozen_on": "2026-11-06",
+  "no_variants_added_after_results": true,
+  "data": "NQ.F and ES.F 1m full parquet, plus ext parquet for timestamps after the end of full; regular hours 09:30 to 16:00 ET; session VWAP from 09:30 with real volume, typical price (H+L+C)/3; 5m and 15m bars aligned to 09:30 and built from 1m bars",
+  "universe": "sessions with at least 300 regular hour 1m bars, at least 14 earlier valid sessions, not inside a quarterly roll window (same filters as algo/noise_stop05.py); same days for every variant",
+  "costs_per_side_points": {"NQ": "0.25 + 0.305", "ES": "0.25 + 0.122"},
+  "stop_exit_extra": "1 tick (0.25) on stop exits",
+  "execution": "signals use completed bars only; fill at the open of the first 1m bar at or after the bar end; flat at the open of the 15:55 bar; latency test shifts every fill one 1m bar later",
+  "indicator_choices": "EMAs (span n, adjust false) run continuously over the concatenated regular hours bars of all sessions (no daily reset), cross events only counted between two bars of the same session; ATR(14) Wilder smoothing on 5m bars, also continuous, true range uses previous close within the session",
+  "variants": {
+    "X1": "EMA 9/21 on 5m bars; long when EMA9 crosses above EMA21, short when below; always in from the first cross on a bar ending 09:45 ET or later; exit and reverse on opposite cross; flat 15:55",
+    "X2": "X1 but target is long only if the bar close is above session VWAP, short only if below, otherwise flat; evaluated every 5m bar",
+    "X3": "EMA 20/50 on 15m bars, same mechanics as X1",
+    "X4": "X3 with the VWAP filter as X2",
+    "V1": "5m close crosses VWAP (previous close at or below and close above for long, mirror for short); reverse on opposite cross; start 09:45; flat 15:55",
+    "V2": "V1 position held only when it agrees with 15m EMA20 vs EMA50 (latest completed 15m bar), else flat",
+    "V3": "on a completed 5m bar ending 09:45 to 15:50: EMA9 above EMA21, previous 5m close above VWAP, this bar low at or below VWAP and close above VWAP: long at next 1m open; stop = VWAP of the signal bar minus 0.5 x ATR14(5m); target entry + 2R with R = entry minus stop; same bar stop and target counts as stop; gap through stop fills at the open; mirror for shorts; one position at a time; at most 2 entries a day; flat 15:55",
+    "V4": "V3 with entries 09:45 to 11:30 ET (signal bar end up to 11:30)",
+    "M1": "C30 trades from algo/noise_stop05.py simulate() with stop None; keep a trade only when 5m EMA9 vs EMA21 at the entry check bar agrees with the trade side; costs rebuilt from gross points; paired against unfiltered C30 on the same days"
+  },
+  "statistics": "net points per trade, per day, per week; t from weekly sums of daily net (all universe days, zero when flat), two sided normal p; Holm across all 9 variants (X1 X2 X3 X4 V1 V2 V3 V4 M1) separately per market; placebo 1000 random per trade direction flips of gross points with the same timing and costs, chance score is the share of placebo totals at or above actual; design 2016 to 2021, holdout 2022 onward; last 2 years = final 730 days of data",
+  "verdict_rule": {
+    "EDGE CANDIDATE": "NQ net per trade > 0 in design and in holdout, Holm adjusted p < 0.10 on full sample, chance score < 0.05, net per trade > 0 at double costs, and ES full and ES holdout net per trade > 0",
+    "WATCH": "NQ full and holdout net per trade > 0 and (raw p < 0.05 or chance score < 0.05) but not all EDGE CANDIDATE conditions",
+    "DEAD": "everything else"
+  }
+}

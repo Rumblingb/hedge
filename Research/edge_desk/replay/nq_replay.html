@@ -1,0 +1,213 @@
+<title>NQ Trade Replay</title>
+<meta name="claude:search" content="A candlestick trade replay for NQ futures over the last 30 sessions. Pick a day from a strip of coloured cells and see each backtested trade drawn on 5 minute candles with entries, exits, stops, noise bands, VWAP and the Asia open, in UK time. Works like a TradingView chart with trade markers and a trade log beneath.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a trader's review screen
+   IDEA a replay chart on a trading terminal, one day at a time
+   PICTURE the 5 minute candle chart with every trade drawn on it
+   COLOUR deep sea ground, pale candles, sky for N2, yellow, violet, signal pink for the other rules
+   TYPE Hanken Grotesk 800 for figures and title, Hanken Grotesk text
+   LAYOUT title and 30 session figures across the top, day strip, full width chart, trade log; phone stacks in that order */
+:root{color-scheme:dark;--bg:#0a2540;--panel:#0f2d4d;--line:#1d4369;--ink:#ffffff;--soft:#a9c3dc;--sky:#8fd3ff;--pink:#ff5c8a;--yel:#f7e463;--vio:#c7a6ff;--win:#5fe0b0;--loss:#ff7a7a}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;padding-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+.lede{color:var(--soft);margin:8px 0 0;max-width:64ch}
+.figs{display:grid;grid-template-columns:repeat(3,auto);gap:4px 28px}
+.fig b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig span{font-size:13px;color:var(--soft)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}
+.tog{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.tog i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.tog[aria-pressed=false]{opacity:.45}
+.tog:focus-visible,.day:focus-visible,.zoom:focus-visible,.nav:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px}
+.day{border:1px solid transparent;border-radius:4px;padding:5px 2px;text-align:center;font:inherit;font-size:13px;line-height:1.2;color:var(--ink);cursor:pointer;background:#123456}
+.day small{display:block;color:var(--soft);font-size:11px}
+.day[aria-current=true]{border-color:#fff}
+.day.lite small{color:#0a2540}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;margin:18px 0 8px}
+.bar h2{font-size:22px;font-weight:600;margin:0}
+.zooms{display:flex;flex-wrap:wrap;gap:6px}
+.zoom,.nav{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--soft);font:inherit;font-size:14px;cursor:pointer}
+.zoom:hover,.nav:hover{color:#fff;border-color:var(--soft)}
+#chart{position:relative;height:min(62vh,560px);min-height:360px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:16px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--soft);font-weight:400;font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.w{color:var(--win)}.l{color:var(--loss)}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px}
+h3{font-size:18px;font-weight:600;margin:0 0 6px}
+.note{color:var(--soft);font-size:14px;max-width:70ch}
+.empty{color:var(--soft);padding:12px 0}
+@media(max-width:860px){.top{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px}.fig b{font-size:22px}table{font-size:13px}th,td{padding:6px 5px}#chart{height:400px}}
+</style>
+
+<div class="band">
+  <div class="top">
+    <div>
+      <h1>NQ Trade Replay</h1>
+      <p class="lede" id="lede">Every backtested trade from the last 30 sessions, drawn on 5 minute candles in UK time. Pick a day below.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div class="controls" id="togs"></div>
+  <div class="days" id="days" role="group" aria-label="Sessions"></div>
+
+  <div class="bar">
+    <h2 id="dayTitle">Loading</h2>
+    <div class="zooms">
+      <button class="nav" id="prev" type="button">Previous day</button>
+      <button class="nav" id="next" type="button">Next day</button>
+      <button class="zoom" data-z="all" type="button">Whole session</button>
+      <button class="zoom" data-z="asia" type="button">Asia</button>
+      <button class="zoom" data-z="open" type="button">US open</button>
+      <button class="zoom" data-z="close" type="button">US close</button>
+    </div>
+  </div>
+  <div id="chart"><div id="msg">Loading 400 KB of 5 minute bars</div></div>
+  <div class="legend">
+    <span><i style="border-color:var(--sky)"></i>Noise bands (N2 buy above, sell below)</span>
+    <span><i style="border-color:#ffffff;border-top-style:dotted"></i>VWAP at each check</span>
+    <span><i style="border-color:var(--pink);border-top-style:dashed"></i>Asia open</span>
+    <span><i style="border-color:var(--loss);border-top-style:dashed"></i>Stop while in a trade</span>
+  </div>
+</div>
+
+<div class="band cols">
+  <div>
+    <h3>Trades this session</h3>
+    <div class="scroll"><table id="tt"></table></div>
+  </div>
+  <div>
+    <h3>All 30 sessions</h3>
+    <div class="scroll"><table id="st"></table></div>
+    <p class="note">Net points per NQ contract after 1 tick slippage and commission each side, plus a tick on stops. Dollars are at 3 MNQ ($6 a point). This is a backtest replay on LSE minute data, not your fills. Data ends at 11:12 UK on 10 Dec.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+{
+const RULES=[
+ {k:'n2',name:'N2 noise breakout',col:'#8fd3ff',tag:'Proven edge'},
+ {k:'b3',name:'Opening range failed break fade',col:'#f7e463',tag:'Lead, not proven'},
+ {k:'c3',name:'Last hour first pullback',col:'#c7a6ff',tag:'Lead, not proven'},
+ {k:'a2',name:'Asia fade to the open',col:'#ff5c8a',tag:'Dead, loses'}];
+const on={n2:true,b3:true,c3:true,a2:true};
+const ukT=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'});
+const ukD=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',day:'numeric',month:'short'});
+const etD=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
+const hm=t=>ukT.format(new Date(t*1000));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sgn=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('en-GB',{maximumFractionDigits:1});
+const usd=v=>(v<0?'−':'+')+'$'+Math.abs(Math.round(v)).toLocaleString('en-GB');
+const snap=t=>t-(t%300);
+let D,S=[],cur=0,chart,cs,extra=[],plines=[];
+
+function sessions(){
+  const b=D.bars;let g=[b[0]];const out=[];
+  for(let i=1;i<b.length;i++){if(b[i][0]-b[i-1][0]>1800){out.push(g);g=[]}g.push(b[i])}
+  out.push(g);
+  return out.map(bars=>{const t0=bars[0][0],t1=bars[bars.length-1][0]+300;
+    const date=etD.format(new Date((t1-60)*1000));
+    const tr={};RULES.forEach(r=>tr[r.k]=(D[r.k]||[]).filter(x=>x.et>=t0&&x.et<t1));
+    return {bars,t0,t1,date,tr,n2:tr.n2.reduce((a,x)=>a+x.pts,0)}});
+}
+
+function figs(){
+  const n=D.n2,p=n.reduce((a,x)=>a+x.pts,0),w=n.filter(x=>x.pts>0).length;
+  document.getElementById('figs').innerHTML=[[sgn(p),'N2 net points, 30 sessions'],[n.length,'N2 trades, '+w+' winners'],[usd(p*6),'N2 at 3 MNQ']].map(f=>'<div class="fig"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join('');
+}
+
+function togs(){
+  const el=document.getElementById('togs');
+  el.innerHTML=RULES.map(r=>'<button class="tog" type="button" aria-pressed="true" data-k="'+r.k+'"><i style="background:'+r.col+'"></i>'+esc(r.name)+'</button>').join('');
+  el.onclick=e=>{const b=e.target.closest('.tog');if(!b)return;on[b.dataset.k]=!on[b.dataset.k];b.setAttribute('aria-pressed',on[b.dataset.k]);draw()};
+}
+
+function days(){
+  const el=document.getElementById('days');
+  el.innerHTML=S.map((s,i)=>{const v=s.n2,has=s.tr.n2.length;
+    const bg=!has?'#123456':v>0?'color-mix(in srgb,#8fd3ff '+Math.min(85,25+v/4)+'%,#0a2540)':'color-mix(in srgb,#ff5c8a '+Math.min(85,25-v/4)+'%,#0a2540)';
+    const d=new Date(s.date+'T12:00:00Z');
+    const fg=has&&v>120?';color:#0a2540':'';
+    return '<button class="day'+(fg?' lite':'')+'" type="button" data-i="'+i+'" style="background:'+bg+fg+'" title="'+esc(s.date)+'"><small>'+esc(d.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}))+'</small>'+d.getUTCDate()+'<small>'+(has?esc(sgn(Math.round(v))):'none')+'</small></button>'}).join('');
+  el.onclick=e=>{const b=e.target.closest('.day');if(b)pick(+b.dataset.i)};
+}
+
+function mk(){
+  const el=document.getElementById('chart');document.getElementById('msg').remove();
+  chart=LightweightCharts.createChart(el,{autoSize:true,
+    layout:{background:{type:'solid',color:'#0a2540'},textColor:'#a9c3dc',fontFamily:'Hanken Grotesk, system-ui, sans-serif',fontSize:12},
+    grid:{vertLines:{color:'#123456'},horzLines:{color:'#123456'}},
+    rightPriceScale:{borderColor:'#1d4369'},
+    timeScale:{borderColor:'#1d4369',timeVisible:true,secondsVisible:false,tickMarkFormatter:(t,k)=>k<3?ukD.format(new Date(t*1000)):hm(t)},
+    localization:{timeFormatter:t=>ukD.format(new Date(t*1000))+' '+hm(t)},
+    crosshair:{mode:0}});
+  cs=chart.addCandlestickSeries({upColor:'#d9e6f2',downColor:'#3d6a99',borderUpColor:'#d9e6f2',borderDownColor:'#3d6a99',wickUpColor:'#9fb8cf',wickDownColor:'#5a82ad',priceLineVisible:false});
+}
+function line(data,o){const s=chart.addLineSeries(Object.assign({lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false},o));s.setData(data);extra.push(s);return s}
+
+function draw(){
+  const s=S[cur];
+  extra.forEach(x=>chart.removeSeries(x));extra=[];plines.forEach(p=>cs.removePriceLine(p));plines=[];
+  cs.setData(s.bars.map(b=>({time:b[0],open:b[1],high:b[2],low:b[3],close:b[4]})));
+  const bd=(D.bands||{})[s.date];
+  if(bd&&on.n2){line(bd.map(x=>({time:x[0],value:x[1]})),{color:'#8fd3ff',lineType:1,lineWidth:1});line(bd.map(x=>({time:x[0],value:x[2]})),{color:'#8fd3ff',lineType:1,lineWidth:1})}
+  const vw=(D.vwap||{})[s.date];
+  if(vw&&on.n2)line(vw.map(x=>({time:x[0],value:x[1]})),{color:'#ffffff',lineStyle:1,lineWidth:1});
+  const ao=(D.asia_open||{})[s.date];
+  if(ao)plines.push(cs.createPriceLine({price:ao,color:'#ff5c8a',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'Asia open'}));
+  const marks=[];
+  RULES.forEach(r=>{if(!on[r.k])return;s.tr[r.k].forEach(x=>{
+    const a=snap(x.et),z=Math.max(snap(x.xt),a+300),up=x.d>0;
+    line([{time:a,value:x.ep},{time:z,value:x.xp}],{color:r.col,lineWidth:2});
+    if(x.sl)line([{time:a,value:x.sl},{time:z,value:x.sl}],{color:'#ff7a7a',lineStyle:2,lineWidth:1});
+    marks.push({time:a,position:up?'belowBar':'aboveBar',color:r.col,shape:up?'arrowUp':'arrowDown',text:(up?'Buy ':'Sell ')+r.k.toUpperCase()});
+    marks.push({time:z,position:up?'aboveBar':'belowBar',color:x.pts>0?'#5fe0b0':'#ff7a7a',shape:'circle',text:sgn(Math.round(x.pts))});
+  })});
+  marks.sort((p,q)=>p.time-q.time);cs.setMarkers(marks);
+  chart.timeScale().fitContent();
+  const d=new Date(s.date+'T12:00:00Z');
+  document.getElementById('dayTitle').textContent='Session ending '+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+  table(s);
+}
+function zoom(z){const s=S[cur],h=3600;const r={asia:[0,9*h],open:[15*h,18*h],close:[19.5*h,23*h]}[z];
+  if(!r){chart.timeScale().fitContent();return}
+  chart.timeScale().setVisibleRange({from:s.t0+r[0],to:Math.min(s.t1,s.t0+r[1])});}
+
+function table(s){
+  const rows=[];RULES.forEach(r=>{if(on[r.k])s.tr[r.k].forEach(x=>rows.push([r,x]))});
+  rows.sort((a,b)=>a[1].et-b[1].et);
+  const t=document.getElementById('tt');
+  if(!rows.length){t.innerHTML='<tr><td class="empty">No trades from the selected rules this session.</td></tr>';return}
+  const why={stop:'Stop',band:'Back inside band',vwap:'Crossed VWAP',flat:'Flat at close',target:'Target'};
+  t.innerHTML='<thead><tr><th>Rule</th><th>Side</th><th>In (UK)</th><th class="n">Entry</th><th>Out</th><th class="n">Exit</th><th>Why out</th><th class="n">Points</th><th class="n">3 MNQ</th></tr></thead><tbody>'+
+   rows.map(([r,x])=>{const c=x.pts>0?'w':'l';return '<tr><td><span style="color:'+r.col+'">■</span> '+esc(r.k.toUpperCase())+(x.re?' re-entry':'')+'</td><td>'+(x.d>0?'Long':'Short')+'</td><td>'+hm(x.et)+'</td><td class="n">'+x.ep.toLocaleString('en-GB')+'</td><td>'+hm(x.xt)+'</td><td class="n">'+x.xp.toLocaleString('en-GB')+'</td><td>'+esc(why[x.r]||x.r)+'</td><td class="n '+c+'">'+sgn(x.pts)+'</td><td class="n '+c+'">'+usd(x.pts*6)+'</td></tr>'}).join('')+'</tbody>';
+}
+function summary(){
+  document.getElementById('st').innerHTML='<thead><tr><th>Rule</th><th class="n">Trades</th><th class="n">Won</th><th class="n">Points</th><th class="n">3 MNQ</th><th>Status</th></tr></thead><tbody>'+
+   RULES.map(r=>{const a=D[r.k]||[],p=a.reduce((s,x)=>s+x.pts,0),c=p>0?'w':'l';return '<tr><td><span style="color:'+r.col+'">■</span> '+esc(r.name)+'</td><td class="n">'+a.length+'</td><td class="n">'+a.filter(x=>x.pts>0).length+'</td><td class="n '+c+'">'+sgn(p)+'</td><td class="n '+c+'">'+usd(p*6)+'</td><td>'+esc(r.tag)+'</td></tr>'}).join('')+'</tbody>';
+}
+function pick(i){cur=Math.max(0,Math.min(S.length-1,i));document.querySelectorAll('.day').forEach((b,j)=>b.setAttribute('aria-current',j===cur));draw()}
+
+document.querySelector('.zooms').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='prev')pick(cur-1);else if(b.id==='next')pick(cur+1);else zoom(b.dataset.z)};
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')pick(cur-1);if(e.key==='ArrowRight')pick(cur+1)});
+
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;S=sessions();figs();togs();days();summary();mk();
+  let i=S.length-1;while(i>0&&!S[i].tr.n2.length)i--;pick(i);
+}).catch(err=>{document.getElementById('msg').textContent='Could not load the data: '+err.message});
+}
+</script>

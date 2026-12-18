@@ -1,0 +1,1946 @@
+{
+ "costs": {
+  "6E": {
+   "mult": 125000,
+   "side_pts": 7.000000000000001e-05
+  },
+  "ES": {
+   "mult": 50,
+   "side_pts": 0.372
+  },
+  "GC": {
+   "mult": 100,
+   "side_pts": 0.125
+  },
+  "NQ": {
+   "mult": 20,
+   "side_pts": 0.5549999999999999
+  },
+  "RTY": {
+   "mult": 50,
+   "side_pts": 0.15000000000000002
+  }
+ },
+ "dates_source": "CPI NFP 10Y30Y auctions from local econ_calendar_us.parquet (exact dates, 08:30 ET and 13:00 ET assumed); FOMC from r38 fomc_dates.csv scheduled only",
+ "design": "2016-01-01..2021-12-31",
+ "gate": "design Sharpe>1 and >=15 design trades promote to holdout Holm",
+ "holdout": "2022-01-01..end of data, last2y reported",
+ "lane": "W1C",
+ "sharpe": "annualised sqrt(252) daily Sharpe over ALL trading days, zeros on no-trade days; entry at open of the bar at trade time, exit at close of last held bar; no stops; costs 2x side per round trip; double-cost check",
+ "stage2": "top10 stage1 families1-3 by design Sharpe (>=20 design trades) each split 4 ways by prior-day VIX level and VIX/VIX3M (above/below design median); 40 extra cells counted in N",
+ "stats": "Holm on design one-sided t p over all tested cells; Holm on holdout p over gated; deflated Sharpe (Bailey-Lopez de Prado) N=all cells; placebo 500 random non-event days same clock for top5 by design Sharpe (>=15 trades)",
+ "variants": [
+  {
+   "dates": "FOMC",
+   "dir": 1,
+   "fam": 1,
+   "id": "V001",
+   "inst": "NQ",
+   "kind": "fixed",
+   "name": "FOMC_drift_long_12:00-14:00ET",
+   "tin": [
+    "ET",
+    "12:00"
+   ],
+   "tout": [
+    "ET",
+    "14:00"
+   ]
+  },
+  {
+   "dates": "FOMC",
+   "dir": 1,
+   "fam": 1,
+   "id": "V002",
+   "inst": "ES",
+   "kind": "fixed",
+   "name": "FOMC_drift_long_12:00-14:00ET",
+   "tin": [
+    "ET",
+    "12:00"
+   ],
+   "tout": [
+    "ET",
+    "14:00"
+   ]
+  },
+  {
+   "dates": "FOMC",
+   "fam": 1,
+   "h": 5,
+   "id": "V003",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "mom",
+   "name": "FOMC_react5_mom_to16:00ET",
+   "t": [
+    "ET",
+    "14:00"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "FOMC",
+   "fam": 1,
+   "h": 5,
+   "id": "V004",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "rev",
+   "name": "FOMC_react5_rev_to16:00ET",
+   "t": [
+    "ET",
+    "14:00"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "FOMC",
+   "fam": 1,
+   "h": 15,
+   "id": "V005",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "mom",
+   "name": "FOMC_react15_mom_to16:00ET",
+   "t": [
+    "ET",
+    "14:00"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "FOMC",
+   "fam": 1,
+   "h": 15,
+   "id": "V006",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "rev",
+   "name": "FOMC_react15_rev_to16:00ET",
+   "t": [
+    "ET",
+    "14:00"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "FOMC",
+   "fam": 1,
+   "h": 5,
+   "id": "V007",
+   "inst": "ES",
+   "kind": "react",
+   "mode": "mom",
+   "name": "FOMC_react5_mom_to16:00ET",
+   "t": [
+    "ET",
+    "14:00"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "FOMC",
+   "fam": 1,
+   "h": 5,
+   "id": "V008",
+   "inst": "ES",
+   "kind": "react",
+   "mode": "rev",
+   "name": "FOMC_react5_rev_to16:00ET",
+   "t": [
+    "ET",
+    "14:00"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "FOMC",
+   "fam": 1,
+   "h": 15,
+   "id": "V009",
+   "inst": "ES",
+   "kind": "react",
+   "mode": "mom",
+   "name": "FOMC_react15_mom_to16:00ET",
+   "t": [
+    "ET",
+    "14:00"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "FOMC",
+   "fam": 1,
+   "h": 15,
+   "id": "V010",
+   "inst": "ES",
+   "kind": "react",
+   "mode": "rev",
+   "name": "FOMC_react15_rev_to16:00ET",
+   "t": [
+    "ET",
+    "14:00"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "CPI",
+   "fam": 1,
+   "h": 5,
+   "id": "V011",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "mom",
+   "name": "CPI_react5_mom_to09:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "09:30"
+   ]
+  },
+  {
+   "dates": "CPI",
+   "fam": 1,
+   "h": 5,
+   "id": "V012",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "mom",
+   "name": "CPI_react5_mom_to10:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "10:30"
+   ]
+  },
+  {
+   "dates": "CPI",
+   "fam": 1,
+   "h": 5,
+   "id": "V013",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "rev",
+   "name": "CPI_react5_rev_to09:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "09:30"
+   ]
+  },
+  {
+   "dates": "CPI",
+   "fam": 1,
+   "h": 5,
+   "id": "V014",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "rev",
+   "name": "CPI_react5_rev_to10:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "10:30"
+   ]
+  },
+  {
+   "dates": "CPI",
+   "fam": 1,
+   "h": 15,
+   "id": "V015",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "mom",
+   "name": "CPI_react15_mom_to09:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "09:30"
+   ]
+  },
+  {
+   "dates": "CPI",
+   "fam": 1,
+   "h": 15,
+   "id": "V016",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "mom",
+   "name": "CPI_react15_mom_to10:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "10:30"
+   ]
+  },
+  {
+   "dates": "CPI",
+   "fam": 1,
+   "h": 15,
+   "id": "V017",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "rev",
+   "name": "CPI_react15_rev_to09:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "09:30"
+   ]
+  },
+  {
+   "dates": "CPI",
+   "fam": 1,
+   "h": 15,
+   "id": "V018",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "rev",
+   "name": "CPI_react15_rev_to10:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "10:30"
+   ]
+  },
+  {
+   "dates": "NFP",
+   "fam": 1,
+   "h": 5,
+   "id": "V019",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "mom",
+   "name": "NFP_react5_mom_to09:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "09:30"
+   ]
+  },
+  {
+   "dates": "NFP",
+   "fam": 1,
+   "h": 5,
+   "id": "V020",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "mom",
+   "name": "NFP_react5_mom_to10:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "10:30"
+   ]
+  },
+  {
+   "dates": "NFP",
+   "fam": 1,
+   "h": 5,
+   "id": "V021",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "rev",
+   "name": "NFP_react5_rev_to09:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "09:30"
+   ]
+  },
+  {
+   "dates": "NFP",
+   "fam": 1,
+   "h": 5,
+   "id": "V022",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "rev",
+   "name": "NFP_react5_rev_to10:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "10:30"
+   ]
+  },
+  {
+   "dates": "NFP",
+   "fam": 1,
+   "h": 15,
+   "id": "V023",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "mom",
+   "name": "NFP_react15_mom_to09:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "09:30"
+   ]
+  },
+  {
+   "dates": "NFP",
+   "fam": 1,
+   "h": 15,
+   "id": "V024",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "mom",
+   "name": "NFP_react15_mom_to10:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "10:30"
+   ]
+  },
+  {
+   "dates": "NFP",
+   "fam": 1,
+   "h": 15,
+   "id": "V025",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "rev",
+   "name": "NFP_react15_rev_to09:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "09:30"
+   ]
+  },
+  {
+   "dates": "NFP",
+   "fam": 1,
+   "h": 15,
+   "id": "V026",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "rev",
+   "name": "NFP_react15_rev_to10:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "10:30"
+   ]
+  },
+  {
+   "dates": "CPI",
+   "fam": 1,
+   "h": 5,
+   "id": "V027",
+   "inst": "ES",
+   "kind": "react",
+   "mode": "mom",
+   "name": "CPI_react5_mom_to10:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "10:30"
+   ]
+  },
+  {
+   "dates": "CPI",
+   "fam": 1,
+   "h": 5,
+   "id": "V028",
+   "inst": "ES",
+   "kind": "react",
+   "mode": "rev",
+   "name": "CPI_react5_rev_to10:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "10:30"
+   ]
+  },
+  {
+   "dates": "NFP",
+   "fam": 1,
+   "h": 5,
+   "id": "V029",
+   "inst": "ES",
+   "kind": "react",
+   "mode": "mom",
+   "name": "NFP_react5_mom_to10:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "10:30"
+   ]
+  },
+  {
+   "dates": "NFP",
+   "fam": 1,
+   "h": 5,
+   "id": "V030",
+   "inst": "ES",
+   "kind": "react",
+   "mode": "rev",
+   "name": "NFP_react5_rev_to10:30ET",
+   "t": [
+    "ET",
+    "08:30"
+   ],
+   "tout": [
+    "ET",
+    "10:30"
+   ]
+  },
+  {
+   "dates": "AUC",
+   "fam": 1,
+   "h": 5,
+   "id": "V031",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "mom",
+   "name": "AUC1030Y_react5_mom_to13:30ET",
+   "t": [
+    "ET",
+    "13:00"
+   ],
+   "tout": [
+    "ET",
+    "13:30"
+   ]
+  },
+  {
+   "dates": "AUC",
+   "fam": 1,
+   "h": 5,
+   "id": "V032",
+   "inst": "NQ",
+   "kind": "react",
+   "mode": "rev",
+   "name": "AUC1030Y_react5_rev_to13:30ET",
+   "t": [
+    "ET",
+    "13:00"
+   ],
+   "tout": [
+    "ET",
+    "13:30"
+   ]
+  },
+  {
+   "dates": "ME",
+   "dir": 1,
+   "fam": 2,
+   "id": "V033",
+   "inst": "NQ",
+   "kind": "fixed",
+   "name": "ME_lasthour_long",
+   "tin": [
+    "ET",
+    "15:00"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ME",
+   "dir": 1,
+   "fam": 2,
+   "id": "V034",
+   "inst": "ES",
+   "kind": "fixed",
+   "name": "ME_lasthour_long",
+   "tin": [
+    "ET",
+    "15:00"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "QE",
+   "dir": 1,
+   "fam": 2,
+   "id": "V035",
+   "inst": "NQ",
+   "kind": "fixed",
+   "name": "QE_lasthour_long",
+   "tin": [
+    "ET",
+    "15:00"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "QE",
+   "dir": 1,
+   "fam": 2,
+   "id": "V036",
+   "inst": "ES",
+   "kind": "fixed",
+   "name": "QE_lasthour_long",
+   "tin": [
+    "ET",
+    "15:00"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "M1",
+   "dir": 1,
+   "fam": 2,
+   "id": "V037",
+   "inst": "NQ",
+   "kind": "fixed",
+   "name": "M1_firsthour_long",
+   "tin": [
+    "ET",
+    "09:30"
+   ],
+   "tout": [
+    "ET",
+    "10:30"
+   ]
+  },
+  {
+   "dates": "M1",
+   "dir": 1,
+   "fam": 2,
+   "id": "V038",
+   "inst": "ES",
+   "kind": "fixed",
+   "name": "M1_firsthour_long",
+   "tin": [
+    "ET",
+    "09:30"
+   ],
+   "tout": [
+    "ET",
+    "10:30"
+   ]
+  },
+  {
+   "dates": "OPEX",
+   "dir": 1,
+   "fam": 2,
+   "id": "V039",
+   "inst": "NQ",
+   "kind": "fixed",
+   "name": "OPEXFri_lasthour_long",
+   "tin": [
+    "ET",
+    "15:00"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "OPEX",
+   "dir": 1,
+   "fam": 2,
+   "id": "V040",
+   "inst": "ES",
+   "kind": "fixed",
+   "name": "OPEXFri_lasthour_long",
+   "tin": [
+    "ET",
+    "15:00"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "OPEXMON",
+   "dir": 1,
+   "fam": 2,
+   "id": "V041",
+   "inst": "NQ",
+   "kind": "fixed",
+   "name": "OPEXMon_day_long",
+   "tin": [
+    "ET",
+    "09:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "OPEXMON",
+   "dir": 1,
+   "fam": 2,
+   "id": "V042",
+   "inst": "ES",
+   "kind": "fixed",
+   "name": "OPEXMon_day_long",
+   "tin": [
+    "ET",
+    "09:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "WITCH",
+   "dir": 1,
+   "fam": 2,
+   "id": "V043",
+   "inst": "NQ",
+   "kind": "fixed",
+   "name": "Witch_last30_long",
+   "tin": [
+    "ET",
+    "15:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "WITCH",
+   "dir": 1,
+   "fam": 2,
+   "id": "V044",
+   "inst": "ES",
+   "kind": "fixed",
+   "name": "Witch_last30_long",
+   "tin": [
+    "ET",
+    "15:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "WITCH",
+   "dir": -1,
+   "fam": 2,
+   "id": "V045",
+   "inst": "NQ",
+   "kind": "fixed",
+   "name": "Witch_last30_short",
+   "tin": [
+    "ET",
+    "15:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "WITCH",
+   "dir": -1,
+   "fam": 2,
+   "id": "V046",
+   "inst": "ES",
+   "kind": "fixed",
+   "name": "Witch_last30_short",
+   "tin": [
+    "ET",
+    "15:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "RUSS",
+   "dir": 1,
+   "fam": 2,
+   "id": "V047",
+   "inst": "RTY",
+   "kind": "fixed",
+   "name": "Russell_recon_last30_long",
+   "tin": [
+    "ET",
+    "15:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "RUSS",
+   "dir": -1,
+   "fam": 2,
+   "id": "V048",
+   "inst": "RTY",
+   "kind": "fixed",
+   "name": "Russell_recon_last30_short",
+   "tin": [
+    "ET",
+    "15:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "XMAS",
+   "dir": 1,
+   "fam": 2,
+   "id": "V049",
+   "inst": "NQ",
+   "kind": "fixed",
+   "name": "XmasWeek_day_long",
+   "tin": [
+    "ET",
+    "09:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "XMAS",
+   "dir": 1,
+   "fam": 2,
+   "id": "V050",
+   "inst": "ES",
+   "kind": "fixed",
+   "name": "XmasWeek_day_long",
+   "tin": [
+    "ET",
+    "09:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "TGW",
+   "dir": 1,
+   "fam": 2,
+   "id": "V051",
+   "inst": "NQ",
+   "kind": "fixed",
+   "name": "ThanksgivingWed_day_long",
+   "tin": [
+    "ET",
+    "09:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "TGW",
+   "dir": 1,
+   "fam": 2,
+   "id": "V052",
+   "inst": "ES",
+   "kind": "fixed",
+   "name": "ThanksgivingWed_day_long",
+   "tin": [
+    "ET",
+    "09:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "TGF",
+   "dir": 1,
+   "fam": 2,
+   "id": "V053",
+   "inst": "NQ",
+   "kind": "fixed",
+   "name": "BlackFriday_to13:00_long",
+   "tin": [
+    "ET",
+    "09:30"
+   ],
+   "tout": [
+    "ET",
+    "13:00"
+   ]
+  },
+  {
+   "dates": "TGF",
+   "dir": 1,
+   "fam": 2,
+   "id": "V054",
+   "inst": "ES",
+   "kind": "fixed",
+   "name": "BlackFriday_to13:00_long",
+   "tin": [
+    "ET",
+    "09:30"
+   ],
+   "tout": [
+    "ET",
+    "13:00"
+   ]
+  },
+  {
+   "dates": "PREHOL",
+   "dir": 1,
+   "fam": 2,
+   "id": "V055",
+   "inst": "NQ",
+   "kind": "fixed",
+   "name": "PreHoliday_day_long",
+   "tin": [
+    "ET",
+    "09:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "PREHOL",
+   "dir": 1,
+   "fam": 2,
+   "id": "V056",
+   "inst": "ES",
+   "kind": "fixed",
+   "name": "PreHoliday_day_long",
+   "tin": [
+    "ET",
+    "09:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "POSTHOL",
+   "dir": 1,
+   "fam": 2,
+   "id": "V057",
+   "inst": "NQ",
+   "kind": "fixed",
+   "name": "PostHoliday_day_long",
+   "tin": [
+    "ET",
+    "09:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "POSTHOL",
+   "dir": 1,
+   "fam": 2,
+   "id": "V058",
+   "inst": "ES",
+   "kind": "fixed",
+   "name": "PostHoliday_day_long",
+   "tin": [
+    "ET",
+    "09:30"
+   ],
+   "tout": [
+    "ET",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V059",
+   "inst": "ES",
+   "kind": "into",
+   "mode": "mom",
+   "name": "LondonFix_into_mom_h1",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V060",
+   "inst": "ES",
+   "kind": "into",
+   "mode": "rev",
+   "name": "LondonFix_into_rev_h1",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V061",
+   "inst": "ES",
+   "kind": "into",
+   "mode": "mom",
+   "name": "LondonFix_into_mom_h5",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V062",
+   "inst": "ES",
+   "kind": "into",
+   "mode": "rev",
+   "name": "LondonFix_into_rev_h5",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V063",
+   "inst": "ES",
+   "kind": "into",
+   "mode": "mom",
+   "name": "LondonFix_into_mom_h15",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V064",
+   "inst": "ES",
+   "kind": "into",
+   "mode": "rev",
+   "name": "LondonFix_into_rev_h15",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V065",
+   "inst": "NQ",
+   "kind": "into",
+   "mode": "mom",
+   "name": "LondonFix_into_mom_h1",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V066",
+   "inst": "NQ",
+   "kind": "into",
+   "mode": "rev",
+   "name": "LondonFix_into_rev_h1",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V067",
+   "inst": "NQ",
+   "kind": "into",
+   "mode": "mom",
+   "name": "LondonFix_into_mom_h5",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V068",
+   "inst": "NQ",
+   "kind": "into",
+   "mode": "rev",
+   "name": "LondonFix_into_rev_h5",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V069",
+   "inst": "NQ",
+   "kind": "into",
+   "mode": "mom",
+   "name": "LondonFix_into_mom_h15",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V070",
+   "inst": "NQ",
+   "kind": "into",
+   "mode": "rev",
+   "name": "LondonFix_into_rev_h15",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V071",
+   "inst": "6E",
+   "kind": "into",
+   "mode": "mom",
+   "name": "LondonFix_into_mom_h1",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V072",
+   "inst": "6E",
+   "kind": "into",
+   "mode": "rev",
+   "name": "LondonFix_into_rev_h1",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V073",
+   "inst": "6E",
+   "kind": "into",
+   "mode": "mom",
+   "name": "LondonFix_into_mom_h5",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V074",
+   "inst": "6E",
+   "kind": "into",
+   "mode": "rev",
+   "name": "LondonFix_into_rev_h5",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V075",
+   "inst": "6E",
+   "kind": "into",
+   "mode": "mom",
+   "name": "LondonFix_into_mom_h15",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V076",
+   "inst": "6E",
+   "kind": "into",
+   "mode": "rev",
+   "name": "LondonFix_into_rev_h15",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V077",
+   "inst": "GC",
+   "kind": "into",
+   "mode": "mom",
+   "name": "LondonFix_into_mom_h1",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V078",
+   "inst": "GC",
+   "kind": "into",
+   "mode": "rev",
+   "name": "LondonFix_into_rev_h1",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V079",
+   "inst": "GC",
+   "kind": "into",
+   "mode": "mom",
+   "name": "LondonFix_into_mom_h5",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V080",
+   "inst": "GC",
+   "kind": "into",
+   "mode": "rev",
+   "name": "LondonFix_into_rev_h5",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V081",
+   "inst": "GC",
+   "kind": "into",
+   "mode": "mom",
+   "name": "LondonFix_into_mom_h15",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V082",
+   "inst": "GC",
+   "kind": "into",
+   "mode": "rev",
+   "name": "LondonFix_into_rev_h15",
+   "t": [
+    "UK",
+    "16:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V083",
+   "inst": "ES",
+   "kind": "into",
+   "mode": "mom",
+   "name": "EUclose_into_mom_h1",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V084",
+   "inst": "ES",
+   "kind": "into",
+   "mode": "rev",
+   "name": "EUclose_into_rev_h1",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V085",
+   "inst": "ES",
+   "kind": "into",
+   "mode": "mom",
+   "name": "EUclose_into_mom_h5",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V086",
+   "inst": "ES",
+   "kind": "into",
+   "mode": "rev",
+   "name": "EUclose_into_rev_h5",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V087",
+   "inst": "ES",
+   "kind": "into",
+   "mode": "mom",
+   "name": "EUclose_into_mom_h15",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V088",
+   "inst": "ES",
+   "kind": "into",
+   "mode": "rev",
+   "name": "EUclose_into_rev_h15",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V089",
+   "inst": "NQ",
+   "kind": "into",
+   "mode": "mom",
+   "name": "EUclose_into_mom_h1",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V090",
+   "inst": "NQ",
+   "kind": "into",
+   "mode": "rev",
+   "name": "EUclose_into_rev_h1",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V091",
+   "inst": "NQ",
+   "kind": "into",
+   "mode": "mom",
+   "name": "EUclose_into_mom_h5",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V092",
+   "inst": "NQ",
+   "kind": "into",
+   "mode": "rev",
+   "name": "EUclose_into_rev_h5",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V093",
+   "inst": "NQ",
+   "kind": "into",
+   "mode": "mom",
+   "name": "EUclose_into_mom_h15",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V094",
+   "inst": "NQ",
+   "kind": "into",
+   "mode": "rev",
+   "name": "EUclose_into_rev_h15",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V095",
+   "inst": "6E",
+   "kind": "into",
+   "mode": "mom",
+   "name": "EUclose_into_mom_h1",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V096",
+   "inst": "6E",
+   "kind": "into",
+   "mode": "rev",
+   "name": "EUclose_into_rev_h1",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V097",
+   "inst": "6E",
+   "kind": "into",
+   "mode": "mom",
+   "name": "EUclose_into_mom_h5",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V098",
+   "inst": "6E",
+   "kind": "into",
+   "mode": "rev",
+   "name": "EUclose_into_rev_h5",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V099",
+   "inst": "6E",
+   "kind": "into",
+   "mode": "mom",
+   "name": "EUclose_into_mom_h15",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V100",
+   "inst": "6E",
+   "kind": "into",
+   "mode": "rev",
+   "name": "EUclose_into_rev_h15",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V101",
+   "inst": "GC",
+   "kind": "into",
+   "mode": "mom",
+   "name": "EUclose_into_mom_h1",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 1,
+   "id": "V102",
+   "inst": "GC",
+   "kind": "into",
+   "mode": "rev",
+   "name": "EUclose_into_rev_h1",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V103",
+   "inst": "GC",
+   "kind": "into",
+   "mode": "mom",
+   "name": "EUclose_into_mom_h5",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V104",
+   "inst": "GC",
+   "kind": "into",
+   "mode": "rev",
+   "name": "EUclose_into_rev_h5",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V105",
+   "inst": "GC",
+   "kind": "into",
+   "mode": "mom",
+   "name": "EUclose_into_mom_h15",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V106",
+   "inst": "GC",
+   "kind": "into",
+   "mode": "rev",
+   "name": "EUclose_into_rev_h15",
+   "t": [
+    "UK",
+    "16:30"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V107",
+   "inst": "NQ",
+   "kind": "react2",
+   "mode": "mom",
+   "name": "CMEreopen23UK_react_mom_h5",
+   "t": [
+    "UK",
+    "23:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V108",
+   "inst": "NQ",
+   "kind": "react2",
+   "mode": "rev",
+   "name": "CMEreopen23UK_react_rev_h5",
+   "t": [
+    "UK",
+    "23:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V109",
+   "inst": "NQ",
+   "kind": "react2",
+   "mode": "mom",
+   "name": "CMEreopen23UK_react_mom_h15",
+   "t": [
+    "UK",
+    "23:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V110",
+   "inst": "NQ",
+   "kind": "react2",
+   "mode": "rev",
+   "name": "CMEreopen23UK_react_rev_h15",
+   "t": [
+    "UK",
+    "23:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V111",
+   "inst": "GC",
+   "kind": "react2",
+   "mode": "mom",
+   "name": "CMEreopen23UK_react_mom_h5",
+   "t": [
+    "UK",
+    "23:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V112",
+   "inst": "GC",
+   "kind": "react2",
+   "mode": "rev",
+   "name": "CMEreopen23UK_react_rev_h5",
+   "t": [
+    "UK",
+    "23:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V113",
+   "inst": "GC",
+   "kind": "react2",
+   "mode": "mom",
+   "name": "CMEreopen23UK_react_mom_h15",
+   "t": [
+    "UK",
+    "23:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V114",
+   "inst": "GC",
+   "kind": "react2",
+   "mode": "rev",
+   "name": "CMEreopen23UK_react_rev_h15",
+   "t": [
+    "UK",
+    "23:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V115",
+   "inst": "NQ",
+   "kind": "react2",
+   "mode": "mom",
+   "name": "AsiaOpenTokyo0900_react_mom_h5",
+   "t": [
+    "UTC",
+    "00:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V116",
+   "inst": "NQ",
+   "kind": "react2",
+   "mode": "rev",
+   "name": "AsiaOpenTokyo0900_react_rev_h5",
+   "t": [
+    "UTC",
+    "00:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V117",
+   "inst": "NQ",
+   "kind": "react2",
+   "mode": "mom",
+   "name": "AsiaOpenTokyo0900_react_mom_h15",
+   "t": [
+    "UTC",
+    "00:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V118",
+   "inst": "NQ",
+   "kind": "react2",
+   "mode": "rev",
+   "name": "AsiaOpenTokyo0900_react_rev_h15",
+   "t": [
+    "UTC",
+    "00:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V119",
+   "inst": "GC",
+   "kind": "react2",
+   "mode": "mom",
+   "name": "AsiaOpenTokyo0900_react_mom_h5",
+   "t": [
+    "UTC",
+    "00:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 5,
+   "id": "V120",
+   "inst": "GC",
+   "kind": "react2",
+   "mode": "rev",
+   "name": "AsiaOpenTokyo0900_react_rev_h5",
+   "t": [
+    "UTC",
+    "00:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V121",
+   "inst": "GC",
+   "kind": "react2",
+   "mode": "mom",
+   "name": "AsiaOpenTokyo0900_react_mom_h15",
+   "t": [
+    "UTC",
+    "00:00"
+   ]
+  },
+  {
+   "dates": "ALL",
+   "fam": 3,
+   "h": 15,
+   "id": "V122",
+   "inst": "GC",
+   "kind": "react2",
+   "mode": "rev",
+   "name": "AsiaOpenTokyo0900_react_rev_h15",
+   "t": [
+    "UTC",
+    "00:00"
+   ]
+  }
+ ]
+}

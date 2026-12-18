@@ -88,7 +88,7 @@ function tsxTask(id, lane, priority, cliArgs, reason, timeoutMs) {
     priority,
     heavy: true,
     file: process.execPath,
-    args: [tsxPath, "src/cli.ts", ...cliArgs],
+    args: ["--import", "tsx", "src/cli.ts", ...cliArgs],
     reason,
     timeoutMs
   };

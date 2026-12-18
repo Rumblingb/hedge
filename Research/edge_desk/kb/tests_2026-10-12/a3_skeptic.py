@@ -1,0 +1,10 @@
+exec(open("run_a3.py").read().split("rows = []")[0])
+m = np.array([k in nfp for k in idx]); a = pd.Series(R.values[m], index=[k for k, f in zip(idx, m) if f]); b = R.values[~m]; pa = pd.Series(P.values[m], index=a.index)
+print("payroll days:", len(a), "| days with a trade:", int((N.values[m] > 0).sum()), "| winning days of those:", int((pa > 0).sum()), "| median R on trade days:", round(a[N.values[m] > 0].median(), 3))
+print("by year (sum of points on payroll days):", pa.groupby([k.year for k in pa.index]).sum().round(0).to_dict())
+s = a.sort_values(ascending=False); print("top 5 payroll days R:", {str(k): round(v, 2) for k, v in s.head(5).items()})
+for drop in (0, 1, 3, 5, 10):
+    aa = s.iloc[drop:]; print(f"  drop best {drop}: mean R {aa.mean():+.3f} vs other days {b.mean():+.3f}; points total {pa.loc[aa.index].sum():+.0f}")
+rng = np.random.default_rng(1); sims = np.array([rng.choice(R.values, len(a), replace=False).mean() for _ in range(20000)]); print("random sets of the same size beating payroll days:", round((sims >= a.mean()).mean(), 4))
+fri = np.array([k.weekday() == 4 for k in idx]); print("all Fridays that are NOT payroll days: mean R", round(R.values[fri & ~m].mean(), 3), "n", int((fri & ~m).sum()))
+sd = a.std(); print("sd of daily R on payroll days", round(sd, 2), "vs other days", round(b.std(), 2), "| long vs short points on payroll days:", round(t[t.date.isin(set(a.index)) & (t.side > 0)].pts.sum()), round(t[t.date.isin(set(a.index)) & (t.side < 0)].pts.sum()))

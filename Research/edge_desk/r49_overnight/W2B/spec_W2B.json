@@ -1,0 +1,30 @@
+{
+ "lane": "W2B",
+ "periods": "design 2016-01-01..2021-12-31, holdout 2022-01-01..end of data (NQ 2026-12-10, ES 2026-10-09), last2y = final 2 years of data; Sharpe annualised sqrt(252) over ALL trading days, zeros on no-trade days, after costs",
+ "costs": "NQ 0.555 pts a side ($20/pt), ES 0.372 pts a side ($50/pt); double cost = 2x all costs; entries at bar open, exits at bar close or open as stated; no new tuning",
+ "data": "W1C parquet files for NQ and ES minute data, econ_calendar_us.parquet for CPI NFP FOMC PPI ISM dates (dates only, ET clock assumed: 08:30 ET for NFP CPI PPI, 10:00 ET for ISM)",
+ "leads": {
+  "a15": "NQ NFP fade: signal = close(t+15m-1)-close(t-1) from 08:30 ET (13:30 UK); trade opposite sign, enter open t+15m, exit close of 10:29 ET bar (15:30 UK). PRIMARY for (a)",
+  "a5": "same with 5 minute signal window, sibling of (a)",
+  "b": "NQ long Monday after the third Friday of every month, enter open 09:30 ET, exit close of 15:59 ET bar",
+  "c": "NQ long from open 14:00 ET on the trading day before a Fed Interest Rate Decision (calendar) to open 13:55 ET on decision day; skip days in roll window (third Friday of Mar Jun Sep Dec minus 0..8 days) as in r47; gap to previous trading day at most 4 days",
+  "d": "W1A variant W|g1.5|break|sess|time on NQ: gap = 09:24 ET close vs prior RTH close, abs >= 1.5pct, first 5m candle (from 09:30 ET) against gap direction, enter on break of its high (gap up, long) or low, stop session extreme so far plus 1 tick, hold to 15:55 ET (20:55 UK); W1A sim code reused verbatim",
+  "e": "W1B F4 opening drive: direction of first N minutes, enter open of bar N, stop the other side of the window plus 1 tick, exit open 15:55 ET (20:55 UK). PRIMARY N=5, siblings N=1,3,30"
+ },
+ "tests": [
+  "each calendar year (n, net $, positive or not)",
+  "ES sister market same rule, ES costs",
+  "+1 minute latency (entry one minute later, exits unchanged; for d the break entry is delayed one bar)",
+  "double costs",
+  "drop single best trade (full sample and holdout): mean and Sharpe",
+  "circular shift placebo, 500 shifts, full sample: events (a,b,c) shifted by a random number of trading days, or the daily signal and direction (d,e) shifted against price paths; p = share of shifts with Sharpe >= actual (min shift 5 days)"
+ ],
+ "out_of_family_for_a": "same a15 rule on ISM PMI days (10:00 ET release, signal from 10:00 ET, exit 12:00 ET), on PPI MoM days (08:30 ET, exit 10:30 ET) and CPI days (08:30 ET, exit 10:30 ET), NQ",
+ "sleeve": "equal risk of a15, b, c on NQ: each daily $ stream scaled by 1/design daily std, averaged. Report Sharpe design, holdout, last2y; correlation with N2 and SIGC_exFOMC from r41_swarm/L1_portfolio/components_daily.csv (all days and event days only); book = equal risk (design std) of N2 and SIGC_exFOMC; book plus sleeve at 50/50 risk and 80/20",
+ "verdict_rules": {
+  "DEAD": "drop best trade full sample net mean <= 0, OR positive years < 50 pct of years with trades, OR double cost full Sharpe <= 0, OR ES sister negative in both design and holdout",
+  "PROMOTE": "not DEAD and holdout Sharpe >= 0.5 and design Sharpe > 0 and last2y Sharpe > 0 and positive years >= 60 pct and ES full sample same sign and +1 minute Sharpe >= 0.7 x base and placebo p <= 0.10 and drop best holdout mean > 0",
+  "WATCH": "everything else"
+ },
+ "caveat": "leads were selected after many tests, sleeve legs chosen with holdout knowledge, so every figure is optimistic"
+}

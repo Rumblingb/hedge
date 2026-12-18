@@ -48,9 +48,9 @@ NQ_FEATURES = SEAGATE_ROOT / "features/nq_futures"
 NQ_SOURCE = SEAGATE_ROOT / "external-alpha-2026-05-25/kaggle/youneseloiarm__nasdaq-cme-future-nq"
 
 DEFAULT_CANDIDATES = [
-    CandidateSpec("seagate_nq_1m", NQ_FEATURES / "nq_1_minute.parquet", 1, "seagate-feature", NQ_SOURCE / "NQ_in_1_minute.csv", ROOT / "data/free/NQ-1m-5d.csv"),
-    CandidateSpec("seagate_nq_5m", NQ_FEATURES / "nq_5_minute.parquet", 5, "seagate-feature", NQ_SOURCE / "NQ_in_5_minute.csv", ROOT / "data/free/NQ-5m-60d.csv"),
-    CandidateSpec("seagate_nq_15m", NQ_FEATURES / "nq_15_minute.parquet", 15, "seagate-feature", NQ_SOURCE / "NQ_in_15_minute.csv", ROOT / "data/free/NQ-15m-60d.csv"),
+    CandidateSpec("seagate_nq_1m", NQ_FEATURES / "nq_1_minute.parquet", 1, "seagate-feature", NQ_SOURCE / "NQ_in_1_minute.csv", ROOT / "data/free/NQ-1m-3yr.csv"),
+    CandidateSpec("seagate_nq_5m", NQ_FEATURES / "nq_5_minute.parquet", 5, "seagate-feature", NQ_SOURCE / "NQ_in_5_minute.csv", ROOT / "data/free/NQ-5m-3yr.csv"),
+    CandidateSpec("seagate_nq_15m", NQ_FEATURES / "nq_15_minute.parquet", 15, "seagate-feature", NQ_SOURCE / "NQ_in_15_minute.csv", ROOT / "data/free/NQ-15m-2022-2025-normalized.csv"),
     CandidateSpec("local_nq_1m_30d_archive", ROOT / "data/free/NQ-1m-30d.csv", 1, "local-yfinance-legacy", archiveOnly=True),
     CandidateSpec("local_nq_5m_60d", ROOT / "data/free/NQ-5m-60d.csv", 5, "local-yfinance-research"),
     CandidateSpec("local_nq_15m_60d", ROOT / "data/free/NQ-15m-60d.csv", 15, "local-yfinance-research"),
@@ -337,7 +337,7 @@ def build_audit(candidates: list[CandidateSpec] | None = None) -> dict[str, Any]
     if not preferred:
         blockers.append("no-historical-nq-source-meets-preferred-promotion-depth")
     if local_parity_checked and not local_parity_cleared:
-        blockers.append("no-seagate-nq-source-overlaps-current-local-csv-bars")
+        blockers.append("no-seagate-nq-source-clears-current-local-csv-parity")
     return {
         "command": "futures-nq-historical-coverage-audit",
         "generatedAt": now_iso(),
@@ -362,7 +362,7 @@ def build_audit(candidates: list[CandidateSpec] | None = None) -> dict[str, Any]
         "hardRules": [
             "Historical source coverage can unblock research, not demo execution.",
             "Current Topstep demo expansion still requires broker/current parity and execution-grade realtime data.",
-            "A Seagate historical source with no overlap against current local CSV bars cannot be used as current-data parity evidence.",
+            "A Seagate historical source with no overlap or mismatched overlap against local CSV bars cannot be used as current-data parity evidence.",
             "Archive-only local files are context, not promotion evidence.",
         ],
     }

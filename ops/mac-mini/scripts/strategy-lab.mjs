@@ -25,7 +25,7 @@ async function readJson(pathname, fallback) {
 }
 
 async function runCli(args) {
-  const { stdout } = await execFileAsync(process.execPath, [tsxPath, "src/cli.ts", ...args], {
+  const { stdout } = await execFileAsync(process.execPath, ["--import", "tsx", "src/cli.ts", ...args], {
     cwd: repoRoot,
     env: process.env,
     maxBuffer: 1024 * 1024 * 16,

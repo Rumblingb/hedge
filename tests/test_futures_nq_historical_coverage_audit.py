@@ -211,7 +211,7 @@ class FuturesNqHistoricalCoverageAuditTests(unittest.TestCase):
         self.assertEqual(payload["decision"], "research-only-historical-nq-source-ready")
         self.assertEqual(payload["usableHistoricalOosCount"], 1)
         self.assertEqual(payload["currentLocalCsvParityClearedCount"], 0)
-        self.assertIn("no-seagate-nq-source-overlaps-current-local-csv-bars", payload["blockers"])
+        self.assertIn("no-seagate-nq-source-clears-current-local-csv-parity", payload["blockers"])
         self.assertIn("current-local-csv-parity-not-cleared", payload["candidates"][0]["blockers"])
         self.assertEqual(
             payload["candidates"][0]["currentLocalCsvParity"]["reason"],

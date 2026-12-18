@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/brain/data/research/edge_desk_kb/r33_nq_style/stops_n2.py", line 25, in <module>
+    g0=ss(T1,D+9*H+30*M); g1=ss(T1,D+16*H)
+             ~^~~~
+TypeError: unsupported operand type(s) for +: 'Timestamp' and 'float'

@@ -1,0 +1,28 @@
+{
+ "lane": "W3A",
+ "question": "Best honest Sharpe of the whole book; which book first reaches OOS Sharpe 2; gap to 3",
+ "calendar": "components_daily.csv dates, 2016-07-08 to 2026-12-11; other streams reindexed, missing days are zero",
+ "design": "2016-07-08 to 2021-12-31", "holdout": "2022-01-01 onward", "last2y": "2024-12-18 onward",
+ "legs": {
+  "N2_vt": "N2 dollars times W2A VT_w20_c05_2 multiplier (target = design std of N2+sigc, 20d rolling std lagged 1, clip 0.5 to 2)",
+  "SIGC_vt": "SIGC_exFOMC times the same multiplier",
+  "EVENT": "equal risk mean of NFP 15m fade, Monday after OPEX long, pre FOMC drift (W2B run.py rules, rebuilt), each scaled by design std",
+  "IBS_basket": "components_daily", "BTC50": "components_daily", "RISKPAR": "L4b w_riskpar window 126, costs as L4b",
+  "SPY_MA200": "components_daily", "ALLWEATHER": "L4b w_allweather"
+ },
+ "books": {"B1": ["N2_vt","SIGC_vt"], "B2": ["B1","EVENT"], "B3": ["B2","IBS_basket","BTC50","RISKPAR"], "B4": ["B3","SPY_MA200","ALLWEATHER"]},
+ "unit": "every leg scaled to unit daily std over the design period before weighting",
+ "weighting": {
+  "ERC": "equal risk contribution on design covariance, long only",
+  "SHRUNK_MAXSR": "w proportional to inverse(0.5*Sigma+0.5*diag(Sigma)) times (0.5*mu+0.5*mean(mu)); negatives floored at 0; cap 40 pct per leg; normalised to sum 1",
+  "fit": "2016 to 2021 only. Walk forward: refit every 1 January from 2022 using all data before that date (expanding)"
+ },
+ "metrics": ["Sharpe design (fixed design weights, in sample)", "Sharpe holdout (walk forward)", "Sharpe last 2y (walk forward)",
+  "double cost Sharpe holdout (one extra copy of per trade or per turnover cost)",
+  "max drawdown at 15 pct annual vol (arithmetic cumulative sum, scale = 0.15/(full sample std*sqrt252))",
+  "share of positive days (active days), weeks, months in holdout", "longest losing run in weeks, holdout"],
+ "selection_haircut": "subtract 30 pct of each leg's full sample mean from that leg every day, recompute walk forward holdout Sharpe",
+ "reach_rule": "a book reaches Sharpe 2 if walk forward holdout Sharpe >= 2.0 for either weighting; gap to 3 = 3 minus that Sharpe",
+ "account_split": "prop = N2_vt, SIGC_vt, EVENT at 1 and 2 MNQ base lots in dollars; broker = broker legs ERC at 15 pct vol, per 10000 GBP, ignoring FX",
+ "no_tuning": "no parameters are tuned after seeing holdout; shrinkage 0.5, cap 0.4, refit yearly are fixed here"
+}

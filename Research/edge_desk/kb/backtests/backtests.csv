@@ -1,0 +1,13 @@
+window,trades,win_pct,net,unit,per_trade,daily_sharpe,max_dd,pf_days,best5pct_days_share,market,engine,first,last,net_pct_of_price
+1 year,230,39.6,13.21,USD per share,0.057,0.28,-36.36,1.07,5.64,"QQQ (Alpaca), 5m bars",mine,2025-10-10,2026-10-09,2.0
+1 year,230,39.6,13.21,USD per share,0.057,0.28,-36.36,1.07,5.64,"QQQ (Alpaca), 5m bars",backtesting.py,2025-10-10,2026-10-09,
+5 years,1172,39.8,142.46,USD per share,0.122,0.76,-53.88,1.21,2.11,"QQQ (Alpaca), 5m bars",mine,2021-10-11,2026-10-09,37.8
+5 years,1172,39.8,142.46,USD per share,0.122,0.76,-53.88,1.21,2.11,"QQQ (Alpaca), 5m bars",backtesting.py,2021-10-11,2026-10-09,
+all data,1341,40.0,166.8,USD per share,0.124,0.8,-53.88,1.22,1.97,"QQQ (Alpaca), 5m bars",mine,2021-01-04,2026-10-09,44.9
+all data,1341,40.0,166.8,USD per share,0.124,0.8,-53.88,1.22,1.97,"QQQ (Alpaca), 5m bars",backtesting.py,2021-01-04,2026-10-09,
+1 year,216,41.2,1836.49,points per contract,8.502,0.96,-1081.89,1.26,1.53,"NQ futures, 5m bars from 1m",mine,2025-10-10,2026-10-09,
+1 year,216,41.2,1836.49,points per contract,8.502,0.96,-1081.89,1.26,1.53,"NQ futures, 5m bars from 1m",backtesting.py,2025-10-10,2026-10-09,
+5 years,1143,41.2,8987.02,points per contract,7.863,1.17,-1621.94,1.35,1.4,"NQ futures, 5m bars from 1m",mine,2021-10-11,2026-10-09,
+5 years,1143,41.2,8987.02,points per contract,7.863,1.17,-1621.94,1.35,1.4,"NQ futures, 5m bars from 1m",backtesting.py,2021-10-11,2026-10-09,
+all data,2362,38.8,12135.43,points per contract,5.138,0.99,-1621.94,1.32,1.67,"NQ futures, 5m bars from 1m",mine,2016-05-31,2026-10-09,
+all data,2363,38.8,12198.57,points per contract,5.162,0.99,-1621.94,1.32,1.66,"NQ futures, 5m bars from 1m",backtesting.py,2016-05-31,2026-10-09,

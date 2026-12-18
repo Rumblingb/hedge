@@ -116,7 +116,7 @@ async function runResearcher(args) {
   if (!args.fullRun || `${process.env.BILL_RESEARCHER_SKIP_EMBED_LIGHT ?? "true"}` === "true") {
     commandArgs.push("--skip-embed");
   }
-  const { stdout } = await execFileAsync(process.execPath, [tsxPath, ...commandArgs], {
+  const { stdout } = await execFileAsync(process.execPath, ["--import", "tsx", ...commandArgs], {
     cwd: repoRoot,
     env: {
       ...process.env,

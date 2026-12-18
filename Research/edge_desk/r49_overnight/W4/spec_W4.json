@@ -1,0 +1,8 @@
+{"lane":"W4","question":"Do desk N2 and sigc rules work on liquid US stocks/ETFs","symbols":["QQQ","SPY","NVDA","TSLA","AMD","META"],
+"data":"LSE 1m candles, ts UTC converted to America/New_York; regular session 09:30-16:00 ET; META from 2022-06 only",
+"rules":{"N2":"band=14d mean abs(close/open-1) by minute; U=max(open,prior close)*(1+s), L=min(open,prior close)*(1-s); checks 10:00..15:30 every 30m; exit at check if inside band or across VWAP (volume weighted typical price); stop 0.5*s*open on 1m close; flat 15:55; re-entry only at checks; long and short; entry at next bar open; same logic as edge_swarm n2.py with price in share terms",
+"sigc":"F5 = 09:30-09:35 candle direction; PM = 09:25-09:30 candle direction; if PM bar exists with volume agree with F5 else F5 only (labelled); enter 09:35 at open of 09:35 bar, stop at other side of F5 range on 1m close, hold to 15:55 ET"},
+"costs":"per side max(1 cent/share, 2bp of price) plus slippage included in that; double-cost variant reported",
+"splits":{"design":"2018-2021","holdout":"2022 onward","last2y":"last 2 years"},
+"stats":"Holm over 12 tests (6 symbols x 2 rules) using holdout daily pnl mean t-test; placebo top 3: random direction signs with same trade timing, 500 shuffles; correlation to desk N2 and SIGC_exFOMC in components_daily.csv",
+"sizing":"1 unit = 1 share fraction; returns reported as daily return on notional (pnl/open price), plus GBP10k share counts"}

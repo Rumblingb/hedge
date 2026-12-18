@@ -1,0 +1,8 @@
+* **NOISE_NQ this year**: BOOK.md (27 Sep) says 2026 is flat to negative. The published engine gives 2026 to 24 Jul -214 points and to 9 Oct +352. A 5 minute rebuild with a simpler roll rule gives +1,219. One year of this rule is decided by a few days.
+* **NOISE_NQ size of the edge**: KNOWLEDGE.md says $14.7 a trade at an instant fill and about $0 at +60 seconds. The 1 second study of 11 Oct says 5 to 30 seconds late costs about nothing. They measure different entries; not reconciled.
+* **IBS_MULTI trades needed**: PROOF.md says 117. Codex's frozen reproduction says 189 (independent), 736 to 743 (clustered by month). The tracker's dates are too early.
+* **Forward evidence gate**: Codex (9 Oct) found `intents.write()` trusts the caller's clock and `journal.is_forward()` accepts any non empty intent id. A patch was reviewed but its later repairs are not confirmed applied.
+* **Costs**: scripts run_r13_*.py, run_topstep_tf.py, run_nq_es_topstep.py, run_exits.py still use $0.74 a micro round trip. Topstep is $1.22.
+* **Tight stops**: tested twice (27 Sep audit, 12 Oct pre registered). Both fail with slippage. The noise_checks report still lists the stop as "the best lead".
+* **Names**: the ledger calls the noise rule NOISE_BAND_NQ and the ladder NOISE_NQ; IBS rules have no card under their ladder names. Each rule needs one stable id.
+* **Account simulations and fees**: the 12 Oct sims charge $95 a combine and no activation or monthly fee; KNOWLEDGE.md uses about $109 plus $149 activation. A zero edge rule shows a positive median in the 12 Oct sims, so their dollar figures are upper bounds.

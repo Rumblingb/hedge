@@ -1,0 +1,42 @@
+{
+ "costs": "2 bp of turnover a side for every ETF and stock leg; double cost run uses 4 bp. NQ and BTC not used in L4b.",
+ "holm": "across all primary strategies below (default parameters), t clustered by week, two sided normal p",
+ "not_tested": "aqr-carry-currency (needs rates), aqr-bab and avellaneda-lee and pairs-gatev and wq101 (need clean stock panel plus sector hedges, survivor bias too large; pairs and BAB covered by awesome small versions), almgren-chriss (execution), bots (monitors, no trading rule), desk committee (LLM agents)",
+ "placebo": "500 circular shifts of the weight path, random offset >= 20 days, run on the 5 largest |t| strategies; p = share of placebo Sharpe >= actual",
+ "seed": 42,
+ "splits": "design = start to 2016-12-31 when the series starts before 2013, else first half; holdout = after design; last2y from 2024-12-13",
+ "strategies": {
+  "Q_ALLWEATHER": "quant-strategies bridgewater-all-weather: SPY DBC LQD EMB IEF TLT TIP; rising growth SPY DBC LQD EMB; falling growth IEF TLT TIP; rising inflation TIP DBC EMB; falling inflation SPY IEF TLT; inverse vol inside sleeve (252d), equal risk contribution across the 4 sleeves from 252d covariance, unlevered, monthly",
+  "Q_CENTURY": "quant-strategies aqr-century-trend: same 16 ETFs; signs of 1, 3, 12 month return, weight sign/vol per look-back, equal average of three, scaled to 10% ex ante vol from 3 years of daily covariance (scale capped at 10), monthly",
+  "Q_FF_SIZE": "quant-strategies fama-french: 0.5 IWM long, 0.5 IVV short, monthly",
+  "Q_FF_VALUE": "quant-strategies fama-french: 0.5 IWD long, 0.5 IWF short, monthly",
+  "Q_KELLY": "quant-strategies thorp-kelly-sizing: the 16 trend ETFs, f = 0.5*(m - 0)/s^2 per asset from trailing 252 days, long only, total exposure capped at 2x, monthly (universe assumed, script gives none)",
+  "Q_MOMRANK_SP65": "quant-strategies aqr-momentum-rank: 65 large US stocks (today's large caps, survivor biased), 12 month return skipping the last month, weight c*(rank - mean rank), long 1 short 1, monthly",
+  "Q_TSMOM40": "quant-strategies aqr-tsmom: ETFs SPY EFA EEM IWM TLT IEF GLD SLV USO UNG DBA FXE FXY FXB FXA FXC; sign of 12 month return, size 40%/vol (EW vol centre of mass 60 days, ann 261) capped at 10x, divided by number of instruments, monthly",
+  "Q_VRP": "quant-strategies bollerslev VRP timing: implied = (VIX/100)^2, realised = 21 day SPY variance annualised, every 21 days regress next 21 day SPY return on lagged VRP using past non-overlapping windows only (min 24), hold SPY if prediction > 0 else cash",
+  "W_BAB": "awesome betting_against_beta: 31 stock list vs SPY, 252 day beta, long lowest 30% short highest 30% each scaled to beta 1, gross 2, monthly (survivor biased)",
+  "W_DUAL": "awesome dual_momentum: SPY vs EFA by 252 day return, hold the winner if its return beats BIL else AGG, monthly, from 2008",
+  "W_HALLOWEEN": "awesome halloween-sell-in-may.md: long SPY 1 Nov to 30 Apr, cash otherwise",
+  "W_ID_SPY": "awesome overnight_vs_intraday reference: long SPY open to close every day, 2 bp each trade",
+  "W_LOWVOL": "awesome low_volatility: 30 stock list, lowest 30% by 252 day vol, equal weight, monthly (survivor biased)",
+  "W_ON_SPY": "awesome overnight_vs_intraday: long SPY close to open every day, cost 2 bp each trade (4 bp a day)",
+  "W_PAIRS_KOPEP": "awesome pairs_trading: KO vs PEP, 120 day beta, z of spread, enter |z|>2, exit |z|<0.5, from 2010",
+  "W_RISKPAR": "awesome risk_parity: SPY TLT IEF GLD DBC inverse vol 126 days, monthly, from 2007",
+  "W_STR": "awesome short_term_reversal: 25 stock list, 5 day return, long worst 20% short best 20%, Fridays, from 2012 (survivor biased)",
+  "W_VOLTGT": "awesome volatility_targeting: SPY weight = min(0.15/EW vol span 20, 1.5), daily",
+  "W_XSMOM_SEC": "awesome momentum_cross_sectional: 15 sector ETFs XLB XLE XLF XLI XLK XLP XLU XLV XLY IYR SMH XBI ITB KRE XME, 12-1 momentum, long top 20% short bottom 20%, gross 2, monthly"
+ },
+ "study": "L4b: faithful ports of every strategy in the two forks that can be tested on our data and were not in L4. Repo default parameters, no tuning. L4 already covered TSMOM (10% vol, 8 ETFs), GTAA10, BTC trend, turn of month, Turtle NQ.",
+ "tuner": "blackrock-tuner process: for strategies with parameters choose the best net Sharpe on the first 70 percent of days from the grids below, then score once on the last 30 percent and report that single number. Not part of Holm.",
+ "tuner_grids": {
+  "W_DUAL": "lookback {126,252}",
+  "W_LOWVOL": "window {126,252}",
+  "W_PAIRS_KOPEP": "window {60,120,250} x entry {1.5,2.0,2.5} x exit {0,0.5}",
+  "W_RISKPAR": "window {63,126,252}",
+  "W_STR": "lookback {5,10}",
+  "W_VOLTGT": "target {0.10,0.15,0.20} x maxlev {1.0,1.5,2.0}",
+  "W_XSMOM_SEC": "lookback {126,252} x skip {0,21} x top {0.2,0.33}"
+ },
+ "verdicts": "EDGE: Holm < 0.05, positive in design, holdout, last2y and double cost, placebo p < 0.05 (if run) and not survivor biased. WATCH: mean > 0, Sharpe > 0.3, positive holdout and last2y. DEAD otherwise. Survivor biased universes (fixed lists of today's large caps) are capped at WATCH and labelled BIASED.",
+ "weights_convention": "weights decided at close t earn return t+1 (same as both repos). Cash earns 0 and risk free is taken as 0 everywhere (stated deviation). No borrow cost on shorts (stated)."
+}

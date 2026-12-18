@@ -1,0 +1,4 @@
+signal_date,trade_date,fund,rsi2,ibs,signal_close,qty,entry_id,exit_id,entry_fill,official_open,exit_fill,official_close,pnl_usd,ret_bp,entry_slip_bp,exit_slip_bp,status,note
+2026-10-14,2026-10-15,QQQ,3.27,0.181,728.95,27,edk-dip-in-QQQ-2026-10-15,,,,,,,,,,entry_not_filled,expired
+2026-10-14,2026-10-15,IWM,3.02,0.248,271.37,73,edk-dip-in-IWM-2026-10-15,,,,,,,,,,entry_not_filled,expired
+2026-10-16,2026-10-19,QQQ,0.65,0.137,709.80,28,edk-dip-in-QQQ-2026-10-19,edk-dip-out-QQQ-2026-10-19,719.2768,719.6100,719.1796,718.3600,-2.72,-1.4,-4.6,11.4,closed,"ledger repaired 17 Oct: order was sent 16 Oct 20:20 UTC, row not updated (comment bug)"

@@ -1,0 +1,23 @@
+{
+ "lane": "W5b",
+ "question": "Do QQQ option proxies for dealer gamma pick out the days NQ trend rules (N2, sigc) work?",
+ "pnl": "components_daily.csv columns N2 and SIGC_exFOMC (dollars); book = N2 + SIGC_exFOMC. Days with all zero are kept (flat days).",
+ "timing": "Proxy from trading day t-1 close is applied to P&L of day t (shift one row of the VIX/option calendar). No look ahead.",
+ "split": "tercile cuts from 2020-01-01 to 2022-12-31 proxy values only; in-sample 2020 to 2022, holdout 2023 onward (to end of data overlap).",
+ "proxies": {
+  "a0": "0DTE share of QQQ option volume; best bucket = high",
+  "a01": "0DTE+1DTE share of volume; best = high",
+  "b_all": "put volume / call volume all expiries; best = high",
+  "b_near": "put/call volume ratio for expiries within 7 calendar days; best = high",
+  "c": "near money (strike within 2% of spot) (call vol - put vol)/total vol; best = LOW (put heavy)",
+  "d": "ATM implied vol (BS from traded close, nearest expiry >=1d, nearest strike to spot, avg call and put, spot = yfinance QQQ close) minus 20d realised vol; best = high",
+  "e1": "VIX9D/VIX; best = high",
+  "e2": "VIX/VIX3M; best = high"
+ },
+ "variants": "8 proxies x 3 targets (N2, sigc, book) = 24 rule tests",
+ "rule": "size x2 in predicted best tercile, x0.5 in opposite tercile, x1 in middle",
+ "effect": "holdout mean daily P&L of rule minus baseline, and Sharpe difference (annualised sqrt 252)",
+ "inference": "t-test on daily differences in holdout (p), Holm correction across 24 tests; placebo: 2000 shuffles of bucket labels, p = share of shuffles with mean diff >= actual; double costs: extra cost 5 USD x scale per active (nonzero P&L) day, subtracted from rule and baseline both at their sizes.",
+ "rate": "risk free 0",
+ "vol_tools": "yfinance daily for ^VIX ^VIX9D ^VIX3M QQQ"
+}

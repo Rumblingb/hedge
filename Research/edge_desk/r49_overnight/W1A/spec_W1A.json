@@ -1,0 +1,737 @@
+{
+ "rules": {
+  "conventions": "stop first when stop and target in same 1m bar; target fills at touch; target must be >=2pts beyond entry else trade skipped; R>=2pts else skipped; one trade per day; 1 contract in points",
+  "costs": "0.25+0.305 per side, plus 0.25 on stop fills (stop exit and break entries); double costs = x2 all",
+  "fade": "trade against gap; entry close of signal candle or break of its low (high for longs); stop session extreme so far (RTH) or signal candle extreme, +1 tick",
+  "gap": "(close of 09:24 ET bar [14:25 UK]) vs prior RTH close (last bar 09:30-16:00 ET prior session); abs pct >= threshold",
+  "periods": "design 2016-2021, holdout 2022+, last2y = from 2024-12-18",
+  "placebo": "top3 by full-sample t (n>=30): same rule on random |gap|<0.25pct days with random gap sign, same n, 300 reps",
+  "seam": "dec file shifted down 267 from 2026-12-14 23:00 UTC onward except 3 glitch bars 2026-12-16 00:00-00:02",
+  "signal": "first 5m candle (aligned from 09:30 ET = 14:30 UK) with close against gap direction (red on gap up, green on gap down)",
+  "stats": "t clustered by ISO week, one sided p for mean>0, Holm over all variants; daily Sharpe over all RTH days zero if not traded, x sqrt(252)",
+  "targets": "open=09:30 ET open; half=midpoint of open and prior close; pc=prior close; 1R/2R of stop distance; time=exit 15:55 ET (20:55 UK)",
+  "withgap": "trade with gap; long break above red candle high (short break below green candle low); stop session opposite extreme so far or signal candle opposite extreme, -1 tick"
+ },
+ "variants": [
+  {
+   "entry": "close",
+   "gap": 0.5,
+   "id": "F|g0.5|close|sess|open",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "open"
+  },
+  {
+   "entry": "close",
+   "gap": 0.5,
+   "id": "F|g0.5|close|sess|half",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "half"
+  },
+  {
+   "entry": "close",
+   "gap": 0.5,
+   "id": "F|g0.5|close|sess|pc",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "pc"
+  },
+  {
+   "entry": "close",
+   "gap": 0.5,
+   "id": "F|g0.5|close|sess|1R",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "1R"
+  },
+  {
+   "entry": "close",
+   "gap": 0.5,
+   "id": "F|g0.5|close|sess|2R",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "2R"
+  },
+  {
+   "entry": "close",
+   "gap": 0.5,
+   "id": "F|g0.5|close|sess|time",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "time"
+  },
+  {
+   "entry": "close",
+   "gap": 0.5,
+   "id": "F|g0.5|close|sig|open",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "open"
+  },
+  {
+   "entry": "close",
+   "gap": 0.5,
+   "id": "F|g0.5|close|sig|half",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "half"
+  },
+  {
+   "entry": "close",
+   "gap": 0.5,
+   "id": "F|g0.5|close|sig|pc",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "pc"
+  },
+  {
+   "entry": "close",
+   "gap": 0.5,
+   "id": "F|g0.5|close|sig|1R",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "1R"
+  },
+  {
+   "entry": "close",
+   "gap": 0.5,
+   "id": "F|g0.5|close|sig|2R",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "2R"
+  },
+  {
+   "entry": "close",
+   "gap": 0.5,
+   "id": "F|g0.5|close|sig|time",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "time"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "F|g0.5|break|sess|open",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "open"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "F|g0.5|break|sess|half",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "half"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "F|g0.5|break|sess|pc",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "pc"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "F|g0.5|break|sess|1R",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "1R"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "F|g0.5|break|sess|2R",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "2R"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "F|g0.5|break|sess|time",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "time"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "F|g0.5|break|sig|open",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "open"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "F|g0.5|break|sig|half",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "half"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "F|g0.5|break|sig|pc",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "pc"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "F|g0.5|break|sig|1R",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "1R"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "F|g0.5|break|sig|2R",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "2R"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "F|g0.5|break|sig|time",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "time"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "W|g0.5|break|sess|1R",
+   "mode": "with",
+   "stop": "sess",
+   "target": "1R"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "W|g0.5|break|sess|2R",
+   "mode": "with",
+   "stop": "sess",
+   "target": "2R"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "W|g0.5|break|sess|time",
+   "mode": "with",
+   "stop": "sess",
+   "target": "time"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "W|g0.5|break|sig|1R",
+   "mode": "with",
+   "stop": "sig",
+   "target": "1R"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "W|g0.5|break|sig|2R",
+   "mode": "with",
+   "stop": "sig",
+   "target": "2R"
+  },
+  {
+   "entry": "break",
+   "gap": 0.5,
+   "id": "W|g0.5|break|sig|time",
+   "mode": "with",
+   "stop": "sig",
+   "target": "time"
+  },
+  {
+   "entry": "close",
+   "gap": 1.0,
+   "id": "F|g1.0|close|sess|open",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "open"
+  },
+  {
+   "entry": "close",
+   "gap": 1.0,
+   "id": "F|g1.0|close|sess|half",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "half"
+  },
+  {
+   "entry": "close",
+   "gap": 1.0,
+   "id": "F|g1.0|close|sess|pc",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "pc"
+  },
+  {
+   "entry": "close",
+   "gap": 1.0,
+   "id": "F|g1.0|close|sess|1R",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "1R"
+  },
+  {
+   "entry": "close",
+   "gap": 1.0,
+   "id": "F|g1.0|close|sess|2R",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "2R"
+  },
+  {
+   "entry": "close",
+   "gap": 1.0,
+   "id": "F|g1.0|close|sess|time",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "time"
+  },
+  {
+   "entry": "close",
+   "gap": 1.0,
+   "id": "F|g1.0|close|sig|open",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "open"
+  },
+  {
+   "entry": "close",
+   "gap": 1.0,
+   "id": "F|g1.0|close|sig|half",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "half"
+  },
+  {
+   "entry": "close",
+   "gap": 1.0,
+   "id": "F|g1.0|close|sig|pc",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "pc"
+  },
+  {
+   "entry": "close",
+   "gap": 1.0,
+   "id": "F|g1.0|close|sig|1R",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "1R"
+  },
+  {
+   "entry": "close",
+   "gap": 1.0,
+   "id": "F|g1.0|close|sig|2R",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "2R"
+  },
+  {
+   "entry": "close",
+   "gap": 1.0,
+   "id": "F|g1.0|close|sig|time",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "time"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "F|g1.0|break|sess|open",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "open"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "F|g1.0|break|sess|half",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "half"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "F|g1.0|break|sess|pc",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "pc"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "F|g1.0|break|sess|1R",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "1R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "F|g1.0|break|sess|2R",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "2R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "F|g1.0|break|sess|time",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "time"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "F|g1.0|break|sig|open",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "open"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "F|g1.0|break|sig|half",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "half"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "F|g1.0|break|sig|pc",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "pc"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "F|g1.0|break|sig|1R",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "1R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "F|g1.0|break|sig|2R",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "2R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "F|g1.0|break|sig|time",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "time"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "W|g1.0|break|sess|1R",
+   "mode": "with",
+   "stop": "sess",
+   "target": "1R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "W|g1.0|break|sess|2R",
+   "mode": "with",
+   "stop": "sess",
+   "target": "2R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "W|g1.0|break|sess|time",
+   "mode": "with",
+   "stop": "sess",
+   "target": "time"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "W|g1.0|break|sig|1R",
+   "mode": "with",
+   "stop": "sig",
+   "target": "1R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "W|g1.0|break|sig|2R",
+   "mode": "with",
+   "stop": "sig",
+   "target": "2R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.0,
+   "id": "W|g1.0|break|sig|time",
+   "mode": "with",
+   "stop": "sig",
+   "target": "time"
+  },
+  {
+   "entry": "close",
+   "gap": 1.5,
+   "id": "F|g1.5|close|sess|open",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "open"
+  },
+  {
+   "entry": "close",
+   "gap": 1.5,
+   "id": "F|g1.5|close|sess|half",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "half"
+  },
+  {
+   "entry": "close",
+   "gap": 1.5,
+   "id": "F|g1.5|close|sess|pc",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "pc"
+  },
+  {
+   "entry": "close",
+   "gap": 1.5,
+   "id": "F|g1.5|close|sess|1R",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "1R"
+  },
+  {
+   "entry": "close",
+   "gap": 1.5,
+   "id": "F|g1.5|close|sess|2R",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "2R"
+  },
+  {
+   "entry": "close",
+   "gap": 1.5,
+   "id": "F|g1.5|close|sess|time",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "time"
+  },
+  {
+   "entry": "close",
+   "gap": 1.5,
+   "id": "F|g1.5|close|sig|open",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "open"
+  },
+  {
+   "entry": "close",
+   "gap": 1.5,
+   "id": "F|g1.5|close|sig|half",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "half"
+  },
+  {
+   "entry": "close",
+   "gap": 1.5,
+   "id": "F|g1.5|close|sig|pc",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "pc"
+  },
+  {
+   "entry": "close",
+   "gap": 1.5,
+   "id": "F|g1.5|close|sig|1R",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "1R"
+  },
+  {
+   "entry": "close",
+   "gap": 1.5,
+   "id": "F|g1.5|close|sig|2R",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "2R"
+  },
+  {
+   "entry": "close",
+   "gap": 1.5,
+   "id": "F|g1.5|close|sig|time",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "time"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "F|g1.5|break|sess|open",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "open"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "F|g1.5|break|sess|half",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "half"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "F|g1.5|break|sess|pc",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "pc"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "F|g1.5|break|sess|1R",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "1R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "F|g1.5|break|sess|2R",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "2R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "F|g1.5|break|sess|time",
+   "mode": "fade",
+   "stop": "sess",
+   "target": "time"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "F|g1.5|break|sig|open",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "open"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "F|g1.5|break|sig|half",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "half"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "F|g1.5|break|sig|pc",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "pc"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "F|g1.5|break|sig|1R",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "1R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "F|g1.5|break|sig|2R",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "2R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "F|g1.5|break|sig|time",
+   "mode": "fade",
+   "stop": "sig",
+   "target": "time"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "W|g1.5|break|sess|1R",
+   "mode": "with",
+   "stop": "sess",
+   "target": "1R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "W|g1.5|break|sess|2R",
+   "mode": "with",
+   "stop": "sess",
+   "target": "2R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "W|g1.5|break|sess|time",
+   "mode": "with",
+   "stop": "sess",
+   "target": "time"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "W|g1.5|break|sig|1R",
+   "mode": "with",
+   "stop": "sig",
+   "target": "1R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "W|g1.5|break|sig|2R",
+   "mode": "with",
+   "stop": "sig",
+   "target": "2R"
+  },
+  {
+   "entry": "break",
+   "gap": 1.5,
+   "id": "W|g1.5|break|sig|time",
+   "mode": "with",
+   "stop": "sig",
+   "target": "time"
+  }
+ ]
+}

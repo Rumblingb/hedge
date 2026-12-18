@@ -1,0 +1,49 @@
+{
+ "ERC_last": {
+  "N2": 0.195,
+  "T3": 0.158,
+  "O4": 0.238,
+  "O5": 0.19,
+  "ETF3": 0.219
+ },
+ "HRP_last": {
+  "N2": 0.259,
+  "T3": 0.082,
+  "O4": 0.265,
+  "O5": 0.2,
+  "ETF3": 0.194
+ },
+ "ERC_mean": {
+  "N2": 0.195,
+  "T3": 0.176,
+  "O4": 0.221,
+  "O5": 0.238,
+  "ETF3": 0.257
+ },
+ "HRP_mean": {
+  "N2": 0.196,
+  "T3": 0.124,
+  "O4": 0.212,
+  "O5": 0.328,
+  "ETF3": 0.247
+ },
+ "ETF3_last": {
+  "IBS_MULTI": 0.294,
+  "IBS_QQQ": 0.356,
+  "TURN_OF_MONTH": 0.35
+ },
+ "ETF12_last": {
+  "IBS_MULTI": 0.068,
+  "IBS_QQQ": 0.084,
+  "TURN_OF_MONTH": 0.083,
+  "BTC_TREND": 0.092,
+  "SPY_NEG_GAMMA_5D": 0.031,
+  "SPY_OVERNIGHT_DIP": 0.057,
+  "IWM_OVERNIGHT_DIP": 0.046,
+  "monday_rebound_qqq": 0.207,
+  "GLD_DONCHIAN55": 0.057,
+  "OVERNIGHT_QQQ": 0.08,
+  "tlt_monthend_lastday": 0.104,
+  "NOISE_NQ": 0.09
+ }
+}

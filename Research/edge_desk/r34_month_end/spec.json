@@ -1,0 +1,9 @@
+{"study":"r34 month end rebalancing front run (Harvey Mazzoleni Melone), out of sample check",
+"data":"Yahoo daily SPY and IEF, adjusted closes for returns, SPY open for intraday",
+"signal":"60/40 SPY/IEF portfolio reset to 60/40 at each month end close; at close t-1 equity weight drift dev = w_e - 0.60 from month to date total returns",
+"trade":"only on the last 5 trading days of the month; position = -sign(dev) (V1) or -clip(dev/sd252(dev),-2,2) (V2); V3 = V1 on last 5 days excluding the final day",
+"returns":["CC: SPY close t-1 to close t","OC: SPY open t to close t (prop friendly, intraday only)"],
+"placebo":"same V1 rule applied on all other days of the month",
+"periods":{"insample":"2003-01-01 to 2023-03-17","oos":"2023-03-18 to 2026-12-09"},
+"cost":"1 bp per side on OC and CC (ES at 1 tick is about 0.4 bp a side)",
+"gates":"edge if oos mean > 0 with t > 2 on OC or CC, and placebo near zero"}

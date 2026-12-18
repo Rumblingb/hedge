@@ -1,0 +1,74 @@
+{
+ "data": {
+  "clock": "timestamps UTC converted to America/New_York; bar label = bar start; RTH = bar starts 09:30 to 15:59 ET (390 bars)",
+  "news_days": "calendar date (UTC datetime to ET date) of US Non Farm Payrolls headline, CPI/Inflation Rate releases, Fed Interest Rate Decision; calendar ends 2026-07-31 so later days are excluded from news/non-news splits",
+  "nq_1m": "cache/lse/NQ.F_1m_full.parquet then NQ.F_1m_ext.parquet (overlap on 2026-07-24 identical, de-duplicated on ts)",
+  "periods": "full = all data; last2y = final 730 days of the data",
+  "returns": "1 minute log return of close, only between consecutive minute bars (gap bars give no return)"
+ },
+ "labelling": "anything added or changed after Part 2 results are seen is labelled POST HOC in REPORT.md",
+ "part1_definitions": {
+  "acf_lags_min": [
+   1,
+   5,
+   30,
+   390
+  ],
+  "day_move": "abs(RTH close 15:59 minus RTH open 09:30) / mean RTH high-low range of prior 20 sessions",
+  "news_day": "payroll, CPI or FOMC date",
+  "quiet_day": "day_move < 0.25",
+  "trend_day": "day_move >= 0.75",
+  "variance_ratio": "VR(q)=Var(q-min return, overlapping, inside RTH)/(q*Var(1-min return)), zero mean, CI by resampling weeks 1000 times"
+ },
+ "part2_definitions": {
+  "forward_returns": "signed by move direction (positive = continuation), from event bar close to close of bar t+h, h in 1,5,15,60 minutes, inside the same RTH session",
+  "high_volume": "ratio > 3",
+  "inference": "t-stat clustered by ISO week",
+  "key_level": "event bar high-low range, widened by 2 basis points of price each side, contains prior day RTH high, prior day RTH low, same day overnight (18:00-09:29 ET) high, overnight low, or a multiple of 100 index points",
+  "low_volume": "ratio < 1.5",
+  "one_second": "for event minutes on days with 1s bars: first 10 seconds return (ref = previous 1m close) as share of the full minute move, then return of the next 60 seconds after second 10 and of the next minute, signed by direction",
+  "quick_move": "RTH bar with abs(1m log return) > 4 * sigma, sigma = std of 1m returns at the same ET minute of day over the previous 20 sessions (min 15 sessions, current day excluded)",
+  "time_buckets_ET": [
+   "09:30-10:00",
+   "10:00-11:30",
+   "11:30-14:00",
+   "14:00-15:30",
+   "15:30-16:00"
+  ],
+  "volume_ratio": "bar volume / mean volume at that minute over the previous 20 sessions (min 15)"
+ },
+ "part3_execution": {
+  "costs_per_side_points": {
+   "extra_on_stop_exit": 0.25,
+   "fees": 0.305,
+   "round_trip": 1.11,
+   "slippage_1_tick": 0.25,
+   "total_per_side": 0.555
+  },
+  "entry": "open of the bar after the event bar (base); latency check: open of the second bar after",
+  "hold": "15 bars, exit at close of the 15th bar held, unless stopped",
+  "instrument": "NQ, 1 contract, point value irrelevant (results in index points)",
+  "one_position": "no new entry for a rule while its previous trade is open",
+  "signal_bar_limit": "event bar index <= 373 (09:30 = 0) so the full hold fits in RTH",
+  "stop": "6 * sigma_1m in index points (sigma_1m = trailing minute-of-day sigma times price) from entry, checked on bar high/low from the entry bar, gap through stop fills at the bar open, stop fill gets 1 extra tick (0.25) of slippage",
+  "tests": {
+   "multiple_testing": "Holm over the 2 rules on the clustered t p-values and separately on the placebo p-values, alpha 0.05",
+   "pass_rule": "a rule passes only if net mean > 0 in base and latency runs and both Holm adjusted p-values < 0.05",
+   "placebo": "1000 random direction flips per rule (seed 24), same stop mechanics, p = share of flips with mean net >= actual",
+   "t_clustered_by": "ISO week, one-sided mean net > 0"
+  }
+ },
+ "part3_rules": [
+  {
+   "direction": "against the move",
+   "id": "R1_fade_low_volume",
+   "signal": "quick move with volume_ratio < 1.5"
+  },
+  {
+   "direction": "with the move",
+   "id": "R2_follow_high_volume",
+   "signal": "quick move with volume_ratio > 3"
+  }
+ ],
+ "version": "r24_flow spec v1, written BEFORE any Part 1/2/3 statistic was computed"
+}

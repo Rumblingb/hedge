@@ -1,0 +1,199 @@
+{
+ "version": 1,
+ "created": "2026-12-13",
+ "spec_sha256_prereg": "a6bb92fe4557ed490c02256ab5dea72db569d196b44455e4bf1af14c9deb5e2a",
+ "method": "ERC refit annually; weights below fitted on 2016-07 to 2026-12",
+ "risk_target_annual": 0.15,
+ "components": {
+  "N2": {
+   "risk_weight": 0.1369,
+   "unit_vol_std_daily": 145.2501604011861,
+   "active_day_mean": 23.76606422703513,
+   "active_day_sd": 202.65006135032465,
+   "health_off_below_60d_mean": -28.55795662081278
+  },
+  "SIGC_exFOMC": {
+   "risk_weight": 0.1364,
+   "unit_vol_std_daily": 160.69443817766077,
+   "active_day_mean": 22.641952861952824,
+   "active_day_sd": 238.24323931347072,
+   "health_off_below_60d_mean": -38.87218701855252
+  },
+  "IBS_basket": {
+   "risk_weight": 0.0963,
+   "unit_vol_std_daily": 0.006911047690109659,
+   "active_day_mean": 0.000609626419599627,
+   "active_day_sd": 0.007810788732515181,
+   "health_off_below_60d_mean": -0.0014071105591854285
+  },
+  "IBS_SPY": {
+   "risk_weight": 0.0985,
+   "unit_vol_std_daily": 0.007758902554680867,
+   "active_day_mean": 0.0009001896236242311,
+   "active_day_sd": 0.011620650940865137,
+   "health_off_below_60d_mean": -0.0021002495474464504
+  },
+  "BTC50": {
+   "risk_weight": 0.1461,
+   "unit_vol_std_daily": 0.03083709744912805,
+   "active_day_mean": 0.004044047299739554,
+   "active_day_sd": 0.040153387261831465,
+   "health_off_below_60d_mean": -0.006323512710853132
+  },
+  "SPY_MA200": {
+   "risk_weight": 0.113,
+   "unit_vol_std_daily": 0.007584400508700958,
+   "active_day_mean": 0.0005169104254373144,
+   "active_day_sd": 0.008216100673813424,
+   "health_off_below_60d_mean": -0.0016044776465922138
+  },
+  "SVXY_VIX": {
+   "risk_weight": 0.1212,
+   "unit_vol_std_daily": 0.021976439296795706,
+   "active_day_mean": 0.0011522364664433274,
+   "active_day_sd": 0.02264541706358373,
+   "health_off_below_60d_mean": -0.004694785077235409
+  },
+  "MONTHEND": {
+   "risk_weight": 0.1516,
+   "unit_vol_std_daily": 0.005052561300962402,
+   "active_day_mean": 0.00033779814527268586,
+   "active_day_sd": 0.01031158296711344,
+   "health_off_below_60d_mean": -0.0023246411283717417
+  }
+ },
+ "governor": {
+  "health": {
+   "window_active_days": 60,
+   "off_below": "exp - 2*sd/sqrt(60)",
+   "on_at": "exp",
+   "note": "advisory, did not pass helps test; use as review trigger not auto switch",
+   "exp_basis": "full period active day mean, refit annually in live use"
+  },
+  "dd_scale": {
+   "half_at": 0.1,
+   "quarter_at": 0.15,
+   "restore": "new high",
+   "note": "advisory, optional, costs return"
+  },
+  "vol_target": {
+   "window": 60,
+   "target": 0.15,
+   "cap": 2.0,
+   "floor": 0.25,
+   "enabled": false
+  },
+  "regime": {
+   "ma": 200,
+   "scale": 0.5,
+   "components": [
+    "IBS_basket",
+    "IBS_SPY",
+    "SVXY_VIX"
+   ],
+   "enabled": false
+  }
+ },
+ "prop": {
+  "account": "Topstep 100K",
+  "mll": 3000,
+  "sleeves": [
+   "N2",
+   "SIGC_exFOMC"
+  ],
+  "mnq_start": 1,
+  "mnq_max_p95": 0,
+  "p95_3m_maxdd_per_mnq": 3642.0660000000407,
+  "vol_ratio": 2.0,
+  "table": {
+   "1": {
+    "p_breach_1y": 0.7605,
+    "median_days_to_first_payout": 29.5,
+    "prob_any_payout": 0.913,
+    "mean_net_payout_1y": 5571.920751635741,
+    "p10": 310.0427999999839,
+    "p90": 13495.407644531198,
+    "mean_day": 44.77422798322532
+   },
+   "2": {
+    "p_breach_1y": 0.935,
+    "median_days_to_first_payout": 22.0,
+    "prob_any_payout": 0.736,
+    "mean_net_payout_1y": 6185.7350886093745,
+    "p10": 0.0,
+    "p90": 19169.68707070305,
+    "mean_day": 89.54845596645065
+   }
+  },
+  "sensitivity": {
+   "hist_avg": {
+    "ratio": 1.0,
+    "p95_3m_dd_per_mnq": 1821,
+    "n_fit": 1,
+    "p_breach_1y_1mnq": 0.19,
+    "median_days_first_payout": 49.0,
+    "mean_net_payout_1y_1mnq": 3911
+   },
+   "250d": {
+    "ratio": 1.59,
+    "p95_3m_dd_per_mnq": 2920,
+    "n_fit": 1,
+    "p_breach_1y_1mnq": 0.59,
+    "median_days_first_payout": 35.0,
+    "mean_net_payout_1y_1mnq": 5162
+   },
+   "120d": {
+    "ratio": 2.0,
+    "p95_3m_dd_per_mnq": 3650,
+    "n_fit": 0,
+    "p_breach_1y_1mnq": 0.78,
+    "median_days_first_payout": 30.0,
+    "mean_net_payout_1y_1mnq": 5511
+   },
+   "60d_cap2": {
+    "ratio": 2.0,
+    "p95_3m_dd_per_mnq": 3677,
+    "n_fit": 0,
+    "p_breach_1y_1mnq": 0.78,
+    "median_days_first_payout": 30.0,
+    "mean_net_payout_1y_1mnq": 5343
+   }
+  }
+ },
+ "broker": {
+  "per_gbp": 10000,
+  "target_vol": 0.135,
+  "sleeves": {
+   "IBS_basket": {
+    "risk_weight": 0.1376,
+    "notional_x_capital": 0.295,
+    "active_share": 0.782
+   },
+   "IBS_SPY": {
+    "risk_weight": 0.143,
+    "notional_x_capital": 0.273,
+    "active_share": 0.445
+   },
+   "BTC50": {
+    "risk_weight": 0.2007,
+    "notional_x_capital": 0.096,
+    "active_share": 0.587
+   },
+   "SPY_MA200": {
+    "risk_weight": 0.1492,
+    "notional_x_capital": 0.291,
+    "active_share": 0.852
+   },
+   "SVXY_VIX": {
+    "risk_weight": 0.1562,
+    "notional_x_capital": 0.105,
+    "active_share": 0.942
+   },
+   "MONTHEND": {
+    "risk_weight": 0.2132,
+    "notional_x_capital": 0.625,
+    "active_share": 0.24
+   }
+  }
+ }
+}

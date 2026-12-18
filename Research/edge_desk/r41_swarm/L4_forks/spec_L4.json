@@ -1,0 +1,26 @@
+{
+ "book": "N2 plus r36 signal c (FOMC days skipped), daily MNQ dollars, rebuilt as in r40 run40.py from r38 csv files; correlation on overlap days; also mean return on book worst 20% days",
+ "costs": {
+  "BTC": "10 bp a side",
+  "ETF": "2 bp a side",
+  "NQ": "0.25 slip + 0.305 comm points a side",
+  "double": "all costs x2"
+ },
+ "gates": "EDGE: Holm p < 0.05, positive in design, holdout and last2y, positive at double cost, placebo p < 0.05. WATCH: mean > 0, Sharpe > 0.3 and positive in holdout and last2y but fails a gate above. DEAD otherwise.",
+ "holm": "across the 5 ideas, t clustered by week, two sided normal p",
+ "ideas": {
+  "A_TSMOM_ETF": "awesome-chatgpt-trading multi-asset/time-series-momentum.md and quant-strategies aqr-tsmom: ETFs SPY EFA EEM TLT IEF GLD DBC UUP, sign of 252 day return, each sized to 10% annual vol using EW vol (halflife 60 days, centre of mass reading), average over assets (1/N), weight per asset capped at 3x, rebalance at month end close, long and short, 2 bp a side on turnover",
+  "B_GTAA10_ETF": "awesome-chatgpt-trading trend-filter-asset-allocation.md: SPY EFA IEF VNQ DBC 20% each, held while month end close above mean of last 10 month end closes else cash at zero return, rebalance month end, long only, 2 bp a side",
+  "C_BTC_TREND": "awesome-chatgpt-trading crypto-trend-following.md: BTC long while close above 50 day SMA, size to 40% annual vol (365 day annualisation, EW vol 30 day), capped at 1x (no leverage), daily rebalance, cost 10 bp a side (higher than ETF 2 bp, BTC spot reality), flat otherwise",
+  "D_TOM_SPY": "awesome-chatgpt-trading turn-of-the-month.md: SPY held from close before last trading day of the month through close of 3rd trading day of next month, cash otherwise, 2 bp a side",
+  "E_TURTLE_NQ": "quant-strategies turtle-trading system 1 on NQ RTH daily bars from r39 data39 build: long when close exceeds prior 20 day high, short when below prior 20 day low, exit long on prior 10 day low and short on prior 10 day high, signal at close fills at next RTH open, 1 MNQ (2 dollars a point), costs 0.25 + 0.305 points a side, days flagged not ok (roll weeks, bad days) have zero P&L; stop of 2N omitted (stated deviation)"
+ },
+ "placebo": "500 circular shifts of the position path (random offset >= 20 days) keeping exposure distribution; p = share of placebo Sharpe >= actual",
+ "seed": 41,
+ "splits": {
+  "design": "first half of each series by observation count",
+  "holdout": "second half",
+  "last2y": "from 2024-12-13"
+ },
+ "study": "L4: port of claimed strategies from Rumblingb forks quant-strategies and awesome-chatgpt-trading (both are teaching/harness repos with no shown performance numbers, so ports are of the rules as written, parameters fixed from the text, no tuning)"
+}

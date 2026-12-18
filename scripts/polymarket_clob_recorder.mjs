@@ -737,7 +737,7 @@ async function main() {
       console.error(error);
       process.exitCode = 1;
     });
-  }, opts.durationSec * 1000 + 1000).unref();
+  }, opts.durationSec * 1000 + 1000);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
