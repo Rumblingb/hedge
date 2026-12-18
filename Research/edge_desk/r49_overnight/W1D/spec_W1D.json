@@ -1,0 +1,23 @@
+{
+ "lane": "W1D",
+ "question": "Can stacking many weak uncorrelated intraday futures signals reach portfolio Sharpe above 3 out of sample?",
+ "markets": {"NQ":[20,"09:30","16:00"],"ES":[50,"09:30","16:00"],"RTY":[50,"09:30","16:00"],"YM":[5,"09:30","16:00"],"GC":[100,"08:20","13:30"],"SI":[5000,"08:20","13:30"],"CL":[1000,"09:00","14:30"],"ZN":[1000,"08:20","15:00"],"6E":[125000,"03:00","11:00"]},
+ "note_markets": "9 listed markets have usable 1m data; the brief's count of 10 includes no further file. Times New York. Same rules for all, no per market tuning.",
+ "signals": {
+  "ORB15": "range of first 15 min; first close beyond range after that, enter next bar open, stop at opposite extreme (+1 tick), exit session close",
+  "ORB30": "same with 30 min",
+  "TSMOM1H": "sign(close at open+60min - session open); enter at open+60, exit session close",
+  "LAST30": "sign(close at close-30min - session open); enter close-30, exit session close",
+  "GAP": "sign(session open - prior session close); skip if abs gap > 5x trailing 60d median abs gap; enter open, exit close",
+  "HANDOFF": "sign(price at session open - price at 03:00 NY same day; 6E uses 19:00 prior day); enter open, exit close"
+ },
+ "desk_streams": ["N2","SIGC_exFOMC","IBS_basket","BTC50"],
+ "costs_per_side_points": {"NQ":0.555,"ES":0.372,"RTY":0.15,"YM":1.5,"GC":0.125,"SI":0.0055,"CL":0.0125,"ZN":0.018125,"6E":0.00007},
+ "stop_extra": "1 tick on stopped exits",
+ "design": "2016-2021 (2018-2021 for markets starting 2018)",
+ "holdout": "2022 onward",
+ "scaling": "each stream scaled to equal volatility using design period std only",
+ "portfolios": ["a: equal risk all streams","b: equal risk, design Sharpe>0 only","c: shrunk mean variance (mu half shrunk to mean, cov half shrunk to diagonal, long only)"],
+ "evaluation": "static design weights on holdout (primary); expanding window annual refit (secondary)",
+ "sharpe": "mean/std*sqrt(252) over all weekdays, zero on no trade days, no risk free"
+}

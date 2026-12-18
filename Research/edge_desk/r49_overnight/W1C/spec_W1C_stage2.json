@@ -1,0 +1,208 @@
+{
+ "medians": {
+  "VIX": 15.850000381469727,
+  "RAT": 0.8614576677546361
+ },
+ "cells": [
+  {
+   "id": "S001",
+   "name": "CPI_react5_rev_to10:30ET|VIXhi|V014",
+   "inst": "NQ"
+  },
+  {
+   "id": "S002",
+   "name": "CPI_react5_rev_to10:30ET|VIXlo|V014",
+   "inst": "NQ"
+  },
+  {
+   "id": "S003",
+   "name": "CPI_react5_rev_to10:30ET|RATIOhi|V014",
+   "inst": "NQ"
+  },
+  {
+   "id": "S004",
+   "name": "CPI_react5_rev_to10:30ET|RATIOlo|V014",
+   "inst": "NQ"
+  },
+  {
+   "id": "S005",
+   "name": "Witch_last30_short|VIXhi|V046",
+   "inst": "ES"
+  },
+  {
+   "id": "S006",
+   "name": "Witch_last30_short|VIXlo|V046",
+   "inst": "ES"
+  },
+  {
+   "id": "S007",
+   "name": "Witch_last30_short|RATIOhi|V046",
+   "inst": "ES"
+  },
+  {
+   "id": "S008",
+   "name": "Witch_last30_short|RATIOlo|V046",
+   "inst": "ES"
+  },
+  {
+   "id": "S009",
+   "name": "CPI_react5_rev_to10:30ET|VIXhi|V028",
+   "inst": "ES"
+  },
+  {
+   "id": "S010",
+   "name": "CPI_react5_rev_to10:30ET|VIXlo|V028",
+   "inst": "ES"
+  },
+  {
+   "id": "S011",
+   "name": "CPI_react5_rev_to10:30ET|RATIOhi|V028",
+   "inst": "ES"
+  },
+  {
+   "id": "S012",
+   "name": "CPI_react5_rev_to10:30ET|RATIOlo|V028",
+   "inst": "ES"
+  },
+  {
+   "id": "S013",
+   "name": "Witch_last30_short|VIXhi|V045",
+   "inst": "NQ"
+  },
+  {
+   "id": "S014",
+   "name": "Witch_last30_short|VIXlo|V045",
+   "inst": "NQ"
+  },
+  {
+   "id": "S015",
+   "name": "Witch_last30_short|RATIOhi|V045",
+   "inst": "NQ"
+  },
+  {
+   "id": "S016",
+   "name": "Witch_last30_short|RATIOlo|V045",
+   "inst": "NQ"
+  },
+  {
+   "id": "S017",
+   "name": "NFP_react5_rev_to09:30ET|VIXhi|V021",
+   "inst": "NQ"
+  },
+  {
+   "id": "S018",
+   "name": "NFP_react5_rev_to09:30ET|VIXlo|V021",
+   "inst": "NQ"
+  },
+  {
+   "id": "S019",
+   "name": "NFP_react5_rev_to09:30ET|RATIOhi|V021",
+   "inst": "NQ"
+  },
+  {
+   "id": "S020",
+   "name": "NFP_react5_rev_to09:30ET|RATIOlo|V021",
+   "inst": "NQ"
+  },
+  {
+   "id": "S021",
+   "name": "CPI_react15_rev_to10:30ET|VIXhi|V018",
+   "inst": "NQ"
+  },
+  {
+   "id": "S022",
+   "name": "CPI_react15_rev_to10:30ET|VIXlo|V018",
+   "inst": "NQ"
+  },
+  {
+   "id": "S023",
+   "name": "CPI_react15_rev_to10:30ET|RATIOhi|V018",
+   "inst": "NQ"
+  },
+  {
+   "id": "S024",
+   "name": "CPI_react15_rev_to10:30ET|RATIOlo|V018",
+   "inst": "NQ"
+  },
+  {
+   "id": "S025",
+   "name": "NFP_react15_rev_to10:30ET|VIXhi|V026",
+   "inst": "NQ"
+  },
+  {
+   "id": "S026",
+   "name": "NFP_react15_rev_to10:30ET|VIXlo|V026",
+   "inst": "NQ"
+  },
+  {
+   "id": "S027",
+   "name": "NFP_react15_rev_to10:30ET|RATIOhi|V026",
+   "inst": "NQ"
+  },
+  {
+   "id": "S028",
+   "name": "NFP_react15_rev_to10:30ET|RATIOlo|V026",
+   "inst": "NQ"
+  },
+  {
+   "id": "S029",
+   "name": "OPEXMon_day_long|VIXhi|V041",
+   "inst": "NQ"
+  },
+  {
+   "id": "S030",
+   "name": "OPEXMon_day_long|VIXlo|V041",
+   "inst": "NQ"
+  },
+  {
+   "id": "S031",
+   "name": "OPEXMon_day_long|RATIOhi|V041",
+   "inst": "NQ"
+  },
+  {
+   "id": "S032",
+   "name": "OPEXMon_day_long|RATIOlo|V041",
+   "inst": "NQ"
+  },
+  {
+   "id": "S033",
+   "name": "M1_firsthour_long|VIXhi|V037",
+   "inst": "NQ"
+  },
+  {
+   "id": "S034",
+   "name": "M1_firsthour_long|VIXlo|V037",
+   "inst": "NQ"
+  },
+  {
+   "id": "S035",
+   "name": "M1_firsthour_long|RATIOhi|V037",
+   "inst": "NQ"
+  },
+  {
+   "id": "S036",
+   "name": "M1_firsthour_long|RATIOlo|V037",
+   "inst": "NQ"
+  },
+  {
+   "id": "S037",
+   "name": "FOMC_react15_rev_to16:00ET|VIXhi|V006",
+   "inst": "NQ"
+  },
+  {
+   "id": "S038",
+   "name": "FOMC_react15_rev_to16:00ET|VIXlo|V006",
+   "inst": "NQ"
+  },
+  {
+   "id": "S039",
+   "name": "FOMC_react15_rev_to16:00ET|RATIOhi|V006",
+   "inst": "NQ"
+  },
+  {
+   "id": "S040",
+   "name": "FOMC_react15_rev_to16:00ET|RATIOlo|V006",
+   "inst": "NQ"
+  }
+ ]
+}

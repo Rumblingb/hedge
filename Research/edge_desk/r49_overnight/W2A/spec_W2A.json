@@ -1,0 +1,467 @@
+{
+ "n_variants": 40,
+ "rules": {
+  "costs": "double cost = one more copy of the per trade cost (1.11 + 0.25 on stop) per unit of weight",
+  "periods": "fit only 2016-07 to 2021-12; holdout 2022-01 onward; last2y from 2024-12-18",
+  "reference": "N2 BASE + SIGC BASE ex FOMC from r38 files, per trade (px-0.25-0.25*extra)-(e+0.25)-0.61 points, x2 dollars per MNQ; daily series must match r41 components_daily within 1pct",
+  "risk_match": "dd and worst day reported after scaling each variant so its design std equals the base design std",
+  "sharpe": "daily mean/std*sqrt(252) over all days in components_daily index, zeros on no trade days",
+  "sizing_norm": "weights normalised on design years only (median R, median ATR); vol target = design std of unscaled series; ridge alpha 10 on design",
+  "stats": "DSR on holdout with N=40 trials, Holm on one sided holdout t test of mean>0",
+  "votes": "sigc direction, C2 open drive (r35), open drive 30m direction (09:30 to 10:00 ET close), with-gap direction when abs gap >= 1.5pct; N2 and sigc add/cut decisions at 10:00 ET (15:00 UK) only; entry at 09:35 ET never uses information later than 09:35"
+ },
+ "variants": [
+  {
+   "idea": 0,
+   "name": "B0_base"
+  },
+  {
+   "cr": {
+    "hi": 3.0,
+    "lo": 0.25,
+    "who": "both"
+   },
+   "idea": 1,
+   "name": "CR_both_cap3"
+  },
+  {
+   "cr": {
+    "hi": 2.0,
+    "lo": 0.33,
+    "who": "both"
+   },
+   "idea": 1,
+   "name": "CR_both_cap2"
+  },
+  {
+   "cr": {
+    "hi": 3.0,
+    "lo": 0.25,
+    "who": "n2"
+   },
+   "idea": 1,
+   "name": "CR_n2_cap3"
+  },
+  {
+   "cr": {
+    "hi": 3.0,
+    "lo": 0.25,
+    "who": "sigc"
+   },
+   "idea": 1,
+   "name": "CR_sigc_cap3"
+  },
+  {
+   "idea": 1,
+   "iv": {
+    "hi": 2.0,
+    "p": 1.0
+   },
+   "name": "IV_atr_p1_cap2"
+  },
+  {
+   "idea": 1,
+   "iv": {
+    "hi": 2.0,
+    "p": 0.5
+   },
+   "name": "IV_atr_p05_cap2"
+  },
+  {
+   "ag": {
+    "n2": [
+     2.0,
+     0.5
+    ],
+    "need": 1
+   },
+   "idea": 2,
+   "name": "AG_n2_2x_half_k1"
+  },
+  {
+   "ag": {
+    "n2": [
+     2.0,
+     0.0
+    ],
+    "need": 1
+   },
+   "idea": 2,
+   "name": "AG_n2_2x_skip_k1"
+  },
+  {
+   "ag": {
+    "n2": [
+     1.5,
+     0.5
+    ],
+    "need": 2
+   },
+   "idea": 2,
+   "name": "AG_n2_15x_half_k2"
+  },
+  {
+   "ag": {
+    "n2": [
+     2.0,
+     0.5
+    ],
+    "need": 2
+   },
+   "idea": 2,
+   "name": "AG_n2_2x_half_k2"
+  },
+  {
+   "ag": {
+    "need": 1,
+    "sig": "add"
+   },
+   "idea": 2,
+   "name": "AG_sigc_add_k1"
+  },
+  {
+   "ag": {
+    "need": 1,
+    "sig": "cut"
+   },
+   "idea": 2,
+   "name": "AG_sigc_cut_k1"
+  },
+  {
+   "ag": {
+    "need": 1,
+    "sig": "addcut"
+   },
+   "idea": 2,
+   "name": "AG_sigc_addcut_k1"
+  },
+  {
+   "ag": {
+    "n2": [
+     2.0,
+     0.5
+    ],
+    "need": 1,
+    "sig": "addcut"
+   },
+   "idea": 2,
+   "name": "AG_all_2x_half_k1"
+  },
+  {
+   "cl": {
+    "agree": 1.5,
+    "opp": 0.0
+   },
+   "idea": 3,
+   "name": "CL_n2_agree_15x_opp_0"
+  },
+  {
+   "cl": {
+    "agree": 2.0,
+    "opp": 1.0
+   },
+   "idea": 3,
+   "name": "CL_n2_agree_2x_opp_1"
+  },
+  {
+   "cl": {
+    "agree": 1.0,
+    "opp": 0.0
+   },
+   "idea": 3,
+   "name": "CL_n2_opp_0"
+  },
+  {
+   "cl": {
+    "agree": 1.0,
+    "opp": 1.0,
+    "pyr": 1.0
+   },
+   "idea": 3,
+   "name": "CL_sigc_pyr_if_n2_agree"
+  },
+  {
+   "idea": 4,
+   "name": "TD_split3_uncond",
+   "td": {
+    "cond": false
+   }
+  },
+  {
+   "idea": 4,
+   "name": "TD_split3_noadverse",
+   "td": {
+    "cond": true
+   }
+  },
+  {
+   "idea": 4,
+   "name": "TD_split2_0935_1000_noadv",
+   "td": {
+    "cond": true,
+    "slots": [
+     575,
+     600
+    ]
+   }
+  },
+  {
+   "idea": 5,
+   "name": "VT_w20_c05_2",
+   "vt": {
+    "hi": 2.0,
+    "lo": 0.5,
+    "win": 20
+   }
+  },
+  {
+   "idea": 5,
+   "name": "VT_w20_c025_3",
+   "vt": {
+    "hi": 3.0,
+    "lo": 0.25,
+    "win": 20
+   }
+  },
+  {
+   "idea": 5,
+   "name": "VT_w60_c05_2",
+   "vt": {
+    "hi": 2.0,
+    "lo": 0.5,
+    "win": 60
+   }
+  },
+  {
+   "idea": 5,
+   "name": "VT_w10_c05_15",
+   "vt": {
+    "hi": 1.5,
+    "lo": 0.5,
+    "win": 10
+   }
+  },
+  {
+   "idea": 5,
+   "name": "VT_w20_dn_only_c05_1",
+   "vt": {
+    "hi": 1.0,
+    "lo": 0.5,
+    "win": 20
+   }
+  },
+  {
+   "idea": 6,
+   "name": "TS_tert_05_1_15",
+   "ts": {
+    "kind": "tert",
+    "sz": [
+     0.5,
+     1.0,
+     1.5
+    ],
+    "who": "both"
+   }
+  },
+  {
+   "idea": 6,
+   "name": "TS_tert_0_1_2",
+   "ts": {
+    "kind": "tert",
+    "sz": [
+     0.0,
+     1.0,
+     2.0
+    ],
+    "who": "both"
+   }
+  },
+  {
+   "idea": 6,
+   "name": "TS_tert_025_1_175",
+   "ts": {
+    "kind": "tert",
+    "sz": [
+     0.25,
+     1.0,
+     1.75
+    ],
+    "who": "both"
+   }
+  },
+  {
+   "idea": 6,
+   "name": "TS_tert_05_1_15_n2",
+   "ts": {
+    "kind": "tert",
+    "sz": [
+     0.5,
+     1.0,
+     1.5
+    ],
+    "who": "n2"
+   }
+  },
+  {
+   "idea": 6,
+   "name": "TS_tert_05_1_15_sigc",
+   "ts": {
+    "kind": "tert",
+    "sz": [
+     0.5,
+     1.0,
+     1.5
+    ],
+    "who": "sigc"
+   }
+  },
+  {
+   "idea": 6,
+   "name": "TS_cont_k05",
+   "ts": {
+    "k": 0.5,
+    "kind": "cont",
+    "who": "both"
+   }
+  },
+  {
+   "cr": {
+    "hi": 3.0,
+    "lo": 0.25,
+    "who": "both"
+   },
+   "idea": 7,
+   "name": "X1_CR3+VT20",
+   "vt": {
+    "hi": 2.0,
+    "lo": 0.5,
+    "win": 20
+   }
+  },
+  {
+   "ag": {
+    "n2": [
+     2.0,
+     0.5
+    ],
+    "need": 1,
+    "sig": "addcut"
+   },
+   "cr": {
+    "hi": 3.0,
+    "lo": 0.25,
+    "who": "both"
+   },
+   "idea": 7,
+   "name": "X2_CR3+AGall"
+  },
+  {
+   "cr": {
+    "hi": 3.0,
+    "lo": 0.25,
+    "who": "both"
+   },
+   "idea": 7,
+   "name": "X3_CR3+TS",
+   "ts": {
+    "kind": "tert",
+    "sz": [
+     0.5,
+     1.0,
+     1.5
+    ],
+    "who": "both"
+   }
+  },
+  {
+   "cr": {
+    "hi": 3.0,
+    "lo": 0.25,
+    "who": "both"
+   },
+   "idea": 7,
+   "name": "X4_CR3+TS+VT",
+   "ts": {
+    "kind": "tert",
+    "sz": [
+     0.5,
+     1.0,
+     1.5
+    ],
+    "who": "both"
+   },
+   "vt": {
+    "hi": 2.0,
+    "lo": 0.5,
+    "win": 20
+   }
+  },
+  {
+   "ag": {
+    "n2": [
+     2.0,
+     0.5
+    ],
+    "need": 1,
+    "sig": "addcut"
+   },
+   "cr": {
+    "hi": 3.0,
+    "lo": 0.25,
+    "who": "both"
+   },
+   "idea": 7,
+   "name": "X5_CR3+AG+TS+VT",
+   "ts": {
+    "kind": "tert",
+    "sz": [
+     0.5,
+     1.0,
+     1.5
+    ],
+    "who": "both"
+   },
+   "vt": {
+    "hi": 2.0,
+    "lo": 0.5,
+    "win": 20
+   }
+  },
+  {
+   "cl": {
+    "agree": 1.5,
+    "opp": 0.0
+   },
+   "idea": 7,
+   "name": "X6_CL+TD+VT",
+   "td": {
+    "cond": true
+   },
+   "vt": {
+    "hi": 2.0,
+    "lo": 0.5,
+    "win": 20
+   }
+  },
+  {
+   "ag": {
+    "n2": [
+     2.0,
+     0.5
+    ],
+    "need": 1
+   },
+   "idea": 7,
+   "iv": {
+    "hi": 2.0,
+    "p": 0.5
+   },
+   "name": "X7_IV+AGn2+VT",
+   "vt": {
+    "hi": 2.0,
+    "lo": 0.5,
+    "win": 20
+   }
+  }
+ ]
+}

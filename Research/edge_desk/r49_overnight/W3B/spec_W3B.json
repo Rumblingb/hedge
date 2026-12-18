@@ -1,0 +1,370 @@
+{
+ "version": 1,
+ "lane": "W3B",
+ "splits": {
+  "design": "2016 to 2021 (2018 to 2021 for CL, ZN, 6E)",
+  "holdout": "2022 on",
+  "last2y": "last 730 days of each series"
+ },
+ "costs": "per side slip+commission in points: NQ .25+.305, ES .25+.122, GC .1+.025, SI .005+.0005, 6E .00005+.00002, CL .01+.0025, ZN 1/64+.0025; extra 1 tick on stop exits; 2x test doubles all",
+ "defs": {
+  "signal_c": "P5 = 07:55-08:00 UK candle, F5 = 08:00-08:05; agree and non-flat; enter at close of F5, stop other side of F5 (min risk 2 ticks), stop fills at open if gapped, flat at open of 14:25 bar",
+  "n2": "sigma(t)=mean over previous 14 valid days of |close_t/open08-1|; bands open08*(1+-sigma); check at 1m close just before each 30 min mark 08:30..14:00; fill next open; stop 0.5*sigma*open on 1m close, exit next open; at each check exit if close back within max(U,VWAP) (long); desk code copied",
+  "eia": "dates from econ_calendar_us EIA Crude Oil Stocks Change, times are UK local; use only 15:30 and 14:30 releases; move = close of Nth minute minus open of release minute, min 2 ticks; enter at open of minute N+1; exit at open of release+60 or +240 min",
+  "f3": "leader bar |close-open| > 3x mean range of previous 60 leader bars and >= 2 ticks; follower market entry at next 1m open, exit at open after hold minutes; one trade at a time; signals only 08:00 to 20:30 UK; sign pos = follower direction same as leader body, neg = opposite",
+  "f4": "NQ RTH 09:30-16:00 ET day; trend label r35 big=|c-o|>=0.6*range, wide=range>=0.8*prior 14 day mean range; close location=(c-l)/range; enter at open of 21:00 UK bar Mon to Thu, exit open 14:25 UK next day; roll weeks (8 days to third Friday of Mar/Jun/Sep/Dec) dropped"
+ },
+ "stats": "per trade net points; t clustered by week; two sided normal p; Holm over all variants; deflated Sharpe (Bailey, Lopez de Prado) N=variants; Sharpe from daily dollar pnl for 1 contract incl zero days, x sqrt(252)",
+ "gates": "EDGE needs mean>0 in design, holdout, last2y and Holm p<0.05 and holdout Sharpe>1",
+ "placebo": "500 draws random direction per trade (N2: 200 draws re-simulated), same entries",
+ "variants": [
+  {
+   "id": "L_SIGC_NQ",
+   "family": "F1",
+   "asset": "NQ",
+   "rule": "signal c at 08:00 UK, enter 08:05, stop other side of 08:00 candle, flat 14:25 UK"
+  },
+  {
+   "id": "L_SIGC12_NQ",
+   "family": "F1",
+   "asset": "NQ",
+   "rule": "as signal c but flat 12:00 UK"
+  },
+  {
+   "id": "L_N2_NQ",
+   "family": "F1",
+   "asset": "NQ",
+   "rule": "noise bands anchored at 08:00 price, 14 day sigma, checks every 30 min 08:30 to 14:00, 0.5 band stop on 1m close, VWAP/band thesis exit, flat 14:25 UK"
+  },
+  {
+   "id": "L_SIGC_ES",
+   "family": "F1",
+   "asset": "ES",
+   "rule": "signal c at 08:00 UK, enter 08:05, stop other side of 08:00 candle, flat 14:25 UK"
+  },
+  {
+   "id": "L_SIGC12_ES",
+   "family": "F1",
+   "asset": "ES",
+   "rule": "as signal c but flat 12:00 UK"
+  },
+  {
+   "id": "L_N2_ES",
+   "family": "F1",
+   "asset": "ES",
+   "rule": "noise bands anchored at 08:00 price, 14 day sigma, checks every 30 min 08:30 to 14:00, 0.5 band stop on 1m close, VWAP/band thesis exit, flat 14:25 UK"
+  },
+  {
+   "id": "L_SIGC_GC",
+   "family": "F1",
+   "asset": "GC",
+   "rule": "signal c at 08:00 UK, enter 08:05, stop other side of 08:00 candle, flat 14:25 UK"
+  },
+  {
+   "id": "L_SIGC12_GC",
+   "family": "F1",
+   "asset": "GC",
+   "rule": "as signal c but flat 12:00 UK"
+  },
+  {
+   "id": "L_N2_GC",
+   "family": "F1",
+   "asset": "GC",
+   "rule": "noise bands anchored at 08:00 price, 14 day sigma, checks every 30 min 08:30 to 14:00, 0.5 band stop on 1m close, VWAP/band thesis exit, flat 14:25 UK"
+  },
+  {
+   "id": "L_SIGC_6E",
+   "family": "F1",
+   "asset": "6E",
+   "rule": "signal c at 08:00 UK, enter 08:05, stop other side of 08:00 candle, flat 14:25 UK"
+  },
+  {
+   "id": "L_SIGC12_6E",
+   "family": "F1",
+   "asset": "6E",
+   "rule": "as signal c but flat 12:00 UK"
+  },
+  {
+   "id": "L_N2_6E",
+   "family": "F1",
+   "asset": "6E",
+   "rule": "noise bands anchored at 08:00 price, 14 day sigma, checks every 30 min 08:30 to 14:00, 0.5 band stop on 1m close, VWAP/band thesis exit, flat 14:25 UK"
+  },
+  {
+   "id": "EIA_cont_1m_to1630",
+   "family": "F2",
+   "asset": "CL",
+   "rule": "EIA crude release 15:30 UK (or 14:30 in DST mismatch weeks, exact calendar dates), first 1m move cont, hold release+1h/+4h"
+  },
+  {
+   "id": "EIA_cont_1m_to1930",
+   "family": "F2",
+   "asset": "CL",
+   "rule": "EIA crude release 15:30 UK (or 14:30 in DST mismatch weeks, exact calendar dates), first 1m move cont, hold release+1h/+4h"
+  },
+  {
+   "id": "EIA_fade_1m_to1630",
+   "family": "F2",
+   "asset": "CL",
+   "rule": "EIA crude release 15:30 UK (or 14:30 in DST mismatch weeks, exact calendar dates), first 1m move fade, hold release+1h/+4h"
+  },
+  {
+   "id": "EIA_fade_1m_to1930",
+   "family": "F2",
+   "asset": "CL",
+   "rule": "EIA crude release 15:30 UK (or 14:30 in DST mismatch weeks, exact calendar dates), first 1m move fade, hold release+1h/+4h"
+  },
+  {
+   "id": "EIA_cont_5m_to1630",
+   "family": "F2",
+   "asset": "CL",
+   "rule": "EIA crude release 15:30 UK (or 14:30 in DST mismatch weeks, exact calendar dates), first 5m move cont, hold release+1h/+4h"
+  },
+  {
+   "id": "EIA_cont_5m_to1930",
+   "family": "F2",
+   "asset": "CL",
+   "rule": "EIA crude release 15:30 UK (or 14:30 in DST mismatch weeks, exact calendar dates), first 5m move cont, hold release+1h/+4h"
+  },
+  {
+   "id": "EIA_fade_5m_to1630",
+   "family": "F2",
+   "asset": "CL",
+   "rule": "EIA crude release 15:30 UK (or 14:30 in DST mismatch weeks, exact calendar dates), first 5m move fade, hold release+1h/+4h"
+  },
+  {
+   "id": "EIA_fade_5m_to1930",
+   "family": "F2",
+   "asset": "CL",
+   "rule": "EIA crude release 15:30 UK (or 14:30 in DST mismatch weeks, exact calendar dates), first 5m move fade, hold release+1h/+4h"
+  },
+  {
+   "id": "EIA_cont_15m_to1630",
+   "family": "F2",
+   "asset": "CL",
+   "rule": "EIA crude release 15:30 UK (or 14:30 in DST mismatch weeks, exact calendar dates), first 15m move cont, hold release+1h/+4h"
+  },
+  {
+   "id": "EIA_cont_15m_to1930",
+   "family": "F2",
+   "asset": "CL",
+   "rule": "EIA crude release 15:30 UK (or 14:30 in DST mismatch weeks, exact calendar dates), first 15m move cont, hold release+1h/+4h"
+  },
+  {
+   "id": "EIA_fade_15m_to1630",
+   "family": "F2",
+   "asset": "CL",
+   "rule": "EIA crude release 15:30 UK (or 14:30 in DST mismatch weeks, exact calendar dates), first 15m move fade, hold release+1h/+4h"
+  },
+  {
+   "id": "EIA_fade_15m_to1930",
+   "family": "F2",
+   "asset": "CL",
+   "rule": "EIA crude release 15:30 UK (or 14:30 in DST mismatch weeks, exact calendar dates), first 15m move fade, hold release+1h/+4h"
+  },
+  {
+   "id": "LL_ZN_NQ_pos_1",
+   "family": "F3",
+   "leader": "ZN",
+   "follower": "NQ",
+   "sign": "pos",
+   "hold": 1
+  },
+  {
+   "id": "LL_6E_NQ_pos_1",
+   "family": "F3",
+   "leader": "6E",
+   "follower": "NQ",
+   "sign": "pos",
+   "hold": 1
+  },
+  {
+   "id": "LL_ZN_NQ_neg_1",
+   "family": "F3",
+   "leader": "ZN",
+   "follower": "NQ",
+   "sign": "neg",
+   "hold": 1
+  },
+  {
+   "id": "LL_6E_NQ_neg_1",
+   "family": "F3",
+   "leader": "6E",
+   "follower": "NQ",
+   "sign": "neg",
+   "hold": 1
+  },
+  {
+   "id": "LL_ES_NQ_1",
+   "family": "F3",
+   "leader": "ES",
+   "follower": "NQ",
+   "sign": "pos",
+   "hold": 1
+  },
+  {
+   "id": "LL_GC_SI_1",
+   "family": "F3",
+   "leader": "GC",
+   "follower": "SI",
+   "sign": "pos",
+   "hold": 1
+  },
+  {
+   "id": "LL_ZN_NQ_pos_5",
+   "family": "F3",
+   "leader": "ZN",
+   "follower": "NQ",
+   "sign": "pos",
+   "hold": 5
+  },
+  {
+   "id": "LL_6E_NQ_pos_5",
+   "family": "F3",
+   "leader": "6E",
+   "follower": "NQ",
+   "sign": "pos",
+   "hold": 5
+  },
+  {
+   "id": "LL_ZN_NQ_neg_5",
+   "family": "F3",
+   "leader": "ZN",
+   "follower": "NQ",
+   "sign": "neg",
+   "hold": 5
+  },
+  {
+   "id": "LL_6E_NQ_neg_5",
+   "family": "F3",
+   "leader": "6E",
+   "follower": "NQ",
+   "sign": "neg",
+   "hold": 5
+  },
+  {
+   "id": "LL_ES_NQ_5",
+   "family": "F3",
+   "leader": "ES",
+   "follower": "NQ",
+   "sign": "pos",
+   "hold": 5
+  },
+  {
+   "id": "LL_GC_SI_5",
+   "family": "F3",
+   "leader": "GC",
+   "follower": "SI",
+   "sign": "pos",
+   "hold": 5
+  },
+  {
+   "id": "LL_ZN_NQ_pos_15",
+   "family": "F3",
+   "leader": "ZN",
+   "follower": "NQ",
+   "sign": "pos",
+   "hold": 15
+  },
+  {
+   "id": "LL_6E_NQ_pos_15",
+   "family": "F3",
+   "leader": "6E",
+   "follower": "NQ",
+   "sign": "pos",
+   "hold": 15
+  },
+  {
+   "id": "LL_ZN_NQ_neg_15",
+   "family": "F3",
+   "leader": "ZN",
+   "follower": "NQ",
+   "sign": "neg",
+   "hold": 15
+  },
+  {
+   "id": "LL_6E_NQ_neg_15",
+   "family": "F3",
+   "leader": "6E",
+   "follower": "NQ",
+   "sign": "neg",
+   "hold": 15
+  },
+  {
+   "id": "LL_ES_NQ_15",
+   "family": "F3",
+   "leader": "ES",
+   "follower": "NQ",
+   "sign": "pos",
+   "hold": 15
+  },
+  {
+   "id": "LL_GC_SI_15",
+   "family": "F3",
+   "leader": "GC",
+   "follower": "SI",
+   "sign": "pos",
+   "hold": 15
+  },
+  {
+   "id": "ON_ALL",
+   "family": "F4",
+   "asset": "NQ",
+   "rule": "always long; hold 21:00 UK to next day 14:25 UK; BROKER ONLY"
+  },
+  {
+   "id": "ON_CLlow_long",
+   "family": "F4",
+   "asset": "NQ",
+   "rule": "long if close location <1/3; hold 21:00 UK to next day 14:25 UK; BROKER ONLY"
+  },
+  {
+   "id": "ON_CLhigh_long",
+   "family": "F4",
+   "asset": "NQ",
+   "rule": "long if close location >2/3; hold 21:00 UK to next day 14:25 UK; BROKER ONLY"
+  },
+  {
+   "id": "ON_CLhigh_short",
+   "family": "F4",
+   "asset": "NQ",
+   "rule": "short if close location >2/3; hold 21:00 UK to next day 14:25 UK; BROKER ONLY"
+  },
+  {
+   "id": "ON_CLlow_short",
+   "family": "F4",
+   "asset": "NQ",
+   "rule": "short if close location <1/3; hold 21:00 UK to next day 14:25 UK; BROKER ONLY"
+  },
+  {
+   "id": "ON_TRu_long",
+   "family": "F4",
+   "asset": "NQ",
+   "rule": "long if r35 trend up day; hold 21:00 UK to next day 14:25 UK; BROKER ONLY"
+  },
+  {
+   "id": "ON_TRd_short",
+   "family": "F4",
+   "asset": "NQ",
+   "rule": "short if r35 trend down day; hold 21:00 UK to next day 14:25 UK; BROKER ONLY"
+  },
+  {
+   "id": "ON_TRd_long",
+   "family": "F4",
+   "asset": "NQ",
+   "rule": "long if r35 trend down day (fade); hold 21:00 UK to next day 14:25 UK; BROKER ONLY"
+  },
+  {
+   "id": "ON_TRu_short",
+   "family": "F4",
+   "asset": "NQ",
+   "rule": "short if r35 trend up day (fade); hold 21:00 UK to next day 14:25 UK; BROKER ONLY"
+  },
+  {
+   "id": "ON_CLlow_TRd_long",
+   "family": "F4",
+   "asset": "NQ",
+   "rule": "long if trend down day and close location <1/3; hold 21:00 UK to next day 14:25 UK; BROKER ONLY"
+  }
+ ]
+}

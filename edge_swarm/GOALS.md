@@ -65,3 +65,11 @@ Checkpoints
 Kill criteria
 * Realised correlation between the equity block and N2 or signal c above 0.5 for a quarter: the diversification claim has failed, review the mix.
 * Whole book Sharpe below 0 after 12 months of forward evidence: stop and rebuild from the research.
+
+## Round 49 notes
+
+* No Sharpe 3 was found. Across nine research lanes no leg or sizing idea reached a stable 3, and none reached 2 after costs on its own.
+* The best honest book is about 2.1 in the holdout (W3A, vol targeted NQ legs plus the event sleeve) and about 1.7 after a 30 percent haircut on every leg. Plan for 1.3 to 1.7 live.
+* New in the package: a 20 day vol target multiplier (0.5x to 2x, lagged one day) on N2 and signal c, shown in the daily brief with the resulting MNQ size, floored at 1 and capped by the registry. It mainly cuts drawdown and the worst day. It does not add a significant Sharpe gain.
+* New in `signals/events.py`, all WATCH_PAPER at minimum size: NFP_FADE15, OPEX_MONDAY_LONG and PRE_FOMC_DRIFT. Dates come from `ref/nfp_dates.csv` (ends 2026-07-02, so refresh it), `ref/fomc_dates.csv`, and the third Friday rule.
+* Copies of the round 49 reports and specs are in `Research/edge_desk/r49_overnight/<lane>/`.

@@ -42,6 +42,7 @@ Full detail is in `registry.json`. Goals and kill criteria are in `GOALS.md`.
 | `signals/n2.py` | N2 levels and backtest | r33, r38 `n2_trades.py` |
 | `signals/open5.py` | Signal c rule and backtest | r36 `check_c.py` |
 | `signals/ibs.py`, `signals/btc_trend.py` | Broker sleeves | r40, L4 |
+| `signals/events.py` | NFP fade, Monday after OPEX long, pre FOMC drift (paper) | r49 W2B |
 | `signals/watch.py` | SPY 200, GTAA10, month end, PEAD and condor stubs | L2, L3, L4 |
 | `allocator.py` | ERC weights, broker vol target sizes | L1 |
 | `governor.py` | Alerts (a) health, (b) drawdown, (c) NQ vol | L1 |
@@ -55,3 +56,11 @@ Copies of the L1 to L4 reports and specs are in `Research/edge_desk/r41_swarm/<l
 * The IBS expectations in the registry come from the five ETF basket (with EEM). The live basket has four.
 * The N2 levels before the open assume the open equals the prior close. They move with the real open.
 * The p95 drawdown estimate in the scale rule scales L1's 1,821 dollar figure by the 250 day vol ratio. It is an approximation, not the L1 bootstrap.
+
+## Round 49 notes
+
+* No Sharpe 3 was found. Across nine research lanes no leg or sizing idea reached a stable 3, and none reached 2 after costs on its own.
+* The best honest book is about 2.1 in the holdout (W3A, vol targeted NQ legs plus the event sleeve) and about 1.7 after a 30 percent haircut on every leg. Plan for 1.3 to 1.7 live.
+* New in the package: a 20 day vol target multiplier (0.5x to 2x, lagged one day) on N2 and signal c, shown in the daily brief with the resulting MNQ size, floored at 1 and capped by the registry. It mainly cuts drawdown and the worst day. It does not add a significant Sharpe gain.
+* New in `signals/events.py`, all WATCH_PAPER at minimum size: NFP_FADE15, OPEX_MONDAY_LONG and PRE_FOMC_DRIFT. Dates come from `ref/nfp_dates.csv` (ends 2026-07-02, so refresh it), `ref/fomc_dates.csv`, and the third Friday rule.
+* Copies of the round 49 reports and specs are in `Research/edge_desk/r49_overnight/<lane>/`.

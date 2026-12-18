@@ -11,7 +11,7 @@ import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from edge_swarm import allocator as A, governor as G, journal as J            # noqa: E402
-from edge_swarm.signals import n2, open5, ibs, btc_trend, watch               # noqa: E402
+from edge_swarm.signals import n2, open5, ibs, btc_trend, watch, events      # noqa: E402
 
 REF = '/Users/brain/data/research/edge_desk_kb/r41_swarm/L1_portfolio/components_daily.csv'
 R38 = '/Users/brain/data/research/edge_desk_kb/r38_news/'
@@ -175,6 +175,60 @@ def test_registry_complete():
     assert st['N2'] == st['SIGNAL_C'] == 'ACTIVE_PROP' and st['BTC50'] == st['IBS_BASKET'] == 'ACTIVE_BROKER_SHADOW'
     assert sum(v == 'DEAD' for v in st.values()) >= 3 and sum(v == 'WATCH_PAPER' for v in st.values()) >= 5
     assert all({'id', 'status', 'account', 'rules', 'source_report', 'expected', 'sizing', 'governor'} <= set(s) for s in reg['sleeves'])
+
+
+# ---- round 49: vol target and event sleeves -------------------------------------------------
+def test_vol_multiplier_within_bounds():
+    rng = np.random.default_rng(1)
+    idx = pd.bdate_range('2016-01-01', '2026-06-30')
+    pnl = pd.Series(rng.normal(0, 200, len(idx)), index=idx)
+    pnl.iloc[-30:] *= 8                                      # a vol spike must hit the 0.5x floor
+    pnl.iloc[-80:-40] *= 0.05                                # a calm spell must hit the 2x cap
+    m = A.vol_target_multiplier(pnl)
+    assert m.min() >= 0.5 - 1e-12 and m.max() <= 2.0 + 1e-12
+    assert A.vol_target_multiplier(pnl, as_of=idx[-1] + pd.Timedelta(days=1)) == 0.5
+    assert A.vol_target_multiplier(pnl, as_of=idx[-60]) <= 2.0
+    assert A.vol_target_multiplier(pnl.iloc[:5], as_of=idx[5]) == 1.0
+    old = pnl.copy(); old.iloc[-1] = 1e9                    # lagged one day: today's P&L cannot move today's multiplier
+    assert A.vol_target_multiplier(old).iloc[-1] == m.iloc[-1]
+
+
+def test_prop_size_floor_and_cap():
+    assert A.prop_size_mnq(0.5, 1, 1) == 1 and A.prop_size_mnq(2.0, 1, 1) == 1       # registry max is 1
+    assert A.prop_size_mnq(2.0, 1, 3) == 2 and A.prop_size_mnq(0.5, 2, 3) == 1 and A.prop_size_mnq(0.5, 1, 3) == 1
+
+
+def test_event_dates_known_days():
+    assert events.third_friday(2026, 12) == pd.Timestamp('2026-12-18')
+    assert events.opex_monday(2026, 12) == pd.Timestamp('2026-12-21') and events.opex_monday(2026, 11) == pd.Timestamp('2026-11-23')
+    assert events.opex_monday(2021, 1) is None                                   # that Monday is MLK day
+    assert events.opex_monday(2024, 3) == pd.Timestamp('2024-03-18')
+    n = events.nfp_dates()
+    assert pd.Timestamp('2026-06-05') in n and pd.Timestamp('2026-07-02') in n and pd.Timestamp('2026-06-12') not in n
+    assert pd.Timestamp('2026-12-09') in events.fomc_dates()
+    assert events.pre_fomc_entry_dates()[pd.Timestamp('2026-12-08')] == pd.Timestamp('2026-12-09')
+
+
+def test_event_intents():
+    nf = events.nfp_fade15_intent('2026-06-05', 100.0, 110.0)
+    assert nf['status'] == 'TRADE' and nf['direction'] == -1 and nf['size_mnq'] == 1 and nf['entry_uk'] == '13:45' and nf['exit_uk'] == '15:30'
+    assert events.nfp_fade15_intent('2026-06-05')['status'] == 'PENDING'
+    assert events.nfp_fade15_intent('2026-06-04')['status'] == 'NO_EVENT'
+    assert events.opex_monday_long_intent('2026-12-21')['direction'] == 1 and events.opex_monday_long_intent('2026-12-22')['status'] == 'NO_EVENT'
+    assert events.pre_fomc_drift_intent('2026-12-08')['status'] == 'ENTER_LONG' and events.pre_fomc_drift_intent('2026-12-09')['status'] == 'EXIT_LONG'
+    assert events.pre_fomc_drift_intent('2026-12-10')['status'] == 'NO_EVENT'
+
+
+def test_registry_round49():
+    reg = json.load(open(os.path.join(ROOT, 'registry.json')))
+    st = {s['id']: s for s in reg['sleeves']}
+    for k in ('NFP_FADE15', 'OPEX_MONDAY_LONG', 'PRE_FOMC_DRIFT'):
+        assert st[k]['status'] == 'WATCH_PAPER' and st[k]['expected'] and st[k]['module'] == 'edge_swarm.signals.events'
+    assert st['NFP_FADE15']['expected']['sharpe_holdout'] == 0.92 and st['NFP_FADE15']['sizing']['max'] == 1
+    vt = reg['prop']['vol_target']
+    assert (vt['win'], vt['lo'], vt['hi'], vt['lag_days']) == (20, 0.5, 2.0, 1)
+    assert st['N2']['sizing']['vol_target'] and st['SIGNAL_C']['sizing']['vol_target']
+    assert 'Round 49' in open(os.path.join(ROOT, 'README.md')).read() and 'Round 49' in open(os.path.join(ROOT, 'GOALS.md')).read()
 
 
 # ---- SAFETY ---------------------------------------------------------------------------------
